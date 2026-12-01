@@ -10,7 +10,7 @@ mình.
 
   Thành viên   Nhánh cần làm việc
   ------------ --------------------
-  Bạn          `dev-fee`
+  Tuấn         `dev-tuan`
   Vỹ           `dev-vy`
   Nguyên       `dev-nguyen`
   Khoa         `dev-khoa`
@@ -95,7 +95,7 @@ tên mình**.
 
   Thành viên   Lệnh cần chạy
   ------------ ----------------------------------------
-  Bạn          `git switch --track origin/dev-tao`
+  Bạn          `git switch --track origin/dev-tuan`
   Vỹ           `git switch --track origin/dev-vy`
   Nguyên       `git switch --track origin/dev-nguyen`
   Khoa         `git switch --track origin/dev-khoa`
