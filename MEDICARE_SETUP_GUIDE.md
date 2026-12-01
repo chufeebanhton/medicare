@@ -62,7 +62,7 @@ medicare/
 │   └── tsconfig.json
 │
 ├── bash                      # File tool tự động
-│   └── update_branch.sh      # Đồng bộ main về các branch rồi push lên repo ! tránh dùng !
+│   └── update_branch.sh      # Đồng bộ main về các branch rồi push lên repo!tránh dùng!
 ├── README.md
 └── SKILL.md
 ```
