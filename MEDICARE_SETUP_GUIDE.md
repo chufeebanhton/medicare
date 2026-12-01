@@ -535,7 +535,7 @@ Các công cụ sử dụng:
     thay đổi.
 -   `@types/node`: cung cấp kiểu dữ liệu cho API Node.js.
 
-Khác với Client, Server không cần Vite.
+Khác với Client, Server không cần Vite. Nếu cần Vite cho việc testing, Tester có thể tự cài Vite và config ngay tại nhánh của mình!
 
 ## 12. Server/package.json
 
