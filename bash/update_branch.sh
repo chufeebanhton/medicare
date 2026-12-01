@@ -1,4 +1,4 @@
-for branch in dev-tao dev-vy dev-nguyen dev-khoa dev-ly dev-loc
+for branch in dev-tuan dev-vy dev-nguyen dev-khoa dev-ly dev-loc
 do
     echo "Updating $branch..."
 
