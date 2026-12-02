@@ -2,7 +2,7 @@
 
 ### Những việc đầu tiên
 
-1. Tài khoảng github
+1. Tài khoản github
 Nếu ai chưa có tài khoản github thì tạo tài khoảng github rồi gửi cho mình `username` hoặc `email` qua `zalo-0354850873` để mình add vào repo ạ.
 
 2. Tài liệu setup 
