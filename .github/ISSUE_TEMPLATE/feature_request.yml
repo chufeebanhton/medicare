@@ -1,0 +1,32 @@
+name: Đề xuất tính năng (Feature Request)
+description: Đề xuất tính năng mới hoặc cải tiến cho MediCare
+title: "feat: "
+labels: ["enhancement", "status/needs-triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Phạm vi ảnh hưởng
+      options:
+        - client/ (Vite / UI)
+        - server/ (Node / API)
+        - Cả client/ và server/
+        - Tài liệu (docs)
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Lý do / Vấn đề cần giải quyết
+      description: Người dùng hoặc nhóm đang gặp vấn đề gì?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Đề xuất giải pháp
+      description: Mô tả ngắn gọn tính năng mong muốn và cách kiểm tra khi hoàn thành.
+    validations:
+      required: true
