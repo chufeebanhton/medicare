@@ -8,7 +8,8 @@
     "start": "node dist/main.js",
     "watch": "tsx watch src/main.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "test:server": "npm run typecheck && npm test"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
