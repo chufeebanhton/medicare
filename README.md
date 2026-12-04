@@ -12,3 +12,5 @@ Mọi người đọc kỹ hai file `MEDICARE_SETUP_GUIDE.md` và `MEDICARE_TEAM
 Lưu ý là sau khi setup xong thì check branch lại xem đúng của mình chưa rồi thoả sức code ạ <3
 
 *** lưu ý tránh sử dụng file bash trong folder bash
+
+dev-tuan branch
