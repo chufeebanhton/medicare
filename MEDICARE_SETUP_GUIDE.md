@@ -43,7 +43,7 @@ medicare/
 ├── client/
 │   ├── index.html
 │   ├── src/
-│   │   ├── index.ts
+│   │   ├── main.ts
 │   │   └── styles/
 │   │       └── main.css
 │   ├── tests/                # Chứa unit/micro-test của Client (Vitest)

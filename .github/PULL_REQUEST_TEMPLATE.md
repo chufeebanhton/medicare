@@ -23,4 +23,4 @@ Closes #
 - [ ] Tên nhánh đúng chuẩn `<tiền-tố>/<mô-tả-ngắn>` (`feature/`, `fix/`, `docs/`, `chore/`) hoặc nhánh cá nhân `dev-*`
 - [ ] Commit theo Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`) và đã kiểm tra `git diff --check`
 - [ ] Không commit file tạm/build/bí mật (`.env`, `dist/`, `node_modules/`, `tsconfig.tsbuildinfo`)
-- [ ] Đã chạy `npm run typecheck` và `npm test` trong `client/` và/hoặc `server/`
+- [ ] Đã chạy `npm run test:client` trong `client/` hoặc `npm run test:server` trong `server/`
