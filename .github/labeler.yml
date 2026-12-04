@@ -1,0 +1,23 @@
+type/feature:
+  - head-branch: ["^feature/"]
+
+type/fix:
+  - head-branch: ["^fix/"]
+
+type/docs:
+  - head-branch: ["^docs/"]
+
+type/chore:
+  - head-branch: ["^chore/"]
+
+area/client:
+  - changed-files:
+      - any-glob-to-any-file: "client/**"
+
+area/server:
+  - changed-files:
+      - any-glob-to-any-file: "server/**"
+
+area/tests:
+  - changed-files:
+      - any-glob-to-any-file: "**/tests/**"
