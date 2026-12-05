@@ -1,0 +1,51 @@
+name: Báo lỗi (Bug Report)
+description: Báo lỗi giao diện, luồng đặt lịch hoặc server của MediCare
+title: "fix: "
+labels: ["bug", "status/needs-triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Khu vực bị lỗi
+      options:
+        - client/ (Vite / UI)
+        - server/ (Node / API)
+        - tests/ (Vitest / Playwright)
+    validations:
+      required: true
+
+  - type: input
+    id: branch
+    attributes:
+      label: Nhánh đang chạy
+      description: Ghi tên nhánh hiện tại (ví dụ fix/12-sua-loi-dat-lich hoặc dev-vy)
+      placeholder: "ví dụ: fix/12-sua-loi-dat-lich"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả lỗi & Kết quả mong đợi
+      description: Nêu rõ lỗi đang xảy ra và hành vi đúng mong muốn.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Cách tái hiện lỗi
+      placeholder: |
+        1. Mở trang '...'
+        2. Bấm vào '...'
+        3. Thấy lỗi xảy ra
+    validations:
+      required: true
+
+  - type: upload
+    id: screenshots
+    attributes:
+      label: Ảnh chụp màn hình / Log lỗi
+      description: Đính kèm ảnh hoặc log terminal nếu có.
+    validations:
+      required: false
