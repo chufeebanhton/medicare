@@ -3,7 +3,7 @@
 * **Dự án:** MediCare – Doctor Appointment Booking System
 * **Ngôn ngữ:** TypeScript
 * **Nguồn dữ liệu:** Mock Data / In-memory
-* **Kiến trúc:** UI → API → Service → Repository
+* **Kiến trúc:** UI → HTTP Request → HTTP Server (`node:http`) → API Layer → Service Layer → Data Layer / Mock Repository
 * **Phạm vi:** MVP
 * **Trạng thái:** Draft – Chờ nhóm xác nhận
 
@@ -78,8 +78,9 @@ Data Model MVP gồm các thực thể chính:
 * Một `Session` thuộc về một `Patient`.
 * `Session` được tạo khi đăng nhập thành công.
 * `Session` hiện tại bị hủy khi đăng xuất.
+* Session được vận chuyển giữa Client và Server bằng Cookie; Server gửi Cookie qua `Set-Cookie`, Client gửi Cookie trong các request cần xác thực.
 
-> Chi tiết cấu trúc ID, thời hạn và các thuộc tính Cookie được xác định trong giai đoạn triển khai.
+> `CONFIRMED`: Session thuộc về một Patient, được tạo sau đăng nhập thành công, bị xóa khi logout và được vận chuyển bằng Cookie. `PENDING`: cấu trúc/định dạng Session ID, thời hạn Session, tên Cookie và các thuộc tính Cookie.
 
 ### 3.3 OTPChallenge
 
@@ -102,6 +103,9 @@ Data Model MVP gồm các thực thể chính:
 * Token chỉ được sử dụng một lần.
 * Token hết hạn theo thời hạn còn lại của OTP Challenge ban đầu.
 * OTP Challenge được hoàn tất hoặc xóa sau đăng ký thành công, hoặc khi hết hạn.
+* OTPChallenge được tra cứu theo số điện thoại; không bắt buộc có quan hệ tới `Patient`.
+
+> `PENDING`: Schema trường cụ thể và kiểu lưu trữ của OTPChallenge/Verification Token chưa được thống nhất; các quy tắc trên mô tả hành vi, không tự xác định thêm thuộc tính.
 
 ### 3.4 Doctor
 
@@ -119,7 +123,7 @@ Data Model MVP gồm các thực thể chính:
 * `Doctor` phải liên kết với `Specialty` và `Hospital` phù hợp.
 * `Doctor` được sử dụng trong `Schedule` và `Appointment`.
 
-> Chi tiết các thuộc tính hồ sơ bác sĩ chưa được API Design quy định đầy đủ, cần thống nhất trước khi triển khai.
+> `PENDING`: Các thuộc tính cụ thể của hồ sơ bác sĩ chưa được tài liệu thống nhất; không suy diễn thêm trường dữ liệu.
 
 ### 3.5 Specialty
 
@@ -130,7 +134,7 @@ Data Model MVP gồm các thực thể chính:
 * Hỗ trợ lọc danh sách bác sĩ.
 * Là cơ sở ưu tiên khi tìm bác sĩ thay thế.
 
-> Chi tiết thuộc tính chưa được xác định trong API Design.
+> `PENDING`: Các thuộc tính cụ thể của `Specialty` chưa được thống nhất; không suy diễn thêm trường dữ liệu.
 
 ### 3.6 Hospital
 
@@ -141,7 +145,7 @@ Data Model MVP gồm các thực thể chính:
 * Liên kết với `Doctor`.
 * Là thông tin cơ sở khám trong `Appointment`.
 
-> Chi tiết thuộc tính chưa được xác định trong API Design.
+> `PENDING`: Các thuộc tính cụ thể của `Hospital` chưa được thống nhất; không suy diễn thêm trường dữ liệu.
 
 ### 3.7 Schedule
 
@@ -158,6 +162,8 @@ Data Model MVP gồm các thực thể chính:
 * `Schedule` không được nằm trong quá khứ.
 * `Schedule` ngày nghỉ không được chứa `TimeSlot` đặt khám.
 * `Schedule` phải thuộc về một `Doctor` hợp lệ.
+
+> `PENDING`: Các thuộc tính khác ngoài thông tin Schedule đã liệt kê và các quy tắc trên chưa được thống nhất; không suy diễn thêm trường dữ liệu.
 
 ### 3.8 TimeSlot
 
@@ -178,7 +184,8 @@ Data Model MVP gồm các thực thể chính:
 * `startTime` phải trước `endTime`.
 * Các `TimeSlot` trong cùng `Schedule` không được chồng lấn thời gian.
 * Không lưu `bookedCount` trong `TimeSlot`.
-* Số lượng đã đặt và số chỗ còn lại được tính từ `Appointment`.
+* `bookedCount` và số chỗ còn lại được tính từ `Appointment`: chỉ `PENDING` và `CONFIRMED` chiếm capacity; `CANCELLED`, `REJECTED` và `COMPLETED` không chiếm capacity.
+* Capacity phải được kiểm tra khi tạo Appointment.
 
 ### 3.9 Appointment
 
@@ -256,18 +263,15 @@ Các chuyển trạng thái hợp lệ:
 | `id` | `string` | Định danh thông báo |
 | `appointmentId` | `string` | Lịch hẹn liên quan |
 | `patientId` | `string` | Bệnh nhân nhận thông báo |
-| `type` | *Chưa xác định* | Loại thông báo |
+| `type` | *PENDING – Chờ nhóm xác nhận* | Loại thông báo |
 | `title` | `string` | Tiêu đề |
 | `message` | `string` | Nội dung |
-| `channel` | *Chưa xác định* | Kênh gửi |
+| `channel` | *PENDING – Chờ nhóm xác nhận* | Kênh gửi |
 | `status` | `NotificationStatus` | Trạng thái xử lý |
 | `createdAt` | `string` | Thời điểm tạo |
 | `isRead` | `boolean` | Trạng thái đã đọc |
 
-`NotificationStatus`:
-* `PENDING`
-* `SENT`
-* `FAILED`
+`status` sử dụng `NotificationStatus` được định nghĩa trong [Common Contract](api-contracts/common.md); tài liệu này không định nghĩa lại tập giá trị.
 
 #### Quy tắc:
 * `Notification` được tạo sau khi đặt lịch, hủy lịch hoặc đổi bác sĩ thành công.
@@ -329,19 +333,19 @@ Các nội dung sau chưa thuộc Data Model MVP:
 
 ## 7. Điểm cần đồng bộ với API Design
 
-API Design hiện tại định nghĩa `CreateAppointmentRequest` gồm:
+API Design và Data Model thống nhất `CreateAppointmentRequest` với các trường:
 * `doctorId`
 * `scheduleId`
 * `slotId`
 * `reason`
-
-Trong khi Data Model MVP đã bổ sung thông tin người thực tế đi khám vào `Appointment`. Do đó, trước khi triển khai chức năng đặt lịch, cần cập nhật API Contract để `CreateAppointmentRequest` tiếp nhận:
 * `patientName`
 * `patientDob`
 * `patientGender`
 * `patientPhone?`
 
-`patientId` vẫn được Backend lấy từ Session hiện tại, không nhận từ Frontend. Đây là thay đổi cần đồng bộ giữa Data Model và API Design, không phải bổ sung một chức năng mới.
+`patientId` vẫn được Backend lấy từ Session hiện tại, không nhận từ Frontend. Không tạo `PatientProfile`.
+
+> **Implementation gap:** Model và service hiện có trong source chưa chứa các trường người đi khám trong Appointment/request. Đây là phần code chưa đồng bộ với baseline tài liệu; phạm vi chỉnh sửa tài liệu này không thay đổi code.
 
 ---
 

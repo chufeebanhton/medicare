@@ -1,22 +1,27 @@
 # MediCare Architecture
 
-Dự án MediCare là ứng dụng mô phỏng hệ thống đặt lịch khám giữa bệnh nhân và bác sĩ bằng TypeScript, sử dụng HTTP Server được xây dựng bằng `node:http` để tiếp nhận và xử lý các HTTP request. Dữ liệu hiện tại vẫn là dữ liệu mô phỏng (mock data / in-memory), chưa sử dụng database thực tế.
+Dự án MediCare là ứng dụng đặt lịch khám sử dụng TypeScript và Node.js. HTTP Server được xây dựng bằng module tích hợp sẵn `node:http`; dữ liệu trong MVP là Mock Data / in-memory, chưa sử dụng database thực tế. HTTP Server mặc định lắng nghe tại port `3000`.
 
 ## Kiến trúc 4 tầng
 
-1. **UI / Presentation Layer**: Hiển thị giao diện và nhận thao tác từ người dùng; gửi HTTP request tới API thông qua các endpoint, không truy cập trực tiếp logic nghiệp vụ hoặc dữ liệu thô.
-2. **API Layer**: Định nghĩa các endpoint, phương thức HTTP, request/response contract và cấu trúc phản hồi dùng chung (`ApiResponse<T>`, `ApiError`, `ErrorCode`). API Layer tiếp nhận yêu cầu đã được HTTP Server định tuyến và kết nối với Service / Business Logic Layer.
-3. **Service / Business Logic Layer**: Xử lý quy tắc nghiệp vụ, kiểm tra dữ liệu và điều phối các thao tác.
-4. **Data Layer / Mock Repository**: Cung cấp và thao tác dữ liệu giả lập (mock data / in-memory).
+Luồng request mục tiêu:
+
+`UI → HTTP Request → HTTP Server (`node:http`) → API Layer → Service Layer → Data Layer / Mock Repository`
+
+1. **UI / Presentation Layer**: Hiển thị giao diện và tiếp nhận thao tác người dùng; gửi HTTP request tới API. Không chứa nghiệp vụ chính và không truy cập trực tiếp Repository.
+2. **API Layer**: Định nghĩa HTTP endpoint và request/response contract; kiểm tra request ở mức API; gọi Service Layer; ánh xạ kết quả nghiệp vụ thành HTTP response theo `ApiResponse<T>` và `ApiError`.
+3. **Service / Business Logic Layer**: Xử lý quy tắc nghiệp vụ, kiểm tra điều kiện và điều phối thao tác dữ liệu; không phụ thuộc trực tiếp vào UI.
+4. **Data Layer / Mock Repository**: Quản lý và truy xuất Mock Data / in-memory. MVP chưa triển khai database thực tế.
 
 ## HTTP Server
 
-HTTP Server được xây dựng bằng module `node:http`, đóng vai trò là điểm tiếp nhận request từ client và gửi response trở lại client.
+HTTP Server là thành phần hạ tầng và điểm vào của ứng dụng, không phải layer nghiệp vụ thứ năm.
 
-- Lắng nghe request thông qua cổng được cấu hình (hiện tại là port `3000`).
-- Đọc thông tin request như HTTP method, URL, headers và body khi cần.
-- Định tuyến request tới endpoint tương ứng trong API Layer.
-- Trả HTTP response về client theo kết quả xử lý.
-- Không trực tiếp xử lý business logic hoặc truy cập dữ liệu nghiệp vụ.
+- Dùng `node:http` để nhận HTTP request và gửi HTTP response.
+- Lắng nghe tại port `3000` trong môi trường hiện tại.
+- Đọc method, URL, headers và body khi cần.
+- Định tuyến request tới endpoint tương ứng trong API Layer; không tự xử lý business logic hoặc truy cập Mock Data.
 
-HTTP Server là thành phần hạ tầng/điểm vào của ứng dụng, không được xem là tầng thứ năm. Kiến trúc logic của MediCare vẫn giữ nguyên 4 tầng như trên.
+## Trạng thái triển khai và thiết kế
+
+Entry point `src/server.ts` hiện khởi chạy HTTP Server và trả response xác nhận tại `GET /`. Các endpoint Auth đã được mô tả trong API Design; endpoint cho Doctor, Schedule, Appointment và Notification trong API Design được đánh dấu `PROPOSED` cho đến khi nhóm xác nhận. Việc mô tả endpoint trong tài liệu không khẳng định endpoint đó đã được triển khai hoặc kết nối trong code.
