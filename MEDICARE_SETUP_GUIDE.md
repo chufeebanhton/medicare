@@ -42,10 +42,14 @@ Cấu trúc mục tiêu:
 medicare/
 ├── client/
 │   ├── index.html
+│   ├── login.html
 │   ├── src/
 │   │   ├── main.ts
+│   │   ├── login.ts
 │   │   └── styles/
-│   │       └── main.css
+│   │       ├── main.css
+│   │       └── login.css
+│   ├── vite.config.ts
 │   ├── dist/                 # Được tạo khi build
 │   ├── node_modules/         # Được tạo khi npm install
 │   ├── package.json
@@ -233,6 +237,11 @@ body {
 
 Có thể tổ chức source thành nhiều thư mục và module tùy theo cấu trúc
 frontend thực tế. Đường dẫn import phải trỏ đúng đến file tương ứng.
+
+Với ứng dụng có nhiều trang HTML, đặt từng file như `login.html` ở thư
+mục gốc của `client/` và thêm các trang đó vào `build.rollupOptions.input`
+trong `client/vite.config.ts`. Script TypeScript riêng của trang nên nằm
+trong `client/src/` và được tham chiếu trực tiếp từ HTML tương ứng.
 
 ## 7. Cài đặt và chạy Client
 
