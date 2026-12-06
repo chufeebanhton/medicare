@@ -3,12 +3,25 @@
 Common Contract định nghĩa kiểu dữ liệu phản hồi chuẩn và mã lỗi dùng chung trong MediCare.
 
 ## ErrorCode
+
+### Common Error Codes
 - `VALIDATION_ERROR`
 - `NOT_FOUND`
 - `CONFLICT`
 - `UNAUTHORIZED`
 - `FORBIDDEN`
 - `INTERNAL_ERROR`
+
+### Appointment Error Codes
+- `ALTERNATIVE_DOCTOR_NOT_FOUND`
+
+### Auth Error Codes
+- `INVALID_OTP`
+- `OTP_EXPIRED`
+- `INVALID_VERIFICATION_TOKEN`
+- `VERIFICATION_TOKEN_EXPIRED`
+- `PHONE_ALREADY_EXISTS`
+- `INVALID_CREDENTIALS`
 
 ## ApiError
 Interface gồm:
