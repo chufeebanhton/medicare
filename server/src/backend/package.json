@@ -6,10 +6,10 @@
   "scripts": {
     "build": "tsc",
     "test": "npm run build && NODE_ENV=test node --test dist/tests/*.test.js",
-    "start": "npm run build && NODE_ENV=demo OTP_DEBUG_ENABLED=true node dist/index.js"
+    "start": "npm run build && NODE_ENV=demo OTP_DEBUG_ENABLED=true node dist/server.js"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.7",
     "typescript": "^5.7.0"
   }
 }
