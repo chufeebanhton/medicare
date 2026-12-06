@@ -326,8 +326,9 @@ Trước khi gửi code lên GitHub, mỗi thành viên cần:
 Các lệnh kiểm tra:
 
 ```bash
-npm run type-check
+npm run typecheck
 npm run build
+npm start
 ```
 
 ---
