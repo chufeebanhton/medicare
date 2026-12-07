@@ -6,6 +6,7 @@ export interface AuthElements {
     phoneLabelText: HTMLSpanElement;
     passwordInput: HTMLInputElement;
     confirmPasswordInput: HTMLInputElement;
+    modeTabs: HTMLDivElement;
     registerTab: HTMLButtonElement;
     loginTab: HTMLButtonElement;
     patientLoginButton: HTMLButtonElement;
@@ -32,6 +33,7 @@ export const getAuthElements = (): AuthElements => ({
     phoneLabelText: requireElement<HTMLSpanElement>("#phone-label-text"),
     passwordInput: requireElement<HTMLInputElement>("#password"),
     confirmPasswordInput: requireElement<HTMLInputElement>("#confirm-password"),
+    modeTabs: requireElement<HTMLDivElement>(".mode-tabs"),
     registerTab: requireElement<HTMLButtonElement>("#register-tab"),
     loginTab: requireElement<HTMLButtonElement>("#login-tab"),
     patientLoginButton: requireElement<HTMLButtonElement>("#patient-login"),
