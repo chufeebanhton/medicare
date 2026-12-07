@@ -31,7 +31,7 @@ Dự án sử dụng mô hình **Feature-based Architecture kết hợp Shared L
 client/
 │
 ├── index.html
-├── login.html
+├── auth.html
 │
 ├── src/
 │   │
