@@ -5,6 +5,7 @@ export const initializeAuthValidation = (
     passwordInput: HTMLInputElement,
     confirmPasswordInput: HTMLInputElement,
 ): AuthFormValidator => {
+    // Validate re-password
     const validateConfirmPassword = (): void => {
         confirmPasswordInput.setCustomValidity(
             confirmPasswordInput.value && confirmPasswordInput.value !== passwordInput.value
@@ -12,6 +13,7 @@ export const initializeAuthValidation = (
                 : "",
         );
     };
+    // Các hàm validate khác...
 
     passwordInput.addEventListener("input", validateConfirmPassword);
     confirmPasswordInput.addEventListener("input", validateConfirmPassword);
