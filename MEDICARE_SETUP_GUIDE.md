@@ -46,9 +46,21 @@ medicare/
 │   ├── src/
 │   │   ├── main.ts
 │   │   ├── login.ts
+│   │   ├── vite-env.d.ts
 │   │   └── styles/
-│   │       ├── main.css
-│   │       └── login.css
+│   │       ├── variables.css
+│   │       ├── base.css
+│   │       └── home.css
+│   │   └── features/
+│   │       └── auth/
+│   │           ├── components/
+│   │           │   └── calendar.ts
+│   │           ├── auth.css
+│   │           ├── authElements.ts
+│   │           ├── authForm.ts
+│   │           ├── authMode.ts
+│   │           ├── authValidation.ts
+│   │           └── index.ts
 │   ├── vite.config.ts
 │   ├── dist/                 # Được tạo khi build
 │   ├── node_modules/         # Được tạo khi npm install
@@ -218,7 +230,9 @@ Tạo `client/index.html`:
 Ví dụ `client/src/main.ts`:
 
 ``` typescript
-import "./styles/main.css";
+import "./styles/variables.css";
+import "./styles/base.css";
+import "./styles/home.css";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 
@@ -227,13 +241,16 @@ if (app) {
 }
 ```
 
-Ví dụ `client/src/styles/main.css`:
+Ví dụ `client/src/styles/base.css`:
 
 ``` css
 body {
     font-family: Arial, sans-serif;
 }
 ```
+
+Quy ước tổ chức CSS chi tiết được mô tả trong
+[`client/CSS_ARCHITECTURE.md`](client/CSS_ARCHITECTURE.md).
 
 Có thể tổ chức source thành nhiều thư mục và module tùy theo cấu trúc
 frontend thực tế. Đường dẫn import phải trỏ đúng đến file tương ứng.
