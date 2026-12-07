@@ -21,7 +21,7 @@ test("Load Medicare app without runtime errors", async ({ page }) => {
     page.getByRole("link", {
       name: "Đăng nhập / Đăng ký",
     })
-  ).toHaveAttribute("href", "/login.html");
+  ).toHaveAttribute("href", "/auth.html");
 
   // Kiểm tra không có lỗi JavaScript runtime
   expect(pageErrors).toEqual([]);
