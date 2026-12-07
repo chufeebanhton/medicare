@@ -1,0 +1,6 @@
+# Default reviewer for the entire repo (including .github/)
+* @chufeebanhton
+
+# Optional: uncomment to add specific teammates for specific folders
+# /client/tests/ @your-github-username
+# /server/tests/ @your-github-username
