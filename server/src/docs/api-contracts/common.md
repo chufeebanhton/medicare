@@ -48,7 +48,7 @@ Các mã sau được giữ lại từ Common Contract và API Design hiện t�
 Không xóa hoặc gộp các mã trên. Các Error Code trong API Design phải được khai báo tại đây.
 
 ```ts
-enum ErrorCode {
+enum ErrorCode 
   VALIDATION_ERROR = "VALIDATION_ERROR",
   NOT_FOUND = "NOT_FOUND",
   CONFLICT = "CONFLICT",
