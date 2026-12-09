@@ -21,7 +21,7 @@ Quy tắc kèm theo:
 - Không dùng tiền tố `I` cho interface.
 - Tên file có vai trò trong tên: `patientService.ts`, `patientRepository.ts`. File test thêm `.test`: `patientService.test.ts`.
 - Server dùng cùng quy ước cho đến khi `server/server_guide.md` nói khác. **[Cần chốt]** Tuấn và Nguyên xác nhận.
-- CSS: chỉ kebab-case (`patient-card`). Không dùng BEM (`__`, `--`) (V chốt 09/12). Xem `client/css_architechture.md`.
+- CSS: kebab-case (`patient-card`). Cho phép BEM (`__`, `--`) nhưng không bắt buộc; trong một component chỉ dùng một kiểu (V đổi lại 09/12). Xem `client/css_architechture.md`.
 
 ## 2. Bổ sung (chờ xác nhận)
 

@@ -145,12 +145,12 @@ Use the `rounded` tokens. Button, input and card radius need confirmation.
 
 ## Components
 
-- **Doctor card** `.doctor-card`, with a select button. The selected state uses the class `.doctor-card-selected` (plain kebab-case name, no BEM modifier).
+- **Doctor card** `.doctor-card`, with a select button. The selected state is `.doctor-card--selected` (BEM modifier) or `.doctor-card-selected` (plain name). Use one style per component.
 - **Slot button** `.slot` : available vs booked (disabled, visibly different).
 - **Form fields**: identifier, password, patient name, patient phone, note (`textarea`), date.
 - **Error banner** `#error-banner`: shown for empty required fields, invalid phone, `SLOT_TAKEN`.
 - **Confirmation panel**: appointment ID (`APT-xxx`), doctor, hospital, date/time, note.
-- Class names: kebab-case class names (e.g. `patient-card`). No BEM (`__` or `--`). See `docs/05_Operations/naming-conventions.md`. Stable `data-testid` values are listed in the UI selector spec.
+- Class names: kebab-case (e.g. `patient-card`). BEM (`block__element--modifier`) is allowed but not required. Do not mix both styles inside one component. See `docs/05_Operations/naming-conventions.md`. Stable `data-testid` values are listed in the UI selector spec.
 
 ## UI States (required for every screen)
 

@@ -25,6 +25,7 @@ Decided by V (QA) on 2026-12-09; BE owns the API. **Needs Tuấn (PO) and Nguyê
 | D-17 | `Schedule` là Sau MVP (đề xuất, **chờ Nguyên**). Trạng thái bác sĩ, nếu cần, là một cột `status` trên `Doctor`. Time slot giữ `doctor_id`, `date`, `start_time` để thêm Schedule sau này dễ. Nếu sau MVP thêm `capacity`, quy tắc 409 `SLOT_TAKEN` đổi thành đếm theo sức chứa và các test "lần đặt thứ hai trả 409" phải viết lại | Vỹ, 09/12 (chưa xác nhận) |
 | D-18 | `node:http` không framework đã được nhóm đồng ý. Đóng T4 | Nhóm, 09/12 |
 | D-19 | Id dạng chuỗi có tiền tố: `DOC-xxx` (bác sĩ), `PAT-xxx` (bệnh nhân), `APT-xxx` (lịch hẹn). Đề xuất của Vỹ, **chờ Nguyên** (N17) | Vỹ, 09/12 (chưa xác nhận) |
+| D-20 | Tên class CSS: kebab-case. BEM (`__`, `--`) được phép nhưng không bắt buộc; một component chỉ dùng một kiểu. Đổi lại quyết định "không BEM" cùng ngày | Vỹ, 09/12 (chưa xác nhận Tuấn, Ly, Lộc) |
 
 ## Consequences to update (nobody has done these yet)
 - BE handoff `api-design-final.md` / `data-model.md` still describe OTP, registration, Schedule/capacity, notifications, cancel, reschedule. Nguyên must mark them out of Sprint 1 or remove them.
