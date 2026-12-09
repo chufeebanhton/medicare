@@ -42,11 +42,13 @@ Cấu trúc mục tiêu:
 medicare/
 ├── client/
 │   ├── index.html
+│   ├── login.html
 │   ├── src/
 │   │   ├── main.ts
+│   │   ├── login.ts
+│   │   ├── vite-env.d.ts
 │   │   └── styles/
 │   │       └── main.css
-│   ├── tests/                # Chứa unit/micro-test của Client (Vitest)
 │   ├── dist/                 # Được tạo khi build
 │   ├── node_modules/         # Được tạo khi npm install
 │   ├── package.json
@@ -229,7 +231,7 @@ Tạo `client/index.html`:
 
 Ví dụ `client/src/main.ts`:
 
-```typescript
+``` typescript
 import "./styles/main.css";
 
 const app = document.querySelector<HTMLDivElement>("#app");
@@ -239,7 +241,7 @@ if (app) {
 }
 ```
 
-Ví dụ `client/src/styles/main.css`:
+Ví dụ `client/src/styles/base.css`:
 
 ```css
 body {
@@ -247,8 +249,16 @@ body {
 }
 ```
 
+Quy ước tổ chức CSS chi tiết được mô tả trong
+[`client/CSS_ARCHITECTURE.md`](client/CSS_ARCHITECTURE.md).
+
 Có thể tổ chức source thành nhiều thư mục và module tùy theo cấu trúc
 frontend thực tế. Đường dẫn import phải trỏ đúng đến file tương ứng.
+
+Với ứng dụng có nhiều trang HTML, đặt từng file như `login.html` ở thư
+mục gốc của `client/` và thêm các trang đó vào `build.rollupOptions.input`
+trong `client/vite.config.ts`. Script TypeScript riêng của trang nên nằm
+trong `client/src/` và được tham chiếu trực tiếp từ HTML tương ứng.
 
 ## 7. Cài đặt và chạy Client
 
