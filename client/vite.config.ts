@@ -5,7 +5,8 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 main: "index.html",
-                auth: "auth.html"
+                auth: "auth.html",
+                doctor: "doctor.html",
             },
         },
     },
