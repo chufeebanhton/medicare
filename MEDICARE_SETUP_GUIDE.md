@@ -3,28 +3,28 @@
 Tài liệu này mô tả cách thiết lập môi trường phát triển cho dự án
 Medicare theo cấu trúc hai package độc lập:
 
--   **Client:** TypeScript + HTML + CSS, sử dụng Vite để chạy
-    development server và tự cập nhật trình duyệt.
--   **Server:** TypeScript chạy trên Node.js, sử dụng `tsx watch` để tự
-    khởi động lại server khi source thay đổi.
+- **Client:** TypeScript + HTML + CSS, sử dụng Vite để chạy
+  development server và tự cập nhật trình duyệt.
+- **Server:** TypeScript chạy trên Node.js, sử dụng `tsx watch` để tự
+  khởi động lại server khi source thay đổi.
 
 Mỗi phần có `package.json`, `tsconfig.json`, dependencies và lệnh chạy
 riêng. Không cần `package.json` hoặc `tsconfig.json` ở thư mục gốc để
 vận hành hai ứng dụng.
 
-------------------------------------------------------------------------
+---
 
 ## 1. Yêu cầu môi trường
 
 Cài đặt trước:
 
--   Node.js (nên dùng phiên bản LTS còn được hỗ trợ).
--   npm (được cài cùng Node.js).
--   VS Code hoặc editor TypeScript bất kỳ.
+- Node.js (nên dùng phiên bản LTS còn được hỗ trợ).
+- npm (được cài cùng Node.js).
+- VS Code hoặc editor TypeScript bất kỳ.
 
 Kiểm tra:
 
-``` bash
+```bash
 node -v
 npm -v
 ```
@@ -32,13 +32,13 @@ npm -v
 Nếu các lệnh trên trả về phiên bản, môi trường Node.js và npm đã sẵn
 sàng.
 
-------------------------------------------------------------------------
+---
 
 ## 2. Cấu trúc thư mục
 
 Cấu trúc mục tiêu:
 
-``` text
+```text
 medicare/
 ├── client/
 │   ├── index.html
@@ -46,6 +46,7 @@ medicare/
 │   │   ├── main.ts
 │   │   └── styles/
 │   │       └── main.css
+│   ├── tests/                # Chứa unit/micro-test của Client (Vitest)
 │   ├── dist/                 # Được tạo khi build
 │   ├── node_modules/         # Được tạo khi npm install
 │   ├── package.json
@@ -55,6 +56,7 @@ medicare/
 ├── server/
 │   ├── src/
 │   │   └── main.ts           # Entry point của server
+│   ├── tests/                # Chứa unit/micro-test của Server (Vitest)
 │   ├── dist/                 # Được tạo khi build
 │   ├── node_modules/         # Được tạo khi npm install
 │   ├── package.json
@@ -75,7 +77,7 @@ trình cài đặt hoặc build. Không cần tự tạo thủ công các thư m
 > đường dẫn trong script `watch` và `start` cho khớp với tên file thực
 > tế.
 
-------------------------------------------------------------------------
+---
 
 # Phần A --- Client
 
@@ -83,11 +85,11 @@ trình cài đặt hoặc build. Không cần tự tạo thủ công các thư m
 
 Client là ứng dụng chạy trong trình duyệt. Vite được sử dụng để:
 
--   Cung cấp development server.
--   Theo dõi thay đổi của HTML, CSS và TypeScript.
--   Tự reload trang khi HTML thay đổi.
--   Cập nhật CSS và module TypeScript trong quá trình phát triển.
--   Build các tài nguyên frontend vào thư mục `dist/` khi triển khai.
+- Cung cấp development server.
+- Theo dõi thay đổi của HTML, CSS và TypeScript.
+- Tự reload trang khi HTML thay đổi.
+- Cập nhật CSS và module TypeScript trong quá trình phát triển.
+- Build các tài nguyên frontend vào thư mục `dist/` khi triển khai.
 
 **Lưu ý:** `tsc --watch` chỉ biên dịch TypeScript. Nó không tự cung cấp
 web server và không tự reload trình duyệt. Vì vậy Client dùng Vite làm
@@ -97,7 +99,7 @@ công cụ phát triển chính, không cần chạy `tsc --watch` riêng.
 
 Tạo file `client/package.json`:
 
-``` json
+```json
 {
   "name": "medicare-client",
   "version": "1.0.0",
@@ -106,32 +108,46 @@ Tạo file `client/package.json`:
   "scripts": {
     "watch": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
-    "typescript": "^5.9.0",
-    "vite": "^7.0.0"
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }
 ```
 
 Ý nghĩa các scripts:
 
-  Lệnh                Chức năng
-  ------------------- ---------------------------------------------------
-  `npm run watch`     Chạy Vite development server và theo dõi thay đổi
-  `npm run build`     Kiểm tra TypeScript, sau đó build frontend
-  `npm run preview`   Chạy thử bản build production tại máy local
+Lệnh Chức năng
+
+---
+
+`npm run watch` Chạy Vite development server và theo dõi thay đổi
+`npm run build` Kiểm tra TypeScript, sau đó build frontend
+`npm run preview` Chạy thử bản build production tại máy local
+`npm run typecheck` Kiểm tra lỗi TypeScript mà không tạo file build
+`npm test` Chạy test trong `client/tests/` bằng Vitest
 
 `watch` là tên script do dự án đặt. Vite cũng thường được chạy bằng
 script `dev`; ở đây giữ tên `watch` để thống nhất cách chạy theo yêu cầu
 của dự án.
 
+Chạy các lệnh kiểm tra từ thư mục `client/`:
+
+```bash
+npm run typecheck
+npm test
+```
+
 ## 5. Client/tsconfig.json
 
 Tạo file `client/tsconfig.json`:
 
-``` json
+```json
 {
   "compilerOptions": {
     "target": "ES2022",
@@ -145,11 +161,7 @@ Tạo file `client/tsconfig.json`:
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
 
-    "lib": [
-      "ES2022",
-      "DOM",
-      "DOM.Iterable"
-    ],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": []
   },
   "include": ["src/**/*.ts"],
@@ -159,31 +171,35 @@ Tạo file `client/tsconfig.json`:
 
 Giải thích các thiết lập chính:
 
-  -----------------------------------------------------------------------
-  Option                              Ý nghĩa
-  ----------------------------------- -----------------------------------
-  `target: ES2022`                    Dùng các tính năng JavaScript thuộc
-                                      chuẩn ES2022
+---
 
-  `module: ESNext`                    Sử dụng cú pháp ES Modules
+Option Ý nghĩa
 
-  `moduleResolution: Bundler`         Phân giải module theo cách phù hợp
-                                      với bundler như Vite
+---
 
-  `rootDir`                           Thư mục chứa TypeScript source
+`target: ES2022` Dùng các tính năng JavaScript thuộc
+chuẩn ES2022
 
-  `noEmit: true`                      Không yêu cầu TypeScript tự xuất
-                                      file JavaScript
+`module: ESNext` Sử dụng cú pháp ES Modules
 
-  `strict: true`                      Bật các kiểm tra TypeScript nghiêm
-                                      ngặt
+`moduleResolution: Bundler` Phân giải module theo cách phù hợp
+với bundler như Vite
 
-  `lib`                               Cung cấp kiểu dữ liệu JavaScript và
-                                      API trình duyệt
+`rootDir` Thư mục chứa TypeScript source
 
-  `types: []`                         Không tự động nạp các package
-                                      `@types` vào phạm vi global
-  -----------------------------------------------------------------------
+`noEmit: true` Không yêu cầu TypeScript tự xuất
+file JavaScript
+
+`strict: true` Bật các kiểm tra TypeScript nghiêm
+ngặt
+
+`lib` Cung cấp kiểu dữ liệu JavaScript và
+API trình duyệt
+
+`types: []` Không tự động nạp các package
+`@types` vào phạm vi global
+
+---
 
 Vite xử lý và bundle TypeScript khi chạy hoặc build. `tsc --noEmit`
 trong lệnh build chỉ thực hiện kiểm tra kiểu, không tạo JavaScript.
@@ -195,39 +211,39 @@ trong `src/`.
 
 Tạo `client/index.html`:
 
-``` html
+```html
 <!DOCTYPE html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Medicare</title>
-</head>
-<body>
+  </head>
+  <body>
     <div id="app"></div>
 
     <script type="module" src="/src/main.ts"></script>
-</body>
+  </body>
 </html>
 ```
 
 Ví dụ `client/src/main.ts`:
 
-``` typescript
+```typescript
 import "./styles/main.css";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 
 if (app) {
-    app.textContent = "Medicare Application";
+  app.textContent = "Medicare Application";
 }
 ```
 
 Ví dụ `client/src/styles/main.css`:
 
-``` css
+```css
 body {
-    font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif;
 }
 ```
 
@@ -238,20 +254,20 @@ frontend thực tế. Đường dẫn import phải trỏ đúng đến file tư
 
 Mở terminal tại thư mục dự án:
 
-``` bash
+```bash
 cd client
 npm install
 ```
 
 Khởi động development server:
 
-``` bash
+```bash
 npm run watch
 ```
 
 Vite sẽ in địa chỉ local trong terminal, thường mặc định là:
 
-``` text
+```text
 http://localhost:5173
 ```
 
@@ -259,9 +275,9 @@ Mở địa chỉ đó bằng trình duyệt.
 
 Trong lúc Vite đang chạy:
 
--   Sửa `index.html`: trình duyệt tự reload.
--   Sửa CSS: Vite cập nhật style.
--   Sửa TypeScript: Vite xử lý module thay đổi và cập nhật ứng dụng.
+- Sửa `index.html`: trình duyệt tự reload.
+- Sửa CSS: Vite cập nhật style.
+- Sửa TypeScript: Vite xử lý module thay đổi và cập nhật ứng dụng.
 
 **Không mở trực tiếp `client/dist/index.html` trong lúc phát triển.**
 Hãy truy cập URL do Vite cung cấp. `dist/` là đầu ra dành cho bản build.
@@ -270,20 +286,20 @@ Hãy truy cập URL do Vite cung cấp. `dist/` là đầu ra dành cho bản bu
 
 Khi cần kiểm tra bản production:
 
-``` bash
+```bash
 cd client
 npm run build
 ```
 
 Vite tạo đầu ra trong:
 
-``` text
+```text
 client/dist/
 ```
 
 Chạy thử bản build:
 
-``` bash
+```bash
 npm run preview
 ```
 
@@ -296,7 +312,7 @@ production server thay thế cho hệ thống triển khai thực tế.
 
 Nếu terminal xuất hiện lỗi tương tự:
 
-``` text
+```text
 [vite] (client) error while updating dependencies:
 Error: EACCES: permission denied, mkdir
 '.../client/node_modules/.vite/deps_temp_...'
@@ -305,7 +321,7 @@ Error: EACCES: permission denied, mkdir
 Điều này có nghĩa là tiến trình Vite không có quyền tạo hoặc ghi thư mục
 cache bên trong:
 
-``` text
+```text
 client/node_modules/.vite/
 ```
 
@@ -317,7 +333,7 @@ npm bằng `sudo`.
 
 Đảm bảo terminal đang ở thư mục `client`:
 
-``` bash
+```bash
 cd client
 ls -ld node_modules
 ls -ld node_modules/.vite
@@ -332,13 +348,13 @@ mục; điều đó không sao. Quan trọng là kiểm tra owner và quyền c�
 Trên macOS, nếu `node_modules` đang thuộc về `root` hoặc user khác, có
 thể chuyển quyền sở hữu về user hiện tại:
 
-``` bash
+```bash
 sudo chown -R "$(whoami)":staff node_modules
 ```
 
 Sau đó cấp quyền đọc, ghi và truy cập cho owner:
 
-``` bash
+```bash
 chmod -R u+rwX node_modules
 ```
 
@@ -347,7 +363,7 @@ quyền sở hữu/quyền truy cập đang sai.
 
 ### 9.4. Xóa cache Vite và chạy lại
 
-``` bash
+```bash
 rm -rf node_modules/.vite
 npm run watch
 ```
@@ -358,7 +374,7 @@ Vite sẽ tạo lại cache khi khởi động.
 
 Kiểm tra lại:
 
-``` bash
+```bash
 ls -ld node_modules node_modules/.vite
 npm ls vite
 ```
@@ -368,16 +384,16 @@ mục và sửa đúng thư mục bị lỗi trước khi cài lại dependencie
 
 ### 9.6. Lưu ý bảo mật và thói quen sử dụng
 
--   Không chạy `sudo npm run watch`.
--   Không chạy `sudo npm install` trong Client.
--   Không cấp quyền ghi rộng cho mọi user bằng `chmod -R 777`.
--   Chỉ sửa quyền trong `client/node_modules` khi có lỗi permission;
-    không áp dụng đệ quy lên toàn bộ thư mục dự án nếu chưa rõ nguyên
-    nhân.
+- Không chạy `sudo npm run watch`.
+- Không chạy `sudo npm install` trong Client.
+- Không cấp quyền ghi rộng cho mọi user bằng `chmod -R 777`.
+- Chỉ sửa quyền trong `client/node_modules` khi có lỗi permission;
+  không áp dụng đệ quy lên toàn bộ thư mục dự án nếu chưa rõ nguyên
+  nhân.
 
 Nếu cần cài lại dependencies sau khi đã xử lý quyền:
 
-``` bash
+```bash
 cd client
 rm -rf node_modules
 npm install
@@ -387,7 +403,6 @@ npm run watch
 Chỉ xóa `node_modules` khi cần cài lại; không xóa `package-lock.json`
 một cách tùy tiện vì file lock giúp giữ phiên bản dependencies nhất
 quán.
-
 
 ## 10. Xử lý lỗi quyền truy cập Vite trên Windows
 
@@ -518,8 +533,7 @@ Nếu lỗi vẫn còn:
 - Chỉ sửa quyền ở đúng package `client` khi lỗi phát sinh tại
   `client/node_modules/.vite`.
 
-
-------------------------------------------------------------------------
+---
 
 # Phần B --- Server
 
@@ -529,11 +543,11 @@ Server là ứng dụng chạy trên Node.js, được biên dịch từ TypeScr
 
 Các công cụ sử dụng:
 
--   `typescript`: kiểm tra kiểu và biên dịch TypeScript.
--   `tsx`: chạy trực tiếp file TypeScript trong môi trường Node.js.
--   `tsx watch`: theo dõi source và tự khởi động lại server khi file
-    thay đổi.
--   `@types/node`: cung cấp kiểu dữ liệu cho API Node.js.
+- `typescript`: kiểm tra kiểu và biên dịch TypeScript.
+- `tsx`: chạy trực tiếp file TypeScript trong môi trường Node.js.
+- `tsx watch`: theo dõi source và tự khởi động lại server khi file
+  thay đổi.
+- `@types/node`: cung cấp kiểu dữ liệu cho API Node.js.
 
 Khác với Client, Server không cần Vite. Nếu cần Vite cho việc testing, Tester có thể tự cài Vite và config ngay tại nhánh của mình!
 
@@ -541,7 +555,7 @@ Khác với Client, Server không cần Vite. Nếu cần Vite cho việc testin
 
 Tạo file `server/package.json`:
 
-``` json
+```json
 {
   "name": "medicare-server",
   "version": "1.0.0",
@@ -550,33 +564,47 @@ Tạo file `server/package.json`:
   "scripts": {
     "build": "tsc",
     "start": "node dist/main.js",
-    "watch": "tsx watch src/main.ts"
+    "watch": "tsx watch src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": {},
   "devDependencies": {
     "@types/node": "^22.0.0",
     "tsx": "^4.20.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
   }
 }
 ```
 
 Ý nghĩa các scripts:
 
-  Lệnh              Chức năng
-  ----------------- ---------------------------------------------------
-  `npm run build`   Biên dịch TypeScript từ `src/` sang `dist/`
-  `npm run start`   Chạy JavaScript đã build bằng Node.js
-  `npm run watch`   Chạy TypeScript và tự restart khi source thay đổi
+Lệnh Chức năng
+
+---
+
+`npm run build` Biên dịch TypeScript từ `src/` sang `dist/`
+`npm run start` Chạy JavaScript đã build bằng Node.js
+`npm run watch` Chạy TypeScript và tự restart khi source thay đổi
+`npm run typecheck` Kiểm tra lỗi TypeScript mà không tạo file build
+`npm test` Chạy test trong `server/tests/` bằng Vitest
 
 `start` giả định sau khi build sẽ có file `dist/main.js`, tương ứng với
 `src/main.ts`.
+
+Chạy các lệnh kiểm tra từ thư mục `server/`:
+
+```bash
+npm run typecheck
+npm test
+```
 
 ## 13. Server/tsconfig.json
 
 Tạo file `server/tsconfig.json`:
 
-``` json
+```json
 {
   "compilerOptions": {
     "target": "ES2022",
@@ -602,37 +630,39 @@ Tạo file `server/tsconfig.json`:
 
 Giải thích các thiết lập chính:
 
-  -----------------------------------------------------------------------
-  Option                              Ý nghĩa
-  ----------------------------------- -----------------------------------
-  `target: ES2022`                    Biên dịch theo chuẩn JavaScript
-                                      ES2022
+---
 
-  `module: NodeNext`                  Tuân theo cơ chế ES
-                                      Modules/CommonJS của Node.js
+Option Ý nghĩa
 
-  `moduleResolution: NodeNext`        Phân giải module theo quy tắc
-                                      Node.js
+---
 
-  `rootDir`                           Thư mục chứa source TypeScript
+`target: ES2022` Biên dịch theo chuẩn JavaScript
+ES2022
 
-  `outDir`                            Thư mục nhận JavaScript sau biên
-                                      dịch
+`module: NodeNext` Tuân theo cơ chế ES
+Modules/CommonJS của Node.js
 
-  `strict`                            Bật kiểm tra kiểu nghiêm ngặt
+`moduleResolution: NodeNext` Phân giải module theo quy tắc
+Node.js
 
-  `noEmitOnError`                     Không xuất output nếu có lỗi
-                                      TypeScript
+`rootDir` Thư mục chứa source TypeScript
 
-  `types: ["node"]`                   Nạp kiểu dữ liệu Node.js
-  -----------------------------------------------------------------------
+`outDir` Thư mục nhận JavaScript sau biên
+dịch
+
+`strict` Bật kiểm tra kiểu nghiêm ngặt
+
+`noEmitOnError` Không xuất output nếu có lỗi
+TypeScript
+
+## `types: ["node"]` Nạp kiểu dữ liệu Node.js
 
 Vì Server dùng `NodeNext` và `package.json` có `"type": "module"`, hãy
 sử dụng ES Modules nhất quán.
 
 Ví dụ import module nội bộ:
 
-``` typescript
+```typescript
 import { example } from "./example.js";
 ```
 
@@ -644,14 +674,14 @@ cách viết phù hợp cho JavaScript đầu ra, dù file source thực tế l�
 
 Mở terminal tại thư mục dự án:
 
-``` bash
+```bash
 cd server
 npm install
 ```
 
 Chạy chế độ watch:
 
-``` bash
+```bash
 npm run watch
 ```
 
@@ -660,13 +690,13 @@ lại entry point.
 
 Khi muốn build:
 
-``` bash
+```bash
 npm run build
 ```
 
 Sau đó chạy bản JavaScript đã biên dịch:
 
-``` bash
+```bash
 npm start
 ```
 
@@ -677,13 +707,13 @@ npm start
 
 Nếu chạy:
 
-``` bash
+```bash
 npm run watch
 ```
 
 và gặp:
 
-``` text
+```text
 sh: tsx: command not found
 ```
 
@@ -692,32 +722,32 @@ nguyên nhân thường là dependencies của Server chưa được cài hoặc
 
 Đứng tại thư mục `server`, chạy:
 
-``` bash
+```bash
 npm install
 ```
 
 Nếu `tsx` chưa được khai báo trong `devDependencies`, cài riêng:
 
-``` bash
+```bash
 npm install -D tsx
 ```
 
 Kiểm tra:
 
-``` bash
+```bash
 npm ls tsx
 ```
 
 Sau đó chạy lại:
 
-``` bash
+```bash
 npm run watch
 ```
 
 Không cần cài `tsx` global. Cài local trong package Server giúp mỗi dự
 án quản lý phiên bản công cụ riêng.
 
-------------------------------------------------------------------------
+---
 
 # Phần C --- Quy trình làm việc hằng ngày
 
@@ -727,7 +757,7 @@ Mở hai terminal riêng.
 
 **Terminal 1 --- Client:**
 
-``` bash
+```bash
 cd medicare/client
 npm run watch
 ```
@@ -736,7 +766,7 @@ Mở URL Vite hiển thị, mặc định thường là `http://localhost:5173`.
 
 **Terminal 2 --- Server:**
 
-``` bash
+```bash
 cd medicare/server
 npm run watch
 ```
@@ -746,28 +776,34 @@ port, hãy xem log khởi động của Server để biết địa chỉ chính 
 
 ## 17. Bảng tổng hợp lệnh
 
-  Công việc                      Thư mục     Lệnh
-  ------------------------------ ----------- -------------------
-  Cài dependencies Client        `client/`   `npm install`
-  Chạy Client watch              `client/`   `npm run watch`
-  Build Client                   `client/`   `npm run build`
-  Preview Client                 `client/`   `npm run preview`
-  Cài dependencies Server        `server/`   `npm install`
-  Chạy Server watch              `server/`   `npm run watch`
-  Build Server                   `server/`   `npm run build`
-  Chạy Server production build   `server/`   `npm start`
+Công việc Thư mục Lệnh
+
+---
+
+Cài dependencies Client `client/` `npm install`
+Chạy Client watch `client/` `npm run watch`
+Build Client `client/` `npm run build`
+Preview Client `client/` `npm run preview`
+Cài đặt kiểu Client `client/` `npm run typecheck`
+Chạy test Client `client/` `npm test`
+Cài dependencies Server `server/` `npm install`
+Chạy Server watch `server/` `npm run watch`
+Build Server `server/` `npm run build`
+Kiểm tra kiểu Server `server/` `npm run typecheck`
+Chạy test Server `server/` `npm test`
+Chạy Server production build `server/` `npm start`
 
 ## 18. Nguyên tắc quản lý hai package
 
-1.  Cài thư viện frontend trong `client/`, không cài nhầm vào `server/`.
-2.  Cài thư viện backend trong `server/`, không cài nhầm vào `client/`.
-3.  Mỗi package giữ `package.json`, `package-lock.json` và
-    `tsconfig.json` riêng.
-4.  Không dùng `sudo` để chạy npm scripts hoặc cài dependencies.
-5.  Client dùng Vite cho development server và build frontend.
-6.  Server dùng TypeScript để biên dịch và `tsx watch` để phát triển.
-7.  Giữ `dist/` là output được sinh tự động, không chỉnh sửa JavaScript
-    trong đó thay cho source TypeScript.
+1. Cài thư viện frontend trong `client/`, không cài nhầm vào `server/`.
+2. Cài thư viện backend trong `server/`, không cài nhầm vào `client/`.
+3. Mỗi package giữ `package.json`, `package-lock.json` và
+   `tsconfig.json` riêng.
+4. Không dùng `sudo` để chạy npm scripts hoặc cài dependencies.
+5. Client dùng Vite cho development server và build frontend.
+6. Server dùng TypeScript để biên dịch và `tsx watch` để phát triển.
+7. Giữ `dist/` là output được sinh tự động, không chỉnh sửa JavaScript
+   trong đó thay cho source TypeScript.
 
 Với cách tổ chức này, Client và Server có thể cài đặt, chạy, build và
 quản lý dependencies độc lập.
