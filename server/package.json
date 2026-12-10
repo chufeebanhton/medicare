@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "start": "node dist/main.js",
-    "watch": "tsx watch src/main.ts",
     "typecheck": "tsc --noEmit",
+    "start": "node --env-file=.env dist/main.js",
+    "watch": "tsx watch --env-file=.env src/main.ts",
     "test": "vitest run --passWithNoTests",
     "test:server": "npm run typecheck && npm test"
   },
