@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { AppError } from "../errors/app.error.js";
+import { ApiError } from "../errors/api.error.js";
 import { ErrorCode } from "../errors/error.codes.js";
 import { parseCookies, parseQueryParams } from "./request.util.js";
 import { sendError } from "./response.util.js";
@@ -121,7 +121,7 @@ export class Router {
         return;
       }
 
-      throw new AppError(
+      throw new ApiError(
         ErrorCode.NOT_FOUND,
         `Endpoint ${method} ${pathname} not found`
       );

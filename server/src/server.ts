@@ -42,7 +42,7 @@ export function startServer(port: number = serverConfig.port): Promise<Server> {
     httpServer.once("error", (error: NodeJS.ErrnoException) => {
       if (error.code === "EADDRINUSE") {
         console.error(
-          `[Server Error] Port ${port} is already in use. Please free the port or change PORT in .env.`
+          `[Server Error] Port ${port} đã được sử dụng. Vui longf giải phóng cổng hoặc thay đổi PORT in .env.`
         );
       }
       reject(error);

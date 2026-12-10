@@ -1,5 +1,5 @@
 import type { IncomingMessage } from "node:http";
-import { AppError } from "../errors/app.error.js";
+import { ApiError } from "../errors/api.error.js";
 import { ErrorCode } from "../errors/error.codes.js";
 
 const MAX_BODY_BYTES = 1024 * 1024; // Giới hạn 1MB cho mỗi request body
@@ -16,7 +16,7 @@ export async function parseJsonBody<T = Record<string, unknown>>(
       if (totalBytes > MAX_BODY_BYTES) {
         req.destroy();
         reject(
-          new AppError(
+          new ApiError(
             ErrorCode.VALIDATION_ERROR,
             "Request payload exceeds 1MB limit"
           )
@@ -38,14 +38,14 @@ export async function parseJsonBody<T = Record<string, unknown>>(
         resolve(parsed as T);
       } catch {
         reject(
-          new AppError(ErrorCode.VALIDATION_ERROR, "Invalid JSON payload")
+          new ApiError(ErrorCode.VALIDATION_ERROR, "Invalid JSON payload")
         );
       }
     });
 
     req.on("error", () => {
       reject(
-        new AppError(ErrorCode.VALIDATION_ERROR, "Failed to read request body")
+        new ApiError(ErrorCode.VALIDATION_ERROR, "Failed to read request body")
       );
     });
   });

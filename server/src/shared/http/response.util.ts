@@ -1,6 +1,6 @@
 import type { ServerResponse } from "node:http";
 import { serverConfig } from "../../config/server.config.js";
-import { AppError } from "../errors/app.error.js";
+import { ApiError } from "../errors/api.error.js";
 import { ErrorCode } from "../errors/error.codes.js";
 import type { ApiResponse } from "../types/common.type.js";
 
@@ -31,7 +31,7 @@ export function sendSuccess<T>(
 }
 
 export function sendError(res: ServerResponse, error: unknown): void {
-  if (error instanceof AppError) {
+  if (error instanceof ApiError) {
     sendJson<never>(res, error.statusCode, {
       success: false,
       error: {
