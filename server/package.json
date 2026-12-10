@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "start": "node dist/main.js",
-    "watch": "tsx watch src/main.ts"
+    "typecheck": "tsc --noEmit",
+    "start": "node --env-file=.env dist/main.js",
+    "watch": "tsx watch --env-file=.env src/main.ts",
+    "test": "tsx --test src/tests/**/*.test.ts"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
