@@ -1,6 +1,6 @@
 # Infrastructure
 
-`infrastructure/` chứa adapter và chi tiết kỹ thuật kết nối ứng dụng với HTTP hoặc nơi lưu dữ liệu. Quy tắc nghiệp vụ auth nằm trong module `auth`; dispatcher không tự kiểm tra mật khẩu hay truy cập Map token.
+`infrastructure/` chứa adapter và chi tiết kỹ thuật kết nối ứng dụng với HTTP hoặc nơi lưu dữ liệu. Quy tắc auth nằm trong module `auth`; vòng đời access token nằm trong `modules/accessToken/`. Dispatcher không tự kiểm tra mật khẩu hay truy cập Map token.
 
 ## Cấu trúc hiện tại
 
@@ -12,9 +12,12 @@ infrastructure/
 │   ├── route.types.ts
 │   └── middleware/
 │       └── accessToken.middleware.ts
-└── database/
-    ├── mockData.ts
-    └── tokenAccess.ts
+└── adapters/
+    ├── data/
+    │   └── mock.data.ts
+    └── state/
+        ├── auth.state.ts
+        └── accessToken.state.ts
 ```
 
 ## HTTP
@@ -28,20 +31,30 @@ Middleware được gọi sau khi route và method đã khớp, trước khi dis
 
 Hiện dispatcher xác thực token nhưng chỉ log `AuthenticatedContext`; `RouteHandler` chưa nhận context này.
 
-## Database và token store
+## Quy ước data, state và repository
 
-- `database/mockData.ts` chứa account mẫu. `app.ts` seed dữ liệu này vào `AuthRepository` khi server khởi động.
-- `database/tokenAccess.ts` implement hợp đồng `AccessTokenRepository` bằng `Map`. Map lưu hash SHA-256 của token, `userId` và `expiresAt`; token hết hạn sau 24 giờ, hết hạn khi tra cứu thì bị xóa.
-- `app.ts` tạo `InMemoryAccessTokenRepository` và cấu hình nó cho `AuthService`.
+- `*.repository.ts` trong module là contract cho service; adapter không nằm trong module nghiệp vụ.
+- `adapters/data/*.data.ts` chứa dữ liệu khởi tạo/seed. `mock.data.ts` hiện cung cấp account mẫu; có thể dùng làm nguồn seed khi triển khai DB.
+- `adapters/state/*.state.ts` chứa adapter implement repository contract và state runtime trong RAM. `auth.state.ts` giữ account trong mảng; `accessToken.state.ts` giữ token trong `Map`.
+- `app.ts` là composition root: `createApp()` nhận repository contracts, tạo service/controller/router/dispatcher theo từng application instance; `startServer()` chọn adapter in-memory và mở HTTP server.
 
-Hiện chưa có SQL. Map đang là **nguồn lưu token chính**, không phải cache trước database. Token bị mất khi server restart. Khi có SQL, có thể thay adapter bằng SQL; nếu muốn dùng Map để giảm truy vấn DB thì cần thiết kế cache và đồng bộ thu hồi/hết hạn giữa các server instance.
+`AccessTokenService` sở hữu phát hành, hash, xác thực và thu hồi token. Adapter chỉ lưu và tra record; thay Map bằng SQL sau này không cần chuyển nghiệp vụ token sang infrastructure.
+
+Hiện chưa có SQL. Các adapter trong `adapters/state/` là **nguồn lưu chính trong Sprint 1**, không phải cache trước database; dữ liệu bị mất khi server restart.
+
+### Khi thêm SQL adapter
+
+- Đặt phần cài đặt repository SQL trong `adapters/` (có thể tổ chức riêng dưới `adapters/sql/`).
+- Các câu query SQL nằm trong các method của SQL adapter tương ứng; adapter chuyển đổi dữ liệu từ DB sang kiểu domain theo repository contract.
+- Không đặt query trong service, controller, hoặc file `*.repository.ts`; repository file chỉ định nghĩa contract.
+- `app.ts` chọn và cấu hình adapter đang dùng. Khi DB trở thành nguồn chính, chỉ đổi adapter được cấu hình; không xem adapter RAM là cache nếu chưa thiết kế đồng bộ dữ liệu, hết hạn và thu hồi giữa các server instance.
 
 ## Luồng request được bảo vệ
 
 ```text
 app.ts → dispatcher → chọn route/method
-       → access-token middleware → AuthService → AccessTokenRepository
+       → access-token middleware → AccessTokenService → AccessTokenRepository
        → body parser (nếu cần) → handler → JSON response
 ```
 
-Route public bỏ qua middleware. Dispatcher không nên chứa token store hay logic kiểm tra token.
+Route public bỏ qua middleware. Hiện login/register public và health check được bảo vệ. Dispatcher không chứa token store hay logic vòng đời token.

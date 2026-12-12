@@ -1,15 +1,15 @@
 
 import {
-    createHash,
     randomBytes,
     scrypt,
     timingSafeEqual,
 } from "node:crypto";
+
 import { promisify } from "node:util";
 
 import { AppError } from "../../shared/errors/AppError.js";
-import type { AccessTokenRepository } from "./accessToken.repository.js";
-import { AuthRepository } from "./auth.repository.js";
+import type { AccessTokenService } from "../accessToken/accessToken.service.js";
+import type { AuthRepository } from "./auth.repository.js";
 
 import type {
     LoginInput,
@@ -19,12 +19,6 @@ import type {
 } from "./auth.types.js";
 
 const scryptAsync = promisify(scrypt);
-const ACCESS_TOKEN_LIFETIME_MS = 24 * 60 * 60 * 1000;
-const TEST_ACCESS_TOKEN_PREFIX = "test-token-";
-
-function hashAccessToken(token: string): string {
-    return createHash("sha256").update(token).digest("hex");
-}
 
 async function hashPassword(password: string): Promise<string> {
     const salt = randomBytes(16).toString("hex");
@@ -53,25 +47,14 @@ async function verifyPassword(
 }
 
 export class AuthService {
-    private static accessTokenRepository: AccessTokenRepository | null = null;
+    constructor(
+        private readonly repository: AuthRepository,
+        private readonly accessTokenService: AccessTokenService,
+    ) {}
 
-    static configureAccessTokenRepository(
-        repository: AccessTokenRepository
-    ): void {
-        this.accessTokenRepository = repository;
-    }
-
-    private static getAccessTokenRepository(): AccessTokenRepository {
-        if (!this.accessTokenRepository) {
-            throw new Error("Access token repository is not configured");
-        }
-
-        return this.accessTokenRepository;
-    }
-
-    static async login(input: LoginInput): Promise<AuthResult> {
+    async login(input: LoginInput): Promise<AuthResult> {
         const email = input.email.trim().toLowerCase();
-        const account = await AuthRepository.findByEmail(email);
+        const account = await this.repository.findByEmail(email);
 
         if (!account) {
             throw new AppError("Invalid email or password", 401);
@@ -83,18 +66,11 @@ export class AuthService {
         );
 
         if (!validPassword) {
-            await this.getAccessTokenRepository().revokeByUserId(account.id);
+            await this.accessTokenService.revokeByUserId(account.id);
             throw new AppError("Invalid email or password", 401);
         }
 
-        const accessToken = `${TEST_ACCESS_TOKEN_PREFIX}${randomBytes(16).toString("hex")}`;
-        const tokenHash = hashAccessToken(accessToken);
-
-        await this.getAccessTokenRepository().store(
-            tokenHash,
-            account.id,
-            Date.now() + ACCESS_TOKEN_LIFETIME_MS,
-        );
+        const accessToken = await this.accessTokenService.issue(account.id);
 
         return {
             user: {
@@ -106,25 +82,17 @@ export class AuthService {
         };
     }
 
-    static async findUserIdByAccessToken(
-        accessToken: string
-    ): Promise<number | null> {
-        return this.getAccessTokenRepository().findUserId(
-            hashAccessToken(accessToken),
-        );
-    }
-
-    static async register(input: RegisterInput): Promise<AuthUser> {
+    async register(input: RegisterInput): Promise<AuthUser> {
         const email = input.email.trim().toLowerCase();
         const fullName = input.fullName.trim();
-        const exists = await AuthRepository.existsByEmail(email);
+        const exists = await this.repository.existsByEmail(email);
 
         if (exists) {
             throw new AppError("Email already exists", 409);
         }
 
         const passwordHash = await hashPassword(input.password);
-        const account = await AuthRepository.create({
+        const account = await this.repository.create({
             fullName,
             email,
             passwordHash,

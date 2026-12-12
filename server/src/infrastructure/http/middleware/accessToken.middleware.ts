@@ -2,7 +2,7 @@ import type { IncomingMessage } from "node:http";
 
 import { AppError } from "../../../shared/errors/AppError.js";
 
-type TokenVerifier = (token: string) => Promise<number | null>;
+export type TokenVerifier = (token: string) => Promise<number | null>;
 
 export interface AuthenticatedContext {
   userId: number;

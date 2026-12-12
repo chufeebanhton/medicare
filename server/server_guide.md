@@ -1,6 +1,6 @@
 # Kiến trúc Layered Architecture + Modular Monolith
 
-Server hiện tại dùng Node.js `node:http`, TypeScript, repository in-memory và kiến trúc modular monolith theo các layer: routes → controller → service → repository.
+Server hiện tại dùng Node.js `node:http`, TypeScript, repository in-memory và kiến trúc modular monolith. `app.ts` là composition root, nối các layer theo dependency injection tường minh, không dùng DI library.
 
 ## Khởi chạy và kiểm tra
 
@@ -19,18 +19,21 @@ Server lắng nghe tại `http://localhost:3000`.
 ```
 server/
 ├── src/
-│   ├── app.ts                          # Khởi tạo ứng dụng
+│   ├── app.ts                          # Composition root và khởi tạo HTTP server
 │   ├── main.ts                         # Mở HTTP Server
 │   ├── infrastructure/
 │   │   ├── http/
 │   │   │   ├── bodyParser.ts           # Đọc JSON và giới hạn body
-│   │   │   ├── dispatcher.ts           # Route matching và response
+│   │   │   ├── dispatcher.ts           # Factory nhận routes và token verifier
 │   │   │   ├── middleware/
 │   │   │   │   └── accessToken.middleware.ts # Kiểm tra Bearer header
 │   │   │   └── route.types.ts          # Kiểu route và HTTP response
-│   │   └── database/
-│   │       ├── mockData.ts             # Dữ liệu khởi tạo cho Sprint 1
-│   │       └── tokenAccess.ts          # Token repository dùng Map
+│   │   └── adapters/
+│   │       ├── data/
+│   │       │   └── mock.data.ts        # Account mẫu
+│   │       └── state/
+│   │           ├── auth.state.ts       # Account adapter dùng RAM
+│   │           └── accessToken.state.ts # Token adapter dùng Map
 │   │
 │   ├── shared/
 │   │   └── errors/
@@ -38,18 +41,22 @@ server/
 │   ├── modules/auth/
 │   │   ├── auth.controller.ts         # Nhận body đã parse và trả response
 │   │   ├── auth.service.ts            # Đăng ký, đăng nhập, password hashing
-│   │   ├── auth.repository.ts         # Lưu account trong bộ nhớ
-│   │   ├── accessToken.repository.ts  # Hợp đồng thao tác token
+│   │   ├── auth.repository.ts         # Contract account
 │   │   ├── auth.schema.ts             # Validation đầu vào bằng TypeScript thuần
 │   │   ├── auth.types.ts              # Login, register và auth types
 │   │   └── index.ts
+│   ├── modules/accessToken/
+│   │   ├── accessToken.service.ts     # Phát hành, hash, xác thực, thu hồi token
+│   │   └── accessToken.repository.ts  # Contract token
 │   └── routes/
-│       ├── auth.router.ts             # Định nghĩa endpoint auth
-│       └── index.ts                   # Đăng ký router theo prefix
+│       ├── auth.router.ts             # Factory nhận AuthController
+│       └── index.ts                   # Tạo route groups theo prefix
 ├── tests/
 │   ├── auth.service.test.ts           # Auth service
+│   ├── accessToken.service.test.ts    # Token service
+│   ├── accessToken.middleware.test.ts # Bearer middleware
 │   ├── tokenAccess.test.ts            # Token repository
-│   └── accessToken.integration.test.ts # Login đến route được bảo vệ
+│   └── accessToken.integration.test.ts # DI wiring và HTTP flow
 ├── package.json
 ├── tsconfig.json
 └── vitest.config.ts
@@ -58,14 +65,29 @@ server/
 ## Luồng xử lý HTTP
 
 1. `main.ts` gọi `startServer()`.
-2. `app.ts` seed account mẫu, cấu hình `InMemoryAccessTokenRepository`, tạo HTTP server và chuyển request cho dispatcher.
-3. `dispatcher.ts` tìm route theo path và method.
-4. Nếu route có `authRequired: true`, dispatcher gọi access-token middleware trước khi đọc body.
-5. Middleware parse `Authorization: Bearer <token>` và gọi `AuthService`; service hash token rồi tra repository.
-6. Nếu xác thực thành công, dispatcher hiện log `AuthenticatedContext`; context chưa được truyền vào handler.
-7. Dispatcher đọc JSON body cho POST/PUT/PATCH nếu cần, gọi route handler và gửi response.
+2. `startServer()` chọn adapter in-memory rồi gọi `createApp()` để dựng request handler.
+3. `createApp()` khởi tạo service, controller, route groups và dispatcher bằng constructor/function injection.
+4. `dispatcher.ts` tìm route theo path và method.
+5. Nếu route có `authRequired: true`, dispatcher gọi access-token middleware trước khi đọc body.
+6. Middleware parse `Authorization: Bearer <token>` rồi gọi verifier được inject từ `AccessTokenService`; service hash token và tra `AccessTokenRepository`.
+7. Nếu xác thực thành công, dispatcher hiện log `AuthenticatedContext`; context chưa được truyền vào handler.
+8. Dispatcher đọc JSON body cho POST/PUT/PATCH nếu cần, gọi route handler và gửi response.
 
 Body parser kiểm tra `application/json`, giới hạn body ở 1 MB và trả lỗi khi body không hợp lệ. Account mock được seed vào `AuthRepository` khi server khởi động.
+
+## Dependency injection
+
+```text
+startServer()
+└── createApp({ AuthRepository, AccessTokenRepository })
+    ├── AccessTokenService(AccessTokenRepository)
+    ├── AuthService(AuthRepository, AccessTokenService)
+    ├── AuthController(AuthService)
+    ├── registerRouters(AuthController)
+    └── createDispatcher(RouteGroups, AccessTokenService.verify)
+```
+
+Services và dispatcher không giữ dependency trong biến static/global. Mỗi lần gọi `createApp()` tạo một graph riêng, thuận tiện để thay adapter trong test hoặc khi bổ sung SQL.
 
 ## Auth API
 
@@ -92,3 +114,8 @@ Health check:
 - Client gọi route protected với `Authorization: Bearer <data.accessToken>`.
 - Map hiện là nguồn lưu token chính, không phải cache trước SQL. Token và account in-memory mất khi server restart.
 - Chưa có kết nối MySQL; token `test-token-...` chỉ dùng thử, không phải cơ chế bảo mật production.
+
+Client → Dispatcher → BodyParser → AuthController
+       → AuthSchema → AuthService → AuthRepository
+                                  → AccessTokenService → AccessTokenRepository
+       ← response chứa accessToken thô

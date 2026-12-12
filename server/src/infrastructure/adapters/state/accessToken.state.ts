@@ -1,4 +1,4 @@
-import type { AccessTokenRepository } from "../../modules/auth/accessToken.repository.js";
+import type { AccessTokenRepository } from "../../../modules/accessToken/accessToken.repository.js";
 
 interface StoredToken {
   userId: number;
@@ -30,7 +30,7 @@ export class InMemoryAccessTokenRepository implements AccessTokenRepository {
       this.tokens.delete(tokenHash);
       return null;
     }
-
+    console.log(this.tokens.get(tokenHash));
     return storedToken.userId;
   }
 

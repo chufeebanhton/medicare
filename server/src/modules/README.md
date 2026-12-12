@@ -1,20 +1,30 @@
 # Modules
 
-`modules/` nhóm code theo chức năng nghiệp vụ. Mỗi module sở hữu controller, service, repository, schema và types của chức năng đó. Không xử lý HTTP socket hoặc query SQL trực tiếp trong controller/service.
+`modules/` nhóm code theo chức năng nghiệp vụ. Mỗi module chứa các thành phần cần cho chức năng đó như controller, service, repository contract, schema và types. Không xử lý HTTP socket hoặc query SQL trực tiếp trong controller/service.
 
 ## Module hiện có
 
-Hiện chỉ có module `auth/`:
+Hiện có module `auth/` và module quản lý access token:
 
 ```text
 modules/auth/
 ├── auth.controller.ts
 ├── auth.service.ts
 ├── auth.repository.ts
-├── accessToken.repository.ts
 ├── auth.schema.ts
 ├── auth.types.ts
 └── index.ts
+
+modules/accessToken/
+├── accessToken.service.ts
+└── accessToken.repository.ts
+
+infrastructure/adapters/
+├── data/
+│   └── mock.data.ts
+└── state/
+    ├── auth.state.ts
+    └── accessToken.state.ts
 ```
 
 `index.ts` hiện chưa export public API; các nơi sử dụng đang import trực tiếp từng file.
@@ -23,25 +33,36 @@ modules/auth/
 
 - `auth.controller.ts`: nhận body từ route handler, gọi schema/service và tạo `HttpResponse`.
 - `auth.schema.ts`: kiểm tra body chưa tin cậy (`unknown`) và trả input có kiểu cụ thể; dữ liệu sai thì ném `AppError`.
-- `auth.service.ts`: xử lý login/register, password hashing, phát hành token thử nghiệm, hash token để lưu và tra user ID khi middleware xác thực.
-- `auth.repository.ts`: hiện lưu account trong mảng in-memory; `seed()` nạp account mock.
-- `accessToken.repository.ts`: hợp đồng `store`, `findUserId`, `revokeByUserId`. Adapter Map nằm ở `infrastructure/database/tokenAccess.ts`.
+- `auth.service.ts`: xử lý login/register và password hashing; gọi `AccessTokenService` sau khi xác thực thông tin đăng nhập.
+- `auth.repository.ts` và `accessToken.repository.ts`: hợp đồng giữa service và adapter lưu trữ.
+- Adapter `InMemoryAuthRepository` trong `infrastructure/adapters/state/auth.state.ts` lưu account trong mảng in-memory; `app.ts` khởi tạo adapter bằng dữ liệu từ `infrastructure/adapters/data/mock.data.ts`.
 - `auth.types.ts`: kiểu input, user, account record và kết quả auth.
+- `accessToken.service.ts`: phát hành token, hash token, kiểm tra token và thu hồi token theo user.
+- Adapter `InMemoryAccessTokenRepository` trong `infrastructure/adapters/state/accessToken.state.ts` lưu hash token, user ID và hạn dùng trong `Map`.
 
 ## Luồng auth
 
 ```text
 route → AuthController → schema → AuthService
                                   ├── AuthRepository (account)
-                                  └── AccessTokenRepository (token)
+                                  └── AccessTokenService
+                                      └── AccessTokenRepository
 ```
 
 Login/register được khai báo trong [`routes/auth.router.ts`](../routes/auth.router.ts). Middleware HTTP xác thực token và dispatcher chuyển lỗi `AppError` thành JSON; module không ghi response vào socket.
 
+## Repository và adapter
+
+- Repository contract nằm trong module tương ứng; adapter cụ thể nằm trong `infrastructure/adapters/`.
+- `infrastructure/adapters/data/` chứa dữ liệu khởi tạo; `infrastructure/adapters/state/` là adapter in-memory và nguồn dữ liệu chính của Sprint 1.
+- Chưa có SQL adapter. Khi triển khai, query SQL thuộc adapter SQL trong `infrastructure/adapters/`, không thuộc service hoặc file `*.repository.ts`.
+- `createApp()` trong `app.ts` nhận repository contracts rồi constructor-inject chúng qua service, controller, router và dispatcher. `startServer()` chọn adapter in-memory cho ứng dụng đang chạy.
+- Quy tắc hành vi chi tiết được ghi trong [repository-contracts.md](../../docs/02_Architecture_and_Contracts/repository-contracts.md).
+
 ## Giới hạn hiện tại
 
 - Account repository và token repository hiện đều dùng memory; chưa có SQL.
-- `AuthService` cấu hình `AccessTokenRepository` khi app khởi động. Account repository hiện vẫn dùng static methods.
-- Login trả token thử nghiệm có tiền tố `test-token-` và hậu tố ngẫu nhiên. Chỉ hash token được lưu trong Map; token có hạn 24 giờ và mất khi server restart.
-- Route cần auth được middleware xác thực, nhưng dispatcher mới log `AuthenticatedContext`, chưa truyền context vào handler.
+- Mỗi lần gọi `createApp()` tạo dependency graph riêng; service không còn dùng cấu hình static/global.
+- `AccessTokenService` quản lý token thử nghiệm có tiền tố `test-token-`; chỉ hash được lưu trong Map, hạn dùng 24 giờ.
+- Dispatcher chỉ chạy middleware nếu route bật `authRequired`. Hiện health check được bảo vệ, còn login/register public. Dispatcher mới log `AuthenticatedContext`, chưa truyền context vào handler.
 - Chưa có module doctor, patient, appointment hay slot.

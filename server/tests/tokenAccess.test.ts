@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { InMemoryAccessTokenRepository } from "../src/infrastructure/database/tokenAccess.js";
+import { InMemoryAccessTokenRepository } from "../src/infrastructure/adapters/state/accessToken.state.js";
 
 describe("InMemoryAccessTokenRepository", () => {
   it("keeps a token valid until its expiry, then removes it", async () => {

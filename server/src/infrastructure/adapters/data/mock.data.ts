@@ -1,6 +1,6 @@
 import { scryptSync } from "node:crypto";
 
-import type { AuthRecord } from "../../modules/auth/auth.types.js";
+import type { AuthRecord } from "../../../modules/auth/auth.types.js";
 
 function createPasswordHash(password: string): string {
   const salt = "medicare-mock-salt";

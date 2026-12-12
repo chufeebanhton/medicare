@@ -1,11 +1,15 @@
-import { AuthService } from "./auth.service.js";
+import type { AuthService } from "./auth.service.js";
 import { parseLoginInput, parseRegisterInput } from "./auth.schema.js";
 import type { HttpResponse } from "../../infrastructure/http/route.types.js";
 
 export class AuthController {
-    static async login(body: unknown): Promise<HttpResponse> {
+    constructor(
+        private readonly authService: AuthService,
+    ) {}
+
+    login = async (body: unknown): Promise<HttpResponse> => {
         const input = parseLoginInput(body);
-        const result = await AuthService.login(input);
+        const result = await this.authService.login(input);
         return {
             statusCode: 200,
             body: {
@@ -14,11 +18,11 @@ export class AuthController {
                 data: result,
             },
         };
-    }
+    };
 
-    static async register(body: unknown): Promise<HttpResponse> {
+    register = async (body: unknown): Promise<HttpResponse> => {
         const input = parseRegisterInput(body);
-        const result = await AuthService.register(input);
+        const result = await this.authService.register(input);
 
         return {
             statusCode: 201,
@@ -28,5 +32,5 @@ export class AuthController {
                 data: result,
             },
         };
-    }
+    };
 }
