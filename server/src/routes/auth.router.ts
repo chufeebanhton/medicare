@@ -1,0 +1,15 @@
+import { AuthController } from "../modules/auth/auth.controller.js";
+import type { RouteDefinition } from "../infrastructure/http/route.types.js";
+
+export const authRouter: RouteDefinition[] = [
+    {
+        method: "POST",
+        path: "/login",
+        handler: AuthController.login,
+    },
+    {
+        method: "POST",
+        path: "/register",
+        handler: AuthController.register,
+    },
+];
