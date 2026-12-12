@@ -23,6 +23,7 @@ export function createApp({
     authRepository,
     accessTokenRepository,
 }: AppDependencies): RequestListener {
+    // Đây sẽ là phần adapter, sau này khi cần chuyển sang DB chỉ cần gắn vào đây
     const accessTokenService = new AccessTokenService(accessTokenRepository);
     const authService = new AuthService(authRepository, accessTokenService);
     const authController = new AuthController(authService);
