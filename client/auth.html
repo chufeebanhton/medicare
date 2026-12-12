@@ -67,7 +67,7 @@
                     </button>
                 </div>
 
-                <form class="auth-card" id="auth-form">
+                <form class="auth-card" id="auth-form" novalidate>
                     <div class="field field--full" data-register-only>
                         <label for="full-name">Họ và tên <span class="required-mark">*</span></label>
                         <input
@@ -88,24 +88,28 @@
                         </label>
                         <input
                             id="phone"
-                            name="phone"
+                            name="phoneNumber"
                             type="tel"
                             autocomplete="tel"
-                            placeholder="0901 234 567"
+                            inputmode="numeric"
+                            pattern="0[0-9]{9}"
+                            title="Nhập 10 chữ số, bắt đầu bằng 0."
+                            placeholder="0901234567"
                             required
                         >
                     </div>
 
                     <div class="field" data-register-only>
-                        <label for="email">Email</label>
+                        <label for="email">Email <span class="required-mark">*</span></label>
                         <input
                             id="email"
                             name="email"
                             type="email"
                             autocomplete="email"
                             placeholder="ten@gmail.com"
+                            data-register-required
+                            required
                         >
-                        <!-- <span class="field-hint">Không bắt buộc</span> -->
                     </div>
 
                     <div class="field">
@@ -150,7 +154,7 @@
                                 required
                                 readonly
                             >
-                            <input id="birth-date-value" name="birthDate" type="hidden">
+                            <input id="birth-date-value" name="dateOfBirth" type="hidden">
                             <button
                                 class="calendar-trigger"
                                 id="calendar-trigger"
@@ -189,9 +193,9 @@
                     <fieldset class="gender-field" data-register-only>
                         <legend>Giới tính <span class="required-mark">*</span></legend>
                         <div class="gender-options">
-                            <label><input type="radio" name="gender" value="male" data-register-required required> Nam</label>
-                            <label><input type="radio" name="gender" value="female"> Nữ</label>
-                            <label><input type="radio" name="gender" value="lgbt"> LGBT</label>
+                            <label><input type="radio" name="gender" value="MALE" data-register-required required> Nam</label>
+                            <label><input type="radio" name="gender" value="FEMALE"> Nữ</label>
+                            <label><input type="radio" name="gender" value="OTHER"> Khác</label>
                         </div>
                     </fieldset>
 
@@ -212,6 +216,31 @@
                 </form>
             </section>
         </main>
+    </div>
+
+    <div class="auth-error-modal" id="auth-error-modal" hidden>
+        <section
+            class="auth-error-dialog"
+            id="auth-error-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="auth-error-title"
+            aria-describedby="auth-error-description"
+            tabindex="-1"
+        >
+            <div class="auth-error-heading">
+                <span class="auth-error-icon" aria-hidden="true">!</span>
+                <div class="auth-error-copy">
+                    <h2 id="auth-error-title">Đăng ký không thành công</h2>
+                    <p id="auth-error-description">Vui lòng kiểm tra lại các thông tin không hợp lệ:</p>
+                </div>
+            </div>
+            <ul class="auth-error-list" id="auth-error-list"></ul>
+            <div class="auth-error-actions">
+                <button class="auth-error-close" type="button" id="auth-error-close">Đóng</button>
+                <button class="auth-error-review" type="button" id="auth-error-review">Kiểm tra thông tin</button>
+            </div>
+        </section>
     </div>
 
     <script type="module" src="/src/auth.ts"></script>

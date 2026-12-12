@@ -6,8 +6,9 @@ export type AuthMode = "register" | "login";
 export const initializeAuthMode = (
     elements: AuthElements,
     calendar: CalendarController,
+    initialMode: AuthMode = "register",
 ): (() => AuthMode) => {
-    let mode: AuthMode = "register";
+    let mode: AuthMode = initialMode;
     let requestedMode: AuthMode = mode;
     let isTransitioning = false;
 
@@ -17,10 +18,18 @@ export const initializeAuthMode = (
 
         elements.pageTitle.textContent = isLogin ? "Đăng nhập" : "Đăng ký tài khoản";
         elements.submitLabel.textContent = isLogin ? "Đăng nhập" : "Đăng ký tài khoản";
-        elements.phoneLabelText.textContent = isLogin ? "Số điện thoại hoặc Email" : "Số điện thoại";
-        elements.phoneInput.type = isLogin ? "text" : "tel";
-        elements.phoneInput.autocomplete = isLogin ? "username" : "tel";
-        elements.phoneInput.placeholder = isLogin ? "Nhập số điện thoại hoặc email" : "0901 234 567";
+        elements.phoneLabelText.textContent = isLogin ? "Email" : "Số điện thoại";
+        elements.phoneInput.type = isLogin ? "email" : "tel";
+        elements.phoneInput.name = isLogin ? "email" : "phoneNumber";
+        elements.phoneInput.autocomplete = isLogin ? "email" : "tel";
+        elements.phoneInput.inputMode = isLogin ? "email" : "numeric";
+        if (isLogin) {
+            elements.phoneInput.removeAttribute("pattern");
+        } else {
+            elements.phoneInput.pattern = "0[0-9]{9}";
+        }
+        elements.phoneInput.title = isLogin ? "" : "Nhập 10 chữ số, bắt đầu bằng 0.";
+        elements.phoneInput.placeholder = isLogin ? "ten@gmail.com" : "0901234567";
         elements.passwordInput.autocomplete = isLogin ? "current-password" : "new-password";
         elements.passwordInput.minLength = isLogin ? 0 : 8;
         elements.authForm.classList.toggle("auth-card--login", isLogin);
@@ -46,6 +55,7 @@ export const initializeAuthMode = (
         elements.patientLoginButton.hidden = isLogin;
         calendar.close();
         elements.message.textContent = "";
+        elements.message.classList.remove("form-message--success");
     };
 
     const setMode = (nextMode: AuthMode): void => {
@@ -91,6 +101,6 @@ export const initializeAuthMode = (
         elements.phoneInput.focus();
     });
 
-    applyMode("register");
+    applyMode(initialMode);
     return () => mode;
 };

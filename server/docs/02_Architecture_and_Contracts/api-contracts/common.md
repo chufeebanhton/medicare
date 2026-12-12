@@ -31,7 +31,10 @@ Tạo tài khoản. Endpoint public và không phát hành access token.
 {
   "fullName": "Nguyen Van A",
   "email": "patient@example.com",
-  "password": "secret123"
+  "password": "secret123",
+  "phoneNumber": "0901234567",
+  "gender": "FEMALE",
+  "dateOfBirth": "2000-01-15"
 }
 ```
 
@@ -40,6 +43,9 @@ Tạo tài khoản. Endpoint public và không phát hành access token.
 | `fullName` | string | Có | Không được rỗng sau khi trim; giá trị được trim trước khi lưu. |
 | `email` | string | Có | Không được rỗng; phải chứa `@`; được trim và chuyển thành lowercase trước khi lưu. |
 | `password` | string | Có | Không được rỗng; tối thiểu 8 ký tự. |
+| `phoneNumber` | string | Có | Trim; đúng 10 chữ số bắt đầu bằng `0`; phải duy nhất. |
+| `gender` | `Gender` | Có | Một trong `MALE`, `FEMALE`, `OTHER`. |
+| `dateOfBirth` | string | Có | Ngày hợp lệ theo `YYYY-MM-DD`; không ở tương lai. |
 
 Email validation hiện chỉ kiểm tra có chứa `@`, không phải kiểm tra đầy đủ theo chuẩn email.
 
@@ -54,19 +60,22 @@ HTTP `201 Created`:
   "data": {
     "id": 1,
     "fullName": "Nguyen Van A",
-    "email": "patient@example.com"
+    "email": "patient@example.com",
+    "phoneNumber": "0901234567",
+    "gender": "FEMALE",
+    "dateOfBirth": "2000-01-15"
   }
 }
 ```
 
-Response không chứa password hoặc password hash.
+Response không chứa password hoặc password hash. Endpoint không phát hành access token sau đăng ký.
 
 ### Lỗi
 
 | HTTP status | Trường hợp |
 |---:|---|
-| `400` | Body không hợp lệ, thiếu field, email không hợp lệ hoặc password ngắn hơn 8 ký tự. |
-| `409` | Email đã tồn tại sau khi chuẩn hóa. |
+| `400` | Body không hợp lệ, thiếu field, email/phone/gender/date không hợp lệ hoặc password ngắn hơn 8 ký tự. |
+| `409` | Email hoặc số điện thoại đã tồn tại sau khi chuẩn hóa. |
 
 ## `POST /auth/login`
 

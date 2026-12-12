@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064b53">
+    <title>Chọn bác sĩ | Medicare</title>
+    <link rel="stylesheet" href="/src/styles/variables.css">
+    <link rel="stylesheet" href="/src/styles/base.css">
+    <link rel="stylesheet" href="/src/features/auth/auth.css">
+    <link rel="stylesheet" href="/src/features/doctors/doctorSelection.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Tiến trình đặt lịch">
+            <a class="brand" href="/" aria-label="Medicare - trang chủ">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <rect x="3" y="3" width="34" height="34" rx="8" fill="currentColor"/>
+                        <path d="M20 10v20M10 20h20" stroke="#07545c" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand-copy">
+                    <strong>MediCare</strong>
+                </span>
+            </a>
+
+            <div class="sidebar-intro">
+                <h2>Đặt lịch khám bác sĩ</h2>
+                <p>Hoàn tất 4 bước để đặt lịch khám nhanh chóng.</p>
+            </div>
+            <nav class="step-list" aria-label="Các bước đặt lịch">
+                <div class="step step--complete">
+                    <span class="step-number">1</span>
+                    <span>Đăng nhập / Đăng ký</span>
+                </div>
+                <div class="step step--current" aria-current="step">
+                    <span class="step-number">2</span>
+                    <span>Chọn Bác sĩ</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span>Đặt lịch khám</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span>Xác nhận đặt lịch</span>
+                </div>
+            </nav>
+
+            <a class="back-link" href="/">← Quay lại đặt lịch</a>
+        </aside>
+
+        <main class="main-content">
+            <section class="doctor-page" aria-labelledby="doctor-page-title">
+                <header class="doctor-heading">
+                    <span class="step-progress">Bước 2/4</span>
+                    <h1 id="doctor-page-title">Chọn bác sĩ</h1>
+                    <p>Tìm bác sĩ phù hợp với nhu cầu thăm khám của bạn.</p>
+                </header>
+
+                <section class="recent-doctors" aria-labelledby="recent-doctors-title">
+                    <div class="recent-doctors-heading">
+                        <h2 id="recent-doctors-title">Bác sĩ bạn đã khám trước đó</h2>
+                        <p>Chọn một bác sĩ bạn muốn cho buổi lịch hẹn tiếp theo.</p>
+                    </div>
+                    <div class="recent-doctor-list" id="recent-doctor-list"></div>
+                </section>
+
+                <div class="doctor-toolbar">
+                    <label class="doctor-search" for="doctor-search-input">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <circle cx="8.75" cy="8.75" r="5.75" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <input
+                            id="doctor-search-input"
+                            name="doctorSearch"
+                            type="search"
+                            autocomplete="off"
+                            placeholder="Tìm bác sĩ theo tên"
+                        >
+                    </label>
+                    <label class="doctor-sort" for="doctor-sort-select">
+                        <span class="visually-hidden">Sắp xếp danh sách bác sĩ</span>
+                        <select id="doctor-sort-select" name="doctorSort">
+                            <option value="availability">Lịch khám gần nhất</option>
+                            <option value="name">Tên bác sĩ</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div
+                    class="specialty-filters"
+                    id="specialty-filter-select"
+                    role="group"
+                    aria-label="Lọc theo chuyên khoa"
+                >
+                    <button class="specialty-filter specialty-filter--active" type="button" data-specialty="all" aria-pressed="true">Tất cả</button>
+                    <button class="specialty-filter" type="button" data-specialty="Khám tổng quát" aria-pressed="false">Khám tổng quát</button>
+                    <button class="specialty-filter" type="button" data-specialty="Tim mạch" aria-pressed="false">Tim mạch</button>
+                    <button class="specialty-filter" type="button" data-specialty="Da liễu" aria-pressed="false">Da liễu</button>
+                    <button class="specialty-filter" type="button" data-specialty="Nhi khoa" aria-pressed="false">Nhi khoa</button>
+                </div>
+
+                <p class="doctor-sort-note">
+                    Danh sách xếp theo lịch trống gần nhất để bạn được khám sớm hơn.
+                </p>
+
+                <div class="doctor-list" id="doctor-list" aria-live="polite"></div>
+                <p class="doctor-empty-state" id="doctor-empty-state" hidden>
+                    Không tìm thấy bác sĩ phù hợp. Hãy thử từ khóa hoặc chuyên khoa khác.
+                </p>
+
+                <footer class="doctor-selection-footer">
+                    <p id="selected-doctor-label" aria-live="polite"></p>
+                    <button class="primary-button" id="continue-doctor-selection" type="button">
+                        Tiếp tục
+                    </button>
+                </footer>
+                <p class="doctor-feedback" id="doctor-feedback" role="status" aria-live="polite"></p>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="/src/features/doctors/index.ts"></script>
+</body>
+</html>
