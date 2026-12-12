@@ -58,9 +58,19 @@ describe("AuthService", () => {
       fullName: "Test User",
       email: "Test@Example.com",
       password: "secret123",
+      phoneNumber: "0901234567",
+      gender: "FEMALE",
+      dateOfBirth: "1997-04-12",
     });
 
     expect(user.email).toBe("test@example.com");
+    await expect(
+      authRepository.findByEmail(user.email),
+    ).resolves.toMatchObject({
+      phoneNumber: "0901234567",
+      gender: "FEMALE",
+      dateOfBirth: "1997-04-12",
+    });
 
     const result = await authService.login({
       email: " TEST@example.com ",
@@ -76,6 +86,9 @@ describe("AuthService", () => {
       fullName: "Test User",
       email: "test@example.com",
       password: "secret123",
+      phoneNumber: "0901234568",
+      gender: "MALE",
+      dateOfBirth: "1997-04-12",
     });
 
     await expect(
@@ -109,6 +122,9 @@ describe("AuthService", () => {
       fullName: "First User",
       email: "test@example.com",
       password: "secret123",
+      phoneNumber: "0901234568",
+      gender: "MALE",
+      dateOfBirth: "1997-04-12",
     });
 
     await expect(
@@ -116,7 +132,72 @@ describe("AuthService", () => {
         fullName: "Second User",
         email: "TEST@example.com",
         password: "secret456",
+        phoneNumber: "0901234569",
+        gender: "FEMALE",
+        dateOfBirth: "1998-04-12",
       }),
     ).rejects.toThrow("Email already exists");
+  });
+
+  it("rejects duplicate phone numbers", async () => {
+    await authService.register({
+      fullName: "First User",
+      email: "first@example.com",
+      password: "secret123",
+      phoneNumber: "0901234568",
+      gender: "MALE",
+      dateOfBirth: "1997-04-12",
+    });
+
+    await expect(
+      authService.register({
+        fullName: "Second User",
+        email: "second@example.com",
+        password: "secret456",
+        phoneNumber: "0901234567",
+        gender: "FEMALE",
+        dateOfBirth: "1998-04-12",
+      }),
+    ).rejects.toMatchObject({
+      message: "Phone number already exists",
+      statusCode: 409,
+    });
+  });
+
+  it("preserves phone uniqueness for concurrent registrations", async () => {
+    const registrations = await Promise.allSettled([
+      authService.register({
+        fullName: "First User",
+        email: "first@example.com",
+        password: "secret123",
+        phoneNumber: "0901234568",
+        gender: "MALE",
+        dateOfBirth: "1997-04-12",
+      }),
+      authService.register({
+        fullName: "Second User",
+        email: "second@example.com",
+        password: "secret456",
+        phoneNumber: "0901234568",
+        gender: "FEMALE",
+        dateOfBirth: "1998-04-12",
+      }),
+    ]);
+    const fulfilled = registrations.filter(
+      (result) => result.status === "fulfilled",
+    );
+    const rejected = registrations.find(
+      (result) => result.status === "rejected",
+    );
+
+    expect(fulfilled).toHaveLength(1);
+    expect(rejected?.status).toBe("rejected");
+
+    if (rejected?.status === "rejected") {
+      expect(rejected.reason).toMatchObject({
+        message: "Phone number already exists",
+        statusCode: 409,
+      });
+    }
   });
 });

@@ -1,6 +1,6 @@
 # Quy tắc kiểm tra dữ liệu (validation)
 
-> **Trạng thái:** DRAFT | **Cập nhật:** 2026-12-09 | **Chủ sở hữu:** Khoa
+> **Trạng thái:** DRAFT | **Cập nhật:** 2026-12-13 | **Chủ sở hữu:** Khoa
 
 Nhóm tự viết validation và transformation bằng tay (không dùng Zod hay thư viện validation) để học.
 Nguồn: tài liệu "PA ( Tuấn )" (Google Doc) và API Contracts v1.0. Các quy tắc dưới đây chỉ là đề xuất, chưa phải quy tắc cứng.
@@ -17,6 +17,20 @@ Mọi chuỗi: `trim()` đầu và cuối trước khi kiểm tra.
 | Email | Không bắt buộc. Nếu có thì dạng `ten@mien.xx`, và duy nhất |
 | Ghi chú / lý do khám | Chuỗi thuần; hiển thị bằng `textContent`, không dùng `innerHTML` |
 | Đặt lịch | Không đặt trùng một khung giờ đã có người đặt |
+
+## Đăng ký hiện tại trong server
+
+Các quy tắc dưới đây mô tả phần mở rộng hiện tại của `POST /api/v1/auth/register`, không thay thế BE handoff. Handoff đang mô tả đăng ký bằng `phone`, `dob` và `verificationToken`; quyết định B3 lại ghi đăng ký/OTP ngoài Sprint 1. Vì vậy đây là lựa chọn triển khai trên nhánh hiện tại, cần API owner xác nhận trước khi coi là contract sản phẩm.
+
+| Trường | Bắt buộc | Quy tắc đang triển khai |
+| --- | --- | --- |
+| `phoneNumber` | Có | Trim; đúng 10 chữ số và bắt đầu bằng `0`; không trùng với account khác. |
+| `gender` | Có | Trim; chỉ nhận `MALE`, `FEMALE` hoặc `OTHER` theo Common Contract. |
+| `dateOfBirth` | Có | Trim; ngày lịch hợp lệ theo `YYYY-MM-DD`; không ở tương lai. |
+
+Luồng hiện tại vẫn yêu cầu `email` cùng `fullName` và `password`, chưa có OTP. Email và số điện thoại trùng trả `409`; in-memory adapter kiểm tra tính duy nhất ngay trong thao tác tạo account để xử lý request cạnh tranh. SQL adapter sau này cần unique constraint và ánh xạ duplicate tương ứng về `409`. Password đăng ký hiện tối thiểu 8 ký tự theo schema server.
+
+Form client hiện có các giá trị `male`, `female`, `lgbt` và chưa gọi API; chúng chưa khớp enum server `MALE`, `FEMALE`, `OTHER`. Cần thống nhất ánh xạ/nhãn trước khi kết nối form với endpoint.
 
 ## Sau MVP (ý tưởng, chưa áp dụng)
 

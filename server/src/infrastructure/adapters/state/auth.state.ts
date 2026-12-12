@@ -1,4 +1,7 @@
-import type { AuthRepository } from "../../../modules/auth/auth.repository.js";
+import {
+  AuthRepositoryConflictError,
+  type AuthRepository,
+} from "../../../modules/auth/auth.repository.js";
 import type { AuthRecord } from "../../../modules/auth/auth.types.js";
 
 export class InMemoryAuthRepository implements AuthRepository {
@@ -24,7 +27,19 @@ export class InMemoryAuthRepository implements AuthRepository {
     return this.users.some((user) => user.email === email);
   }
 
+  async existsByPhoneNumber(phoneNumber: string): Promise<boolean> {
+    return this.users.some((user) => user.phoneNumber === phoneNumber);
+  }
+
   async create(data: Omit<AuthRecord, "id">): Promise<AuthRecord> {
+    if (this.users.some((user) => user.email === data.email)) {
+      throw new AuthRepositoryConflictError("email");
+    }
+
+    if (this.users.some((user) => user.phoneNumber === data.phoneNumber)) {
+      throw new AuthRepositoryConflictError("phoneNumber");
+    }
+
     const user: AuthRecord = {
       id: this.users.length + 1,
       ...data,

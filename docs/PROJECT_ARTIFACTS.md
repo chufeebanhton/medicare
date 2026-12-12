@@ -1,6 +1,6 @@
 # Project artifacts (router)
 
-> **Trạng thái:** DRAFT | **Cập nhật:** 2026-12-09 | **Chủ sở hữu:** Tuấn
+> **Trạng thái:** DRAFT | **Cập nhật:** 2026-12-13 | **Chủ sở hữu:** Tuấn
 
 Mục lục và bộ định tuyến cho mọi tài liệu trong `docs/`. **Agent và thành viên đọc file này trước**, rồi chỉ mở file cần. Khi thêm, đổi tên hoặc chuyển file, sửa bảng này trong cùng PR (hoặc chạy `/context-update`).
 
@@ -15,7 +15,7 @@ Mục lục và bộ định tuyến cho mọi tài liệu trong `docs/`. **Agen
 | Thiết kế đầy đủ của BE (kiến trúc, API, mã lỗi chung) | `02_Architecture_and_Contracts/architecture.md`, `api-design-final.md`, `api-contracts/common.md` | Nguyên | DRAFT | 2026-12-09 |
 | Mô hình dữ liệu, sơ đồ | `02_Architecture_and_Contracts/data-model.md`, `diagrams.md` | Nguyên | DRAFT | 2026-12-09 |
 | Xung đột còn mở giữa các tài liệu | `02_Architecture_and_Contracts/open-conflicts.md` | Vỹ | DRAFT | 2026-12-09 |
-| Quy tắc nghiệp vụ, kiểm tra dữ liệu | `01_Requirements/business-rules.md`, `validation-rules.md` | Khoa | DRAFT | 2026-12-09 |
+| Quy tắc nghiệp vụ, kiểm tra dữ liệu | `01_Requirements/business-rules.md`, `validation-rules.md` | Khoa | DRAFT | 2026-12-13 |
 | Selector, `data-testid`, trạng thái UI | `03_Frontend_Design/frontend-spec.md` | Ly | DRAFT | 2026-12-09 |
 | Màu, font, thành phần (trực quan) | `../DESIGN.md` | Lộc | DRAFT | 2026-12-09 |
 | Kế hoạch test, trường hợp test | `04_Testing/test-plan.md` | Vỹ | DRAFT | 2026-12-09 |

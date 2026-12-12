@@ -32,10 +32,10 @@ infrastructure/adapters/
 ## Vai trò các lớp auth
 
 - `auth.controller.ts`: nhận body từ route handler, gọi schema/service và tạo `HttpResponse`.
-- `auth.schema.ts`: kiểm tra body chưa tin cậy (`unknown`) và trả input có kiểu cụ thể; dữ liệu sai thì ném `AppError`.
+- `auth.schema.ts`: kiểm tra body chưa tin cậy (`unknown`) và trả input có kiểu cụ thể; đăng ký yêu cầu `phoneNumber`, `gender`, `dateOfBirth` hợp lệ, dữ liệu sai thì ném `AppError`.
 - `auth.service.ts`: xử lý login/register và password hashing; gọi `AccessTokenService` sau khi xác thực thông tin đăng nhập.
-- `auth.repository.ts` và `accessToken.repository.ts`: hợp đồng giữa service và adapter lưu trữ.
-- Adapter `InMemoryAuthRepository` trong `infrastructure/adapters/state/auth.state.ts` lưu account trong mảng in-memory; `app.ts` khởi tạo adapter bằng dữ liệu từ `infrastructure/adapters/data/mock.data.ts`.
+- `auth.repository.ts` và `accessToken.repository.ts`: hợp đồng giữa service và adapter lưu trữ. Account contract có kiểm tra tồn tại theo email và số điện thoại.
+- Adapter `InMemoryAuthRepository` trong `infrastructure/adapters/state/auth.state.ts` lưu account cùng thông tin hồ sơ trong mảng in-memory và bảo vệ tính duy nhất khi tạo; `app.ts` khởi tạo adapter bằng dữ liệu từ `infrastructure/adapters/data/mock.data.ts`.
 - `auth.types.ts`: kiểu input, user, account record và kết quả auth.
 - `accessToken.service.ts`: phát hành token, hash token, kiểm tra token và thu hồi token theo user.
 - Adapter `InMemoryAccessTokenRepository` trong `infrastructure/adapters/state/accessToken.state.ts` lưu hash token, user ID và hạn dùng trong `Map`.
@@ -57,7 +57,7 @@ Login/register được khai báo trong [`routes/auth.router.ts`](../routes/auth
 - `infrastructure/adapters/data/` chứa dữ liệu khởi tạo; `infrastructure/adapters/state/` là adapter in-memory và nguồn dữ liệu chính của Sprint 1.
 - Chưa có SQL adapter. Khi triển khai, query SQL thuộc adapter SQL trong `infrastructure/adapters/`, không thuộc service hoặc file `*.repository.ts`.
 - `createApp()` trong `app.ts` nhận repository contracts rồi constructor-inject chúng qua service, controller, router và dispatcher. `startServer()` chọn adapter in-memory cho ứng dụng đang chạy.
-- Quy tắc hành vi chi tiết được ghi trong [repository-contracts.md](../../docs/02_Architecture_and_Contracts/repository-contracts.md).
+- Quy tắc validation đang triển khai được ghi trong [validation-rules.md](../../../docs/01_Requirements/validation-rules.md); đây chưa phải xác nhận thay đổi BE handoff.
 
 ## Giới hạn hiện tại
 

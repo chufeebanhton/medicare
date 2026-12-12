@@ -15,5 +15,8 @@ export const mockAuthRecords: AuthRecord[] = [
     fullName: "Nguyen Van A",
     email: "patient@medicare.local",
     passwordHash: createPasswordHash("secret123"),
+    phoneNumber: "0901234567",
+    gender: "MALE",
+    dateOfBirth: "1997-04-12",
   },
 ];

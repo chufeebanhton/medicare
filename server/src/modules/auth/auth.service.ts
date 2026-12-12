@@ -9,11 +9,13 @@ import { promisify } from "node:util";
 
 import { AppError } from "../../shared/errors/AppError.js";
 import type { AccessTokenService } from "../accessToken/accessToken.service.js";
+import { AuthRepositoryConflictError } from "./auth.repository.js";
 import type { AuthRepository } from "./auth.repository.js";
 
 import type {
     LoginInput,
     RegisterInput,
+    AuthRecord,
     AuthUser,
     AuthResult,
 } from "./auth.types.js";
@@ -77,6 +79,9 @@ export class AuthService {
                 id: account.id,
                 fullName: account.fullName,
                 email: account.email,
+                phoneNumber: account.phoneNumber,
+                gender: account.gender,
+                dateOfBirth: account.dateOfBirth
             },
             accessToken,
         };
@@ -85,23 +90,51 @@ export class AuthService {
     async register(input: RegisterInput): Promise<AuthUser> {
         const email = input.email.trim().toLowerCase();
         const fullName = input.fullName.trim();
+        const phoneNumber = input.phoneNumber.trim();
         const exists = await this.repository.existsByEmail(email);
 
         if (exists) {
             throw new AppError("Email already exists", 409);
         }
 
+        const phoneNumberExists =
+            await this.repository.existsByPhoneNumber(phoneNumber);
+
+        if (phoneNumberExists) {
+            throw new AppError("Phone number already exists", 409);
+        }
+
         const passwordHash = await hashPassword(input.password);
-        const account = await this.repository.create({
-            fullName,
-            email,
-            passwordHash,
-        });
+        let account: AuthRecord;
+
+        try {
+            account = await this.repository.create({
+                fullName,
+                email,
+                passwordHash,
+                phoneNumber,
+                gender: input.gender,
+                dateOfBirth: input.dateOfBirth.trim(),
+            });
+        } catch (error) {
+            if (!(error instanceof AuthRepositoryConflictError)) {
+                throw error;
+            }
+
+            const message = error.field === "email"
+                ? "Email already exists"
+                : "Phone number already exists";
+
+            throw new AppError(message, 409);
+        }
 
         return {
             id: account.id,
             fullName: account.fullName,
             email: account.email,
+            phoneNumber: account.phoneNumber,
+            gender: account.gender,
+            dateOfBirth: account.dateOfBirth
         };
     }
 }

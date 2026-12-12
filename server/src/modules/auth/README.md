@@ -10,7 +10,7 @@ Module `auth/` xử lý đăng ký, đăng nhập và xác thực thông tin acc
 4. Controller trả token thô trong `data.accessToken` để client gửi ở request sau.
 5. Nếu password sai với email tồn tại, `AuthService` yêu cầu `AccessTokenService` thu hồi token của account đó rồi trả lỗi `401`. Nếu email không tồn tại thì không có account để thu hồi.
 
-Register chuẩn hóa email tương tự, trả lỗi `409` nếu email đã tồn tại và hiện không cấp token.
+Register yêu cầu `fullName`, `email`, `password`, `phoneNumber`, `gender` và `dateOfBirth`. Email được chuẩn hóa; `phoneNumber` phải là 10 chữ số bắt đầu bằng `0`; `gender` nhận `MALE`, `FEMALE` hoặc `OTHER`; `dateOfBirth` dùng `YYYY-MM-DD`, là ngày hợp lệ và không ở tương lai. Email hoặc số điện thoại trùng trả lỗi `409`. Ba trường hồ sơ được lưu cùng account nhưng response đăng ký vẫn chỉ trả `id`, `fullName` và `email`; register không cấp token.
 
 ## Ranh giới với module access token
 
@@ -18,7 +18,9 @@ Register chuẩn hóa email tương tự, trả lỗi `409` nếu email đã t�
 
 Account persistence cũng được tách qua [`AuthRepository`](./auth.repository.ts); adapter in-memory hiện tại là [`InMemoryAuthRepository`](../../infrastructure/adapters/state/auth.state.ts). Dữ liệu account mẫu nằm trong [`mock.data.ts`](../../infrastructure/adapters/data/mock.data.ts).
 
-Repository files chỉ định nghĩa contract cho service. Khi thêm SQL, query sẽ nằm trong SQL adapter dưới `infrastructure/adapters/`, không nằm trong `AuthService` hay repository contract. Hành vi contract được mô tả trong [repository-contracts.md](../../../docs/02_Architecture_and_Contracts/repository-contracts.md).
+Repository files chỉ định nghĩa contract cho service. Khi thêm SQL, query sẽ nằm trong SQL adapter dưới `infrastructure/adapters/`, không nằm trong `AuthService` hay repository contract. Quy tắc validation cụ thể được ghi trong [validation-rules.md](../../../../docs/01_Requirements/validation-rules.md).
+
+Đây là phần mở rộng của implementation email/password hiện tại. Nó chưa đồng nhất với BE handoff đăng ký bằng phone + OTP; xem trạng thái và giới hạn trong validation rules trước khi xem đây là API contract đã được duyệt.
 
 ## Token và middleware
 
