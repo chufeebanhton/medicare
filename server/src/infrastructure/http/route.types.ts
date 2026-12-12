@@ -22,6 +22,7 @@ export interface RouteDefinition {
   method: HttpMethod;
   path: string;
   handler: RouteHandler;
+  authRequired?: boolean;
 }
 
 export interface RouteGroup {

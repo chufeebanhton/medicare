@@ -1,6 +1,6 @@
 # Modules
 
-Thư mục `modules/` nhóm code theo chức năng nghiệp vụ. Mỗi module nên sở hữu luồng của mình, ví dụ auth, doctors hoặc appointments; không đưa xử lý HTTP cấp thấp hay truy vấn database trực tiếp vào controller/service.
+`modules/` nhóm code theo chức năng nghiệp vụ. Mỗi module sở hữu controller, service, repository, schema và types của chức năng đó. Không xử lý HTTP socket hoặc query SQL trực tiếp trong controller/service.
 
 ## Module hiện có
 
@@ -11,35 +11,37 @@ modules/auth/
 ├── auth.controller.ts
 ├── auth.service.ts
 ├── auth.repository.ts
+├── accessToken.repository.ts
 ├── auth.schema.ts
 ├── auth.types.ts
 └── index.ts
 ```
 
-`index.ts` hiện chưa export public API; code bên ngoài module đang import trực tiếp các file cần dùng.
+`index.ts` hiện chưa export public API; các nơi sử dụng đang import trực tiếp từng file.
 
-## Vai trò các lớp trong auth
+## Vai trò các lớp auth
 
-- `auth.controller.ts`: nhận body từ route handler, gọi schema để parse/validate, gọi service và tạo `HttpResponse`.
-- `auth.schema.ts`: kiểm tra body đầu vào chưa tin cậy (`unknown`) và trả về input có kiểu cụ thể; dữ liệu sai sẽ ném `AppError`.
-- `auth.service.ts`: xử lý nghiệp vụ đăng nhập/đăng ký, chuẩn hóa email, kiểm tra mật khẩu và gọi repository.
-- `auth.repository.ts`: hiện truy vấn và ghi account vào mảng trong memory; `seed()` nạp dữ liệu mock.
-- `auth.types.ts`: khai báo kiểu input, user, record và kết quả auth.
+- `auth.controller.ts`: nhận body từ route handler, gọi schema/service và tạo `HttpResponse`.
+- `auth.schema.ts`: kiểm tra body chưa tin cậy (`unknown`) và trả input có kiểu cụ thể; dữ liệu sai thì ném `AppError`.
+- `auth.service.ts`: xử lý login/register, password hashing, phát hành token thử nghiệm, hash token để lưu và tra user ID khi middleware xác thực.
+- `auth.repository.ts`: hiện lưu account trong mảng in-memory; `seed()` nạp account mock.
+- `accessToken.repository.ts`: hợp đồng `store`, `findUserId`, `revokeByUserId`. Adapter Map nằm ở `infrastructure/database/tokenAccess.ts`.
+- `auth.types.ts`: kiểu input, user, account record và kết quả auth.
 
 ## Luồng auth
 
 ```text
-route → AuthController → schema → AuthService → AuthRepository
-                    ← HttpResponse
+route → AuthController → schema → AuthService
+                                  ├── AuthRepository (account)
+                                  └── AccessTokenRepository (token)
 ```
 
-Routes hiện đăng ký `POST /api/v1/auth/login` và `POST /api/v1/auth/register`; xem [`routes/README.md`](../routes/README.md). HTTP dispatcher chuyển lỗi `AppError` thành JSON error response; module không tự ghi response vào socket.
+Login/register được khai báo trong [`routes/auth.router.ts`](../routes/auth.router.ts). Middleware HTTP xác thực token và dispatcher chuyển lỗi `AppError` thành JSON; module không ghi response vào socket.
 
 ## Giới hạn hiện tại
 
-- Repository là implementation in-memory, không phải SQL repository.
-- Service gọi trực tiếp các static method của `AuthRepository`; repository contract chưa được tách thành interface và chưa có dependency injection.
-- Login trả `accessToken: null`; chưa triển khai token.
-- Chưa có modules cho doctor, patient, appointment hay slot.
-
-Khi thêm chức năng, tạo module theo nghiệp vụ và giữ ranh giới controller → service → repository. Chỉ thêm router/endpoint cho chức năng khi cần expose qua HTTP. Khi chuyển sang SQL, có thể thay repository implementation; để service không phải đổi theo database, cần tách contract và inject implementation trước hoặc cùng lúc với migration.
+- Account repository và token repository hiện đều dùng memory; chưa có SQL.
+- `AuthService` cấu hình `AccessTokenRepository` khi app khởi động. Account repository hiện vẫn dùng static methods.
+- Login trả token thử nghiệm có tiền tố `test-token-` và hậu tố ngẫu nhiên. Chỉ hash token được lưu trong Map; token có hạn 24 giờ và mất khi server restart.
+- Route cần auth được middleware xác thực, nhưng dispatcher mới log `AuthenticatedContext`, chưa truyền context vào handler.
+- Chưa có module doctor, patient, appointment hay slot.

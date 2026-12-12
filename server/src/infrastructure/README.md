@@ -1,6 +1,6 @@
 # Infrastructure
 
-Thư mục `infrastructure/` chứa các chi tiết kết nối ứng dụng với môi trường bên ngoài, hiện gồm HTTP và nguồn dữ liệu mock. Đây là phần kỹ thuật của ứng dụng; quy tắc nghiệp vụ thuộc các module.
+`infrastructure/` chứa adapter và chi tiết kỹ thuật kết nối ứng dụng với HTTP hoặc nơi lưu dữ liệu. Quy tắc nghiệp vụ auth nằm trong module `auth`; dispatcher không tự kiểm tra mật khẩu hay truy cập Map token.
 
 ## Cấu trúc hiện tại
 
@@ -9,33 +9,39 @@ infrastructure/
 ├── http/
 │   ├── bodyParser.ts
 │   ├── dispatcher.ts
-│   └── route.types.ts
+│   ├── route.types.ts
+│   └── middleware/
+│       └── accessToken.middleware.ts
 └── database/
-    └── mockData.ts
+    ├── mockData.ts
+    └── tokenAccess.ts
 ```
 
 ## HTTP
 
-- [`dispatcher.ts`](./http/dispatcher.ts) nhận `IncomingMessage` và `ServerResponse` từ [`app.ts`](../app.ts). Nó chuẩn hóa URL, tìm route đã đăng ký, đọc body khi cần, gọi route handler và gửi JSON response.
-- [`bodyParser.ts`](./http/bodyParser.ts) đọc body JSON, giới hạn kích thước 1 MB và ném `BodyParserError` nếu content type, kích thước hoặc JSON không hợp lệ.
-- [`route.types.ts`](./http/route.types.ts) định nghĩa method, route group, handler và response contract mà dispatcher sử dụng.
+- `dispatcher.ts` chuẩn hóa URL, tìm route theo path và method, chạy middleware nếu route có `authRequired`, đọc body nếu cần, gọi handler và gửi response.
+- `bodyParser.ts` parse JSON cho request có body, giới hạn body ở 1 MB và ném `BodyParserError` khi request không hợp lệ.
+- `middleware/accessToken.middleware.ts` đọc `Authorization: Bearer <token>`, gọi verifier được truyền vào và trả `userId` hoặc ném lỗi `401`.
+- `route.types.ts` định nghĩa route, handler và HTTP response.
 
-Dispatcher trả `404` khi không tìm thấy path, `405` khi path có nhưng method không khớp, chuyển `AppError` và `BodyParserError` thành error response, còn lỗi không dự kiến được log và trả `500`.
+Middleware được gọi sau khi route và method đã khớp, trước khi dispatcher đọc body. Lỗi `AppError` và `BodyParserError` được dispatcher chuyển thành JSON response; lỗi không dự kiến được log và trả `500`.
 
-## Database và mock data
+Hiện dispatcher xác thực token nhưng chỉ log `AuthenticatedContext`; `RouteHandler` chưa nhận context này.
 
-[`database/mockData.ts`](./database/mockData.ts) hiện chỉ cung cấp account mẫu cho auth. [`app.ts`](../app.ts) nạp dữ liệu đó vào `AuthRepository` khi khởi động server.
+## Database và token store
 
-Hiện tại chưa có kết nối SQL: `mockData.ts` là dữ liệu seed, còn `AuthRepository` giữ và truy vấn dữ liệu trong memory. Dữ liệu đăng ký trong lúc server chạy sẽ mất khi server khởi động lại.
+- `database/mockData.ts` chứa account mẫu. `app.ts` seed dữ liệu này vào `AuthRepository` khi server khởi động.
+- `database/tokenAccess.ts` implement hợp đồng `AccessTokenRepository` bằng `Map`. Map lưu hash SHA-256 của token, `userId` và `expiresAt`; token hết hạn sau 24 giờ, hết hạn khi tra cứu thì bị xóa.
+- `app.ts` tạo `InMemoryAccessTokenRepository` và cấu hình nó cho `AuthService`.
 
-Khi bổ sung loại dữ liệu mock mới, khai báo dữ liệu có kiểu tương ứng trong khu vực database và seed vào repository của module. Khi triển khai SQL, bổ sung connection/schema và repository SQL; không đặt query database trong dispatcher hoặc body parser.
+Hiện chưa có SQL. Map đang là **nguồn lưu token chính**, không phải cache trước database. Token bị mất khi server restart. Khi có SQL, có thể thay adapter bằng SQL; nếu muốn dùng Map để giảm truy vấn DB thì cần thiết kế cache và đồng bộ thu hồi/hết hạn giữa các server instance.
 
-## Luồng request
+## Luồng request được bảo vệ
 
 ```text
-app.ts → dispatcher → bodyParser (nếu request có body)
-       → route handler/controller → service → repository
-       → dispatcher gửi JSON response
+app.ts → dispatcher → chọn route/method
+       → access-token middleware → AuthService → AccessTokenRepository
+       → body parser (nếu cần) → handler → JSON response
 ```
 
-`app.ts` mở HTTP server và chuyển request vào dispatcher; dispatcher điều phối vòng đời request/response, còn body parser chỉ phụ trách đọc/parse body.
+Route public bỏ qua middleware. Dispatcher không nên chứa token store hay logic kiểm tra token.

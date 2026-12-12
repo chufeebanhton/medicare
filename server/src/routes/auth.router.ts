@@ -6,10 +6,12 @@ export const authRouter: RouteDefinition[] = [
         method: "POST",
         path: "/login",
         handler: AuthController.login,
+        authRequired: false // đánh dấu bảo vệ
     },
     {
         method: "POST",
         path: "/register",
         handler: AuthController.register,
+        authRequired: false
     },
 ];

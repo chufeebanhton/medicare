@@ -6,6 +6,9 @@ import type {
 import { registerRouters } from "../../routes/index.js";
 import { readBody, BodyParserError } from "./bodyParser.js";
 import { AppError } from "../../shared/errors/AppError.js";
+import { AuthService } from "../../modules/auth/auth.service.js";
+
+import { createAccessTokenMiddleware } from "./middleware/accessToken.middleware.js";
 
 import type {
   HttpMethod,
@@ -24,6 +27,11 @@ const routes: RouteDefinition[] = routeGroups.flatMap(
       path: normalizePath(group.prefix, route.path)
     }));
   }
+);
+
+// Kết nối middleware HTTP với AuthService để tra user từ access token.
+const requireAccessToken = createAccessTokenMiddleware(
+  (token) => AuthService.findUserIdByAccessToken(token),
 );
 
 function normalizePath(...parts: string[]): string {
@@ -107,7 +115,6 @@ export async function dispatchRequest(
     const matchedRoutes = routes.filter(
       (route) => route.path === pathname
     );
-    console.log(matchedRoutes);
     if (matchedRoutes.length === 0) {
       sendError(res, 404, "Route not found");
       return;
@@ -127,6 +134,12 @@ export async function dispatchRequest(
 
       sendError(res, 405, "Method not allowed");
       return;
+    }
+    
+    // Kiểm tra xem router có bật bảo vệ accesstoken không?
+    if (route.authRequired) {
+      const authenticatedContext = await requireAccessToken(req);
+      console.log("[Auth Context]:", authenticatedContext);
     }
 
     // 5. Đọc request body nếu cần.

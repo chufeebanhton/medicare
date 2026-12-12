@@ -25,5 +25,5 @@ export interface AuthRecord {
 
 export interface AuthResult {
     user: AuthUser;
-    accessToken: string | null;
+    accessToken: string;
 }

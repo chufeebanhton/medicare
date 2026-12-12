@@ -1,8 +1,14 @@
 
-import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import {
+    createHash,
+    randomBytes,
+    scrypt,
+    timingSafeEqual,
+} from "node:crypto";
 import { promisify } from "node:util";
 
 import { AppError } from "../../shared/errors/AppError.js";
+import type { AccessTokenRepository } from "./accessToken.repository.js";
 import { AuthRepository } from "./auth.repository.js";
 
 import type {
@@ -13,6 +19,12 @@ import type {
 } from "./auth.types.js";
 
 const scryptAsync = promisify(scrypt);
+const ACCESS_TOKEN_LIFETIME_MS = 24 * 60 * 60 * 1000;
+const TEST_ACCESS_TOKEN_PREFIX = "test-token-";
+
+function hashAccessToken(token: string): string {
+    return createHash("sha256").update(token).digest("hex");
+}
 
 async function hashPassword(password: string): Promise<string> {
     const salt = randomBytes(16).toString("hex");
@@ -41,6 +53,22 @@ async function verifyPassword(
 }
 
 export class AuthService {
+    private static accessTokenRepository: AccessTokenRepository | null = null;
+
+    static configureAccessTokenRepository(
+        repository: AccessTokenRepository
+    ): void {
+        this.accessTokenRepository = repository;
+    }
+
+    private static getAccessTokenRepository(): AccessTokenRepository {
+        if (!this.accessTokenRepository) {
+            throw new Error("Access token repository is not configured");
+        }
+
+        return this.accessTokenRepository;
+    }
+
     static async login(input: LoginInput): Promise<AuthResult> {
         const email = input.email.trim().toLowerCase();
         const account = await AuthRepository.findByEmail(email);
@@ -55,8 +83,18 @@ export class AuthService {
         );
 
         if (!validPassword) {
+            await this.getAccessTokenRepository().revokeByUserId(account.id);
             throw new AppError("Invalid email or password", 401);
         }
+
+        const accessToken = `${TEST_ACCESS_TOKEN_PREFIX}${randomBytes(16).toString("hex")}`;
+        const tokenHash = hashAccessToken(accessToken);
+
+        await this.getAccessTokenRepository().store(
+            tokenHash,
+            account.id,
+            Date.now() + ACCESS_TOKEN_LIFETIME_MS,
+        );
 
         return {
             user: {
@@ -64,8 +102,16 @@ export class AuthService {
                 fullName: account.fullName,
                 email: account.email,
             },
-            accessToken: null,
+            accessToken,
         };
+    }
+
+    static async findUserIdByAccessToken(
+        accessToken: string
+    ): Promise<number | null> {
+        return this.getAccessTokenRepository().findUserId(
+            hashAccessToken(accessToken),
+        );
     }
 
     static async register(input: RegisterInput): Promise<AuthUser> {
