@@ -1,13 +1,6 @@
-import { serverConfig } from "./config/server.config.js";
+// Step 1 (main.ts)
+// Khởi chạy server với cú pháp
+
 import { startServer } from "./server.js";
 
-async function bootstrap(): Promise<void> {
-  try {
-    await startServer(serverConfig.port);
-  } catch (error) {
-    console.error("[MediCare Bootstrap] Failed to start server:", error);
-    process.exit(1);
-  }
-}
-
-void bootstrap();
+startServer();

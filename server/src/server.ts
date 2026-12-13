@@ -1,58 +1,21 @@
-import {
-  createServer,
-  type IncomingMessage,
-  type Server,
-  type ServerResponse,
-} from "node:http";
-import { serverConfig } from "./config/server.config.js";
-import { sendSuccess } from "./shared/http/response.util.js";
-import { Router } from "./shared/http/router.js";
+// Step 2 (server.ts)
+// Lắng nghe cổng ở PORT 3000
+import { createServer } from "node:http";
+import { rootRouter } from "./router/index.js";
 
-export interface AppServer {
-  httpServer: Server;
-  router: Router;
-}
+const PORT = 3000;
 
-export function createAppServer(): AppServer {
-  const router = new Router();
-
-  // Endpoint kiểm tra tình trạng hoạt động của Server
-  router.get("/", ({ res }) => {
-    sendSuccess(res, {
-      service: "MediCare Backend API",
-      status: "running",
-      environment: serverConfig.nodeEnv,
-      timestamp: new Date().toISOString(),
-    });
+export function startServer() {
+  const server = createServer((req, res) => {
+    rootRouter(req, res);
   });
 
-  const httpServer = createServer(
-    (req: IncomingMessage, res: ServerResponse) => {
-      void router.handle(req, res);
-    }
-  );
-
-  return { httpServer, router };
-}
-
-export function startServer(port: number = serverConfig.port): Promise<Server> {
-  const { httpServer } = createAppServer();
-
-  return new Promise<Server>((resolve, reject) => {
-    httpServer.once("error", (error: NodeJS.ErrnoException) => {
-      if (error.code === "EADDRINUSE") {
-        console.error(
-          `[Server Error] Port ${port} đã được sử dụng. Vui longf giải phóng cổng hoặc thay đổi PORT in .env.`
-        );
-      }
-      reject(error);
-    });
-
-    httpServer.listen(port, () => {
-      console.log(
-        `[MediCare Server] Listening on http://localhost:${port} (${serverConfig.nodeEnv})`
-      );
-      resolve(httpServer);
-    });
+  server.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
   });
 }
+// Nhiệm vụ duy nhất ở đây:
+// - Tạo HTTP Server. 
+// - Nhận Request.
+// - Chuyển Request đến Root Router.
+// - Lắng nghe PORT.
