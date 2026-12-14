@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kê thuốc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/features/doctor/doctor.css">
+</head>
+
+<body>
+    <div class="app-shell" id="profile_prescription">
+        <aside class="sidebar sidebar--profile">
+            <div class="sidebar__brand">
+                <img class="sidebar__logo" src="../images/logo.png" alt="MediCare">
+                <span class="sidebar__brand-name text-brand">MediCare</span>
+            </div>
+            <div class="user-card">
+                <div class="user-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <p class="user-card__name" id="user_name">[Họ và tên]</p>
+                    <p class="user-card__phone" id="user_phone">[Số điện thoại]</p>
+                </div>
+            </div>
+            <nav>
+                <a class="nav-item text-h7" href="profile-info.html">Thông tin cá nhân</a>
+                <a class="nav-item text-h7" href="profile-history.html">Lịch sử khám</a>
+                <a class="nav-item text-h7" href="profile-lab-results.html">Kết quả xét nghiệm</a>
+                <a class="nav-item text-h7" href="profile-upcoming.html">Lịch khám sắp tới</a>
+                <a class="nav-item text-h7" href="profile-treatment.html">Kết quả điều trị</a>
+                <a class="nav-item nav-item--active text-h7" href="profile-prescription.html">Kê thuốc</a>
+            </nav>
+            <a class="sidebar__footer" href="auth.html">← Quay lại đặt lịch</a>
+        </aside>
+        <main class="main">
+            <div class="content">
+                <header class="page-header">
+                    <span class="page-eyebrow text-14-semibold">Hồ sơ của tôi</span>
+                    <h2 class="page-title text-h3">Kê thuốc</h2>
+                    <p class="page-subtitle text-14-regular">Các đơn thuốc bác sĩ đã kê cho bạn.</p>
+                </header>
+                <div id="prescription_list">
+                    <section class="card prescription-card">
+                        <div class="prescription-card__header">
+                            <p class="prescription-card__title">Đơn thuốc ngày [dd/mm/yyyy]</p>
+                            <p class="prescription-card__doctor">BS. [Họ tên bác sĩ] · [Tên chuyên khoa]</p>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead class="data-table__head">
+                                    <tr>
+                                        <th class="data-table__th">Tên thuốc</th>
+                                        <th class="data-table__th">Liều dùng</th>
+                                        <th class="data-table__th">Số lượng</th>
+                                        <th class="data-table__th">Cách dùng</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="data-table__body">
+                                    <tr class="data-table__row">
+                                        <td class="data-table__td">[Tên thuốc]</td>
+                                        <td class="data-table__td">[Liều dùng]</td>
+                                        <td class="data-table__td">[Số lượng]</td>
+                                        <td class="data-table__td">[Cách dùng]</td>
+                                    </tr>
+                                    <tr class="data-table__row">
+                                        <td class="data-table__td">[Tên thuốc]</td>
+                                        <td class="data-table__td">[Liều dùng]</td>
+                                        <td class="data-table__td">[Số lượng]</td>
+                                        <td class="data-table__td">[Cách dùng]</td>
+                                    </tr>
+                                    <tr class="data-table__row">
+                                        <td class="data-table__td">[Tên thuốc]</td>
+                                        <td class="data-table__td">[Liều dùng]</td>
+                                        <td class="data-table__td">[Số lượng]</td>
+                                        <td class="data-table__td">[Cách dùng]</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="card prescription-card">
+                        <div class="prescription-card__header">
+                            <p class="prescription-card__title">Đơn thuốc ngày [dd/mm/yyyy]</p>
+                            <p class="prescription-card__doctor">BS. [Họ tên bác sĩ] · [Tên chuyên khoa]</p>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead class="data-table__head">
+                                    <tr>
+                                        <th class="data-table__th">Tên thuốc</th>
+                                        <th class="data-table__th">Liều dùng</th>
+                                        <th class="data-table__th">Số lượng</th>
+                                        <th class="data-table__th">Cách dùng</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="data-table__body">
+                                    <tr class="data-table__row">
+                                        <td class="data-table__td">[Tên thuốc]</td>
+                                        <td class="data-table__td">[Liều dùng]</td>
+                                        <td class="data-table__td">[Số lượng]</td>
+                                        <td class="data-table__td">[Cách dùng]</td>
+                                    </tr>
+                                    <tr class="data-table__row">
+                                        <td class="data-table__td">[Tên thuốc]</td>
+                                        <td class="data-table__td">[Liều dùng]</td>
+                                        <td class="data-table__td">[Số lượng]</td>
+                                        <td class="data-table__td">[Cách dùng]</td>
+                                    </tr>
+                                    <tr class="data-table__row">
+                                        <td class="data-table__td">[Tên thuốc]</td>
+                                        <td class="data-table__td">[Liều dùng]</td>
+                                        <td class="data-table__td">[Số lượng]</td>
+                                        <td class="data-table__td">[Cách dùng]</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../js/profile_prescription.js"></script>
+</body>
+
+</html>

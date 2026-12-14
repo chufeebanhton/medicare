@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết quả điều trị</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/features/doctor/doctor.css">
+</head>
+
+<body>
+    <div class="app-shell" id="profile_treatment">
+        <aside class="sidebar sidebar--profile">
+            <div class="sidebar__brand">
+                <img class="sidebar__logo" src="../images/logo.png" alt="MediCare">
+                <span class="sidebar__brand-name text-brand">MediCare</span>
+            </div>
+            <div class="user-card">
+                <div class="user-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <p class="user-card__name" id="user_name">[Họ và tên]</p>
+                    <p class="user-card__phone" id="user_phone">[Số điện thoại]</p>
+                </div>
+            </div>
+            <nav>
+                <a class="nav-item text-h7" href="profile-info.html">Thông tin cá nhân</a>
+                <a class="nav-item text-h7" href="profile-history.html">Lịch sử khám</a>
+                <a class="nav-item text-h7" href="profile-lab-results.html">Kết quả xét nghiệm</a>
+                <a class="nav-item text-h7" href="profile-upcoming.html">Lịch khám sắp tới</a>
+                <a class="nav-item nav-item--active text-h7" href="profile-treatment.html">Kết quả điều trị</a>
+                <a class="nav-item text-h7" href="profile-prescription.html">Kê thuốc</a>
+            </nav>
+            <a class="sidebar__footer" href="auth.html">← Quay lại đặt lịch</a>
+        </aside>
+        <main class="main">
+            <div class="content">
+                <header class="page-header">
+                    <span class="page-eyebrow text-14-semibold">Hồ sơ của tôi</span>
+                    <h2 class="page-title text-h3">Kết quả điều trị</h2>
+                    <p class="page-subtitle text-14-regular">Kết quả và hướng dẫn điều trị từ bác sĩ.</p>
+                </header>
+                <div id="treatment_list">
+                    <section class="card treatment-card">
+                        <div class="treatment-card__header">
+                            <div>
+                                <p class="treatment-card__title">[dd/mm/yyyy] · BS. [Họ tên bác sĩ]</p>
+                                <p class="treatment-card__subtitle">[Tên chuyên khoa]</p>
+                            </div>
+                            <span class="badge badge--success text-12-semibold">Đã hoàn thành</span>
+                        </div>
+                        <div class="info-list">
+                            <div class="info-row">
+                                <span class="info-row__label text-14-regular">Chẩn đoán</span>
+                                <span class="info-row__value text-16-semibold">[Chẩn đoán]</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label text-14-regular">Phương pháp điều trị</span>
+                                <span class="info-row__value text-16-semibold">[Phương pháp điều trị]</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label text-14-regular">Dặn dò của bác sĩ</span>
+                                <span class="info-row__value text-16-semibold">[Lời dặn của bác sĩ]</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label text-14-regular">Tái khám</span>
+                                <span class="info-row__value text-16-semibold">[dd/mm/yyyy]</span>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="card treatment-card">
+                        <div class="treatment-card__header">
+                            <div>
+                                <p class="treatment-card__title">[dd/mm/yyyy] · BS. [Họ tên bác sĩ]</p>
+                                <p class="treatment-card__subtitle">[Tên chuyên khoa]</p>
+                            </div>
+                            <span class="badge badge--success text-12-semibold">Đã hoàn thành</span>
+                        </div>
+                        <div class="info-list">
+                            <div class="info-row">
+                                <span class="info-row__label text-14-regular">Chẩn đoán</span>
+                                <span class="info-row__value text-16-semibold">[Chẩn đoán]</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label text-14-regular">Phương pháp điều trị</span>
+                                <span class="info-row__value text-16-semibold">[Phương pháp điều trị]</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label text-14-regular">Dặn dò của bác sĩ</span>
+                                <span class="info-row__value text-16-semibold">[Lời dặn của bác sĩ]</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label text-14-regular">Tái khám</span>
+                                <span class="info-row__value text-16-semibold">[dd/mm/yyyy]</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../js/profile_treatment.js"></script>
+</body>
+
+</html>

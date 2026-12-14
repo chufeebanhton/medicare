@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch khám sắp tới</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/features/doctor/doctor.css">
+</head>
+
+<body>
+    <div class="app-shell" id="profile_upcoming">
+        <aside class="sidebar sidebar--profile">
+            <div class="sidebar__brand">
+                <img class="sidebar__logo" src="../images/logo.png" alt="MediCare">
+                <span class="sidebar__brand-name text-brand">MediCare</span>
+            </div>
+            <div class="user-card">
+                <div class="user-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <p class="user-card__name" id="user_name">[Họ và tên]</p>
+                    <p class="user-card__phone" id="user_phone">[Số điện thoại]</p>
+                </div>
+            </div>
+            <nav>
+                <a class="nav-item text-h7" href="profile-info.html">Thông tin cá nhân</a>
+                <a class="nav-item text-h7" href="profile-history.html">Lịch sử khám</a>
+                <a class="nav-item text-h7" href="profile-lab-results.html">Kết quả xét nghiệm</a>
+                <a class="nav-item nav-item--active text-h7" href="profile-upcoming.html">Lịch khám sắp tới</a>
+                <a class="nav-item text-h7" href="profile-treatment.html">Kết quả điều trị</a>
+                <a class="nav-item text-h7" href="profile-prescription.html">Kê thuốc</a>
+            </nav>
+            <a class="sidebar__footer" href="auth.html">← Quay lại đặt lịch</a>
+        </aside>
+        <main class="main">
+            <div class="content">
+                <header class="page-header">
+                    <span class="page-eyebrow text-14-semibold">Hồ sơ của tôi</span>
+                    <h2 class="page-title text-h3">Lịch khám sắp tới</h2>
+                    <p class="page-subtitle text-14-regular">Thông tin buổi khám sắp diễn ra của bạn.</p>
+                </header>
+                <section class="card appointment-card">
+                    <div class="appointment-card__header">
+                        <h3 class="section-title text-16-bold">Lịch khám hôm nay</h3>
+                        <span class="badge badge--info text-12-semibold">Sắp tới</span>
+                    </div>
+                    <div class="info-list">
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Bác sĩ</span>
+                            <span class="info-row__value text-16-semibold" id="upcoming_doctor">BS. Nguyễn Minh Anh</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Chuyên khoa</span>
+                            <span class="info-row__value text-16-semibold" id="upcoming_specialty">Nội tổng quát</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Ngày khám</span>
+                            <span class="info-row__value text-16-semibold" id="upcoming_date">Thứ Tư, 02/12/2026</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Giờ khám</span>
+                            <span class="info-row__value text-16-semibold" id="upcoming_time">09:00 - 09:30</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Cơ sở khám</span>
+                            <span class="info-row__value text-16-semibold" id="upcoming_facility">Phòng khám trung tâm – 123 Nguyễn Văn Linh</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Hình thức khám</span>
+                            <span class="info-row__value text-16-semibold" id="upcoming_visit_type">Khám trực tiếp</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Lý do khám</span>
+                            <span class="info-row__value text-16-semibold" id="upcoming_reason">[Lý do khám]</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Phí khám</span>
+                            <span class="info-row__value text-16-semibold" id="upcoming_fee">250.000đ / lượt (30 phút)</span>
+                        </div>
+                    </div>
+                    <div class="appointment-card__actions">
+                        <button type="button" class="btn btn--secondary btn--md" id="upcoming_reschedule">Đổi lịch</button>
+                        <button type="button" class="btn btn--danger btn--md" id="upcoming_cancel">Hủy lịch</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../js/profile_upcoming.js"></script>
+</body>
+
+</html>
