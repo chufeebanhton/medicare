@@ -17,10 +17,10 @@ export const initializeAuthMode = (
 
         elements.pageTitle.textContent = isLogin ? "Đăng nhập" : "Đăng ký tài khoản";
         elements.submitLabel.textContent = isLogin ? "Đăng nhập" : "Đăng ký tài khoản";
-        elements.phoneLabelText.textContent = isLogin ? "Số điện thoại hoặc Email" : "Số điện thoại";
-        elements.phoneInput.type = isLogin ? "text" : "tel";
-        elements.phoneInput.autocomplete = isLogin ? "username" : "tel";
-        elements.phoneInput.placeholder = isLogin ? "Nhập số điện thoại hoặc email" : "0901 234 567";
+        elements.phoneLabelText.textContent = "Số điện thoại";
+        elements.phoneInput.type = "tel";
+        elements.phoneInput.autocomplete = "tel";
+        elements.phoneInput.placeholder = "0901 234 567";
         elements.passwordInput.autocomplete = isLogin ? "current-password" : "new-password";
         elements.passwordInput.minLength = isLogin ? 0 : 8;
         elements.authForm.classList.toggle("auth-card--login", isLogin);

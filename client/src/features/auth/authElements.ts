@@ -12,6 +12,7 @@ export interface AuthElements {
     patientLoginButton: HTMLButtonElement;
     pageTitle: HTMLHeadingElement;
     submitLabel: HTMLSpanElement;
+    submitButton: HTMLButtonElement;
     message: HTMLParagraphElement;
     registerOnlyFields: HTMLElement[];
     registerRequiredInputs: HTMLInputElement[];
@@ -39,6 +40,7 @@ export const getAuthElements = (): AuthElements => ({
     patientLoginButton: requireElement<HTMLButtonElement>("#patient-login"),
     pageTitle: requireElement<HTMLHeadingElement>("#page-title"),
     submitLabel: requireElement<HTMLSpanElement>("#submit-label"),
+    submitButton: requireElement<HTMLButtonElement>("#auth-form button[type='submit']"),
     message: requireElement<HTMLParagraphElement>("#form-message"),
     registerOnlyFields: Array.from(document.querySelectorAll<HTMLElement>("[data-register-only]")),
     registerRequiredInputs: Array.from(document.querySelectorAll<HTMLInputElement>("[data-register-required]")),
