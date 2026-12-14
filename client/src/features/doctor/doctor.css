@@ -1,764 +1,12 @@
-:root {
-    --color-sidebar: #0b4a57;
-    --color-sidebar-card: #12606f;
-    --color-primary: #0a7385;
-    --color-stroke: #d5e4e8;
-    --color-input-stroke: #8aa4ad;
-    --color-bg: #f3f8fa;
-    --color-title: #0f2a33;
-    --color-subtitle: #4a626b;
-    --color-white: #ffffff;
-    --color-danger: #c0262d;
-    --color-danger-bg: #fdeceb;
-    --color-success: #1a8a4f;
-    --color-success-bg: #dff5e8;
-    --color-info: #1565c0;
-    --color-info-bg: #e3f0fc;
-    --font-heading: "Bricolage Grotesque", sans-serif;
-    --font-body: "Inter", sans-serif;
-    --radius-sm: 10px;
-    --radius-md: 16px;
-    --radius-lg: 24px;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: var(--font-body);
-    font-size: 14px;
-    color: var(--color-title);
-    background: var(--color-bg);
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-ul,
-ol {
-    list-style: none;
-}
-
-button,
-input,
-select,
-textarea {
-    font-family: inherit;
-    font-size: inherit;
-}
-
-.is-hidden {
-    display: none !important;
-}
-
-.app-shell {
-    display: flex;
-    min-height: 100vh;
-}
-
-.main {
-    flex: 1;
-    background: var(--color-bg);
-    padding: 60px 40px;
-}
-
-.content {
-    max-width: 760px;
-    margin: 0 auto;
-}
-
-.sidebar {
-    width: 400px;
-    flex-shrink: 0;
-    background: var(--color-sidebar);
-    color: var(--color-white);
-    padding: 40px 32px;
-    display: flex;
-    flex-direction: column;
-}
-
-.sidebar__brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 40px;
-}
-
-.sidebar__logo {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-sm);
-    background: var(--color-white);
-    object-fit: cover;
-}
-
-.sidebar__title {
-    margin-bottom: 16px;
-}
-
-.sidebar__subtitle {
-    font-size: 16px;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 32px;
-}
-
-.sidebar__footer {
-    margin-top: auto;
-    font-size: 16px;
-    color: rgba(255, 255, 255, 0.9);
-}
-
-.sidebar__footer:hover {
-    text-decoration: underline;
-}
-
-.stepper {
-    display: flex;
-    flex-direction: column;
-}
-
-.stepper__item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding-bottom: 20px;
-}
-
-.stepper__item:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: 17px;
-    top: 40px;
-    height: 22px;
-    border-left: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-.stepper__number {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(255, 255, 255, 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.stepper__label {
-    color: rgba(255, 255, 255, 0.85);
-}
-
-.stepper__item--done .stepper__number,
-.stepper__item--active .stepper__number {
-    background: var(--color-white);
-    border-color: var(--color-white);
-    color: var(--color-sidebar);
-}
-
-.stepper__item--active .stepper__label {
-    color: var(--color-white);
-}
-
-.user-card {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: var(--color-sidebar-card);
-    border-radius: var(--radius-md);
-    padding: 16px;
-    margin-bottom: 32px;
-}
-
-.user-card__avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: #dbe8ec;
-    color: var(--color-sidebar);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-}
-
-.user-card__name {
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.user-card__phone {
-    font-size: 14px;
-    color: rgba(255, 255, 255, 0.8);
-}
-
-.nav-item {
-    display: block;
-    padding: 12px 16px;
-    border-radius: var(--radius-sm);
-    margin-bottom: 4px;
-    color: rgba(255, 255, 255, 0.9);
-}
-
-.nav-item:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.nav-item--active {
-    background: var(--color-bg);
-    color: var(--color-sidebar);
-    font-weight: 700;
-}
-
-.page-header {
-    margin-bottom: 24px;
-}
-
-.page-eyebrow {
-    display: block;
-    color: var(--color-primary);
-    margin-bottom: 8px;
-}
-
-.page-title {
-    color: var(--color-title);
-}
-
-.page-subtitle {
-    color: var(--color-subtitle);
-}
-
-.field__required {
-    color: var(--color-danger);
-}
-
-.card {
-    background: var(--color-white);
-    border: 1px solid var(--color-stroke);
-    border-radius: var(--radius-lg);
-    padding: 40px;
-}
-
-.section-title {
-    color: var(--color-title);
-}
-
-.section-hint {
-    font-size: 14px;
-    color: var(--color-subtitle);
-    margin-top: 4px;
-}
-
-.divider {
-    border: 0;
-    border-top: 1px solid var(--color-stroke);
-    margin: 20px 0;
-}
-
-.form-actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 24px;
-}
-
-.form-actions--stacked {
-    flex-direction: column;
-    gap: 12px;
-    align-items: stretch;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 48px;
-    padding: 0 28px;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.btn--primary {
-    background: var(--color-primary);
-    color: var(--color-white);
-}
-
-.btn--primary:hover {
-    background: var(--color-sidebar-card);
-}
-
-.btn--secondary {
-    background: var(--color-white);
-    border-color: var(--color-stroke);
-    color: var(--color-sidebar);
-}
-
-.btn--secondary:hover {
-    background: var(--color-bg);
-}
-
-.btn--ghost {
-    background: transparent;
-    color: var(--color-subtitle);
-    padding: 0 8px;
-}
-
-.btn--danger {
-    background: var(--color-white);
-    border-color: var(--color-danger);
-    color: var(--color-danger);
-}
-
-.btn--md {
-    height: 48px;
-    padding: 0 28px;
-}
-
-.btn--sm {
-    height: 36px;
-    padding: 0 16px;
-    font-size: 12px;
-}
-
-.btn--full {
-    width: 100%;
-}
-
-.btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-}
-
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.field__label {
-    color: var(--color-title);
-}
-
-.field--full {
-    grid-column: 1 / -1;
-    width: 100%;
-}
-
-.field__input {
-    width: 100%;
-    height: 44px;
-    padding: 0 14px;
-    border: 1px solid var(--color-input-stroke);
-    border-radius: 8px;
-    background: var(--color-white);
-    color: var(--color-title);
-}
-
-.field__input::placeholder {
-    color: #9fb3ba;
-}
-
-.field__input:focus {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 0;
-}
-
-.field__note {
-    font-size: 12px;
-    color: var(--color-subtitle);
-}
-
-.field__error {
-    font-size: 12px;
-    color: var(--color-danger);
-    display: none;
-}
-
-.field--error .field__input {
-    border-color: var(--color-danger);
-}
-
-.field--error .field__error {
-    display: block;
-}
-
-.field--select .field__input {
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234a626b' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-    padding-right: 36px;
-}
-
-.field--textarea .field__input {
-    height: 189px;
-    padding: 12px 14px;
-    resize: vertical;
-}
-
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 12px;
-    border-radius: 999px;
-}
-
-.badge--success {
-    background: var(--color-success-bg);
-    color: var(--color-success);
-}
-
-.badge--info {
-    background: var(--color-info-bg);
-    color: var(--color-info);
-}
-
-.badge--danger {
-    background: var(--color-white);
-    border: 1px solid var(--color-danger);
-    color: var(--color-danger);
-}
-
-.info-list {
-    display: flex;
-    flex-direction: column;
-}
-
-.info-row {
-    display: flex;
-    align-items: center;
-    min-height: 48px;
-    border-bottom: 1px solid var(--color-stroke);
-}
-
-.info-row__label {
-    width: 204px;
-    color: var(--color-subtitle);
-}
-
-.info-row__value {
-    color: var(--color-title);
-}
-
-.table-wrap {
-    border: 1px solid var(--color-stroke);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-}
-
-.data-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.data-table__th {
-    background: var(--color-bg);
-    text-align: left;
-    padding: 16px;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.data-table__td {
-    padding: 16px;
-    border-top: 1px solid var(--color-stroke);
-    font-size: 14px;
-}
-
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 42, 51, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-}
-
-.modal {
-    width: 480px;
-    max-width: calc(100% - 32px);
-    background: var(--color-white);
-    border-radius: var(--radius-lg);
-    padding: 32px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-}
-
-.modal__header {
-    display: flex;
-    gap: 14px;
-    margin-bottom: 18px;
-}
-
-.modal__icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    flex-shrink: 0;
-}
-
-.modal__icon--error {
-    background: var(--color-danger-bg);
-    color: var(--color-danger);
-}
-
-.modal__title {
-    font-family: var(--font-heading);
-    font-size: 22px;
-    font-weight: 700;
-}
-
-.modal__message {
-    font-size: 14px;
-    color: var(--color-subtitle);
-    line-height: 1.5;
-}
-
-.modal__actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.modal__actions .btn {
-    height: 36px;
-}
-
-.modal__actions--stacked {
-    flex-direction: column;
-}
-
-.modal__actions--stacked .btn {
-    height: 52px;
-    width: 100%;
-}
-
-.alert {
-    border-radius: var(--radius-sm);
-    padding: 16px;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.alert--error {
-    background: #ffd9dc;
-    border: 1px solid var(--color-danger);
-    color: var(--color-danger);
-}
-
-.recent-doctors__list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 12px;
-}
-
-.doctor-mini {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px;
-    border: 1px solid var(--color-stroke);
-    border-radius: var(--radius-md);
-    background: var(--color-white);
-}
-
-.doctor-mini--selected {
-    border: 2px solid var(--color-sidebar-card);
-    background: var(--color-bg);
-}
-
-.avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: #8ab9c4;
-    color: var(--color-title);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    flex-shrink: 0;
-}
-
-.avatar--lg {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    background: #b9e5cf;
-}
-
-.doctor-mini__info {
-    flex: 1;
-    line-height: 1.4;
-}
-
-.doctor-mini__name {
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.doctor-mini__meta {
-    font-size: 14px;
-    color: var(--color-subtitle);
-}
-
-.doctor-mini__status {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--color-sidebar-card);
-}
-
-.doctor-filter {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 12px;
-}
-
-.search-box {
-    position: relative;
-}
-
-.search-box .field__input {
-    height: 52px;
-    padding-left: 40px;
-}
-
-.search-box__icon {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--color-subtitle);
-}
-
-.doctor-filter .field__input {
-    height: 52px;
-}
-
-.chip-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.chip {
-    height: 30px;
-    padding: 0 14px;
-    border: 1px solid var(--color-stroke);
-    border-radius: 999px;
-    background: var(--color-white);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--color-subtitle);
-    cursor: pointer;
-}
-
-.chip--active {
-    background: #e3f2f6;
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-}
-
-.list-note {
-    margin-top: 20px;
-    font-size: 14px;
-    color: var(--color-subtitle);
-    line-height: 1.5;
-}
-
-.doctor-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 20px;
-}
-
-.doctor-card {
-    position: relative;
-    display: flex;
-    gap: 12px;
-    padding: 16px;
-    border: 1px solid var(--color-stroke);
-    border-radius: var(--radius-md);
-    background: var(--color-white);
-    cursor: pointer;
-}
-
-.doctor-card--selected {
-    border: 2px solid var(--color-sidebar-card);
-    background: var(--color-bg);
-}
-
-.doctor-card__radio {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 20px;
-    height: 20px;
-    border: 1.5px solid var(--color-input-stroke);
-    border-radius: 50%;
-}
-
-.doctor-card--selected .doctor-card__radio {
-    background: var(--color-sidebar-card);
-    border-color: var(--color-sidebar-card);
-}
-
-.doctor-card__info {
-    font-size: 13px;
-    line-height: 1.4;
-}
-
-.doctor-card__name {
-    font-size: 14px;
-    font-weight: 700;
-}
-
-.doctor-card__meta {
-    color: #7d949c;
-    font-size: 12px;
-}
-
-.doctor-card__specialty {
-    color: var(--color-primary);
-    font-weight: 700;
-    font-size: 12px;
-}
-
-.doctor-card__price {
-    font-weight: 700;
-    font-size: 14px;
-}
-
-.selection-bar {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid var(--color-stroke);
-    font-size: 14px;
-    color: var(--color-subtitle);
-}
-
-.selection-bar__value strong {
-    color: var(--color-title);
-}
+/* ============================================================
+   text.css - CLASS CHỮ TIỆN ÍCH (lấy từ sheet "Text style" trong Excel)
+   Mỗi kiểu chữ trong Figma = 1 class. Cần chữ kiểu nào thì gắn class đó vào thẻ HTML,
+   không khai báo lại cỡ chữ trong CSS của từng thành phần.
+   File này luôn được gắn CUỐI CÙNG để thắng các CSS khác.
+   ============================================================ */
+
+
+/* ---------- Tiêu đề (font Bricolage Grotesque) ---------- */
 
 .text-h2 {
     font-family: var(--font-heading);
@@ -767,12 +15,18 @@ textarea {
     line-height: 1.4;
 }
 
+
+/* Headings/H2: tiêu đề lớn cột trái */
+
 .text-h3 {
     font-family: var(--font-heading);
     font-size: 34px;
     font-weight: 700;
     line-height: 1.5;
 }
+
+
+/* Headings/H3: tiêu đề trang (page-title) */
 
 .text-brand {
     font-family: var(--font-heading);
@@ -781,12 +35,21 @@ textarea {
     line-height: 1.1;
 }
 
+
+/* Headings/Page Title: tên MediCare */
+
 .text-h7 {
     font-family: var(--font-heading);
     font-size: 18px;
     font-weight: 600;
     line-height: 1.3;
 }
+
+
+/* Headings/H7: tên bước, mục menu */
+
+
+/* ---------- Chữ cỡ 16 (font Inter) ---------- */
 
 .text-16-bold {
     font-family: var(--font-body);
@@ -795,12 +58,18 @@ textarea {
     line-height: 1.4;
 }
 
+
+/* Body 16/Bold */
+
 .text-16-semibold {
     font-family: var(--font-body);
     font-size: 16px;
     font-weight: 600;
     line-height: 1.4;
 }
+
+
+/* Body 16/Semibold */
 
 .text-16-regular {
     font-family: var(--font-body);
@@ -809,12 +78,21 @@ textarea {
     line-height: 1.4;
 }
 
+
+/* Body 16/Regular */
+
 .text-16-paragraph {
     font-family: var(--font-body);
     font-size: 16px;
     font-weight: 400;
     line-height: 1.5;
 }
+
+
+/* Body 16/Paragraph */
+
+
+/* ---------- Chữ cỡ 14 ---------- */
 
 .text-14-bold {
     font-family: var(--font-body);
@@ -823,12 +101,18 @@ textarea {
     line-height: 1.4;
 }
 
+
+/* Body 14/Bold */
+
 .text-14-semibold {
     font-family: var(--font-body);
     font-size: 14px;
     font-weight: 600;
     line-height: 1.4;
 }
+
+
+/* Body 14/Semibold */
 
 .text-14-medium {
     font-family: var(--font-body);
@@ -837,12 +121,18 @@ textarea {
     line-height: 1.4;
 }
 
+
+/* Body 14/Medium */
+
 .text-14-regular {
     font-family: var(--font-body);
     font-size: 14px;
     font-weight: 400;
     line-height: 1.4;
 }
+
+
+/* Body 14/Regular */
 
 .text-14-paragraph {
     font-family: var(--font-body);
@@ -851,6 +141,12 @@ textarea {
     line-height: 1.5;
 }
 
+
+/* Body 14/Paragraph */
+
+
+/* ---------- Chữ cỡ 12 ---------- */
+
 .text-12-semibold {
     font-family: var(--font-body);
     font-size: 12px;
@@ -858,9 +154,1886 @@ textarea {
     line-height: 1.4;
 }
 
+
+/* Body 12/Semibold: chữ trong badge */
+
 .text-12-regular {
     font-family: var(--font-body);
     font-size: 12px;
     font-weight: 400;
     line-height: 1.4;
+}
+
+
+/* Body 12/Regular */
+
+
+/* ============================================================
+   schedule.css - RIÊNG CHO BƯỚC 3: Đặt lịch khám (lịch + khung giờ)
+   ============================================================ */
+
+
+/* ---------- Banner bác sĩ đã chọn ---------- */
+
+.doctor-summary {
+    display: flex;
+    /* avatar và thông tin cùng hàng */
+    align-items: center;
+    /* giữa dọc */
+    gap: 14px;
+    /* khoảng cách */
+    padding: 16px;
+    /* khoảng cách trong */
+    border: 1px solid var(--color-stroke);
+    /* viền nhạt */
+    border-radius: var(--radius-md);
+    /* bo góc */
+}
+
+
+/* ---------- Hai khung: lịch | khung giờ ---------- */
+
+.booking-panels {
+    display: grid;
+    /* chia hai cột */
+    grid-template-columns: 1fr 1fr;
+    /* hai cột bằng nhau */
+    gap: 20px;
+    /* khoảng cách */
+    margin-top: 24px;
+    /* cách banner bác sĩ */
+}
+
+.panel {
+    border: 1px solid var(--color-stroke);
+    /* viền nhạt */
+    border-radius: var(--radius-md);
+    /* bo góc */
+    padding: 20px;
+    /* khoảng cách trong */
+}
+
+
+/* ---------- Lịch ---------- */
+
+.calendar__header {
+    display: flex;
+    /* mũi tên - tháng - mũi tên cùng hàng */
+    align-items: center;
+    /* giữa dọc */
+    justify-content: space-between;
+    /* dàn đều hai bên */
+    margin: 12px 0;
+    /* cách trên dưới */
+}
+
+.calendar__nav {
+    width: 40px;
+    /* nút rộng 40 */
+    height: 40px;
+    /* cao 40 */
+    border: 0;
+    /* bỏ viền */
+    border-radius: var(--radius-sm);
+    /* bo góc */
+    background: #d5e4e8;
+    /* nền xám xanh */
+    cursor: pointer;
+    /* con trỏ bàn tay */
+    font-size: 16px;
+    /* cỡ mũi tên */
+}
+
+.calendar__nav:disabled {
+    opacity: 0.5;
+    /* mờ khi không bấm được */
+    cursor: not-allowed;
+    /* con trỏ cấm */
+}
+
+.calendar__month {
+    font-weight: 700;
+    /* tên tháng đậm */
+}
+
+.calendar__grid {
+    display: grid;
+    /* lưới 7 cột = 7 ngày */
+    grid-template-columns: repeat(7, 1fr);
+    /* chia đều 7 cột */
+    gap: 8px 4px;
+    /* khoảng cách hàng/cột */
+    text-align: center;
+    /* chữ canh giữa */
+}
+
+.calendar__weekday {
+    font-size: 12px;
+    /* chữ nhỏ */
+    font-weight: 600;
+    /* chữ đậm vừa */
+    color: var(--color-subtitle);
+    /* chữ xám */
+}
+
+.calendar__day {
+    height: 34px;
+    /* ô ngày cao 34 */
+    border: 0;
+    /* bỏ viền */
+    border-radius: var(--radius-sm);
+    /* bo góc */
+    background: transparent;
+    /* không nền */
+    cursor: pointer;
+    /* con trỏ bàn tay */
+}
+
+.calendar__day:hover {
+    background: var(--color-bg);
+    /* rê chuột: nền xám nhạt */
+}
+
+.calendar__day--selected {
+    background: var(--color-sidebar-card);
+    /* ngày đang chọn: nền xanh đậm */
+    color: var(--color-white);
+    /* chữ trắng */
+}
+
+.calendar__day--disabled {
+    color: #b7c6cb;
+    /* ngày không chọn được: chữ nhạt */
+    cursor: not-allowed;
+    /* con trỏ cấm */
+}
+
+.calendar__day--empty {
+    visibility: hidden;
+    /* ô trống đầu tháng: ẩn đi */
+}
+
+.calendar__note {
+    margin-top: 14px;
+    /* cách lưới ngày */
+    font-size: 12px;
+    /* chữ nhỏ */
+    color: var(--color-subtitle);
+    /* chữ xám */
+    line-height: 1.5;
+    /* giãn dòng */
+}
+
+
+/* ---------- Lưới khung giờ ---------- */
+
+.slot-grid {
+    display: grid;
+    /* chia lưới */
+    grid-template-columns: 1fr 1fr;
+    /* hai cột */
+    gap: 10px;
+    /* khoảng cách */
+    margin-top: 14px;
+    /* cách dòng "Hôm nay" */
+}
+
+.slot {
+    height: 44px;
+    /* cao 44 */
+    border: 1px solid var(--color-input-stroke);
+    /* viền xám xanh */
+    border-radius: var(--radius-sm);
+    /* bo góc */
+    background: var(--color-white);
+    /* nền trắng */
+    font-size: 14px;
+    /* cỡ chữ 14 */
+    cursor: pointer;
+    /* con trỏ bàn tay */
+}
+
+.slot--selected {
+    background: #eaf4f7;
+    /* nền xanh nhạt */
+    border: 2px solid var(--color-sidebar-card);
+    /* viền xanh đậm */
+    font-weight: 700;
+    /* chữ đậm */
+}
+
+.slot--booked {
+    background: #ffd9dc;
+    /* nền hồng: đã có người đặt */
+    border-color: var(--color-danger);
+    /* viền đỏ */
+    color: var(--color-danger);
+    /* chữ đỏ */
+    text-decoration: line-through;
+    /* gạch ngang chữ */
+    cursor: not-allowed;
+    /* con trỏ cấm */
+}
+
+.slot-legend {
+    display: flex;
+    /* các chú thích cùng hàng */
+    gap: 16px;
+    /* khoảng cách */
+    margin-top: 12px;
+    /* cách lưới giờ */
+    font-size: 12px;
+    /* chữ nhỏ */
+}
+
+.slot-legend__item {
+    display: flex;
+    /* ô màu và chữ cùng hàng */
+    align-items: center;
+    /* giữa dọc */
+    gap: 8px;
+    /* khoảng cách */
+}
+
+.slot-legend__swatch {
+    width: 16px;
+    /* ô màu rộng 16 */
+    height: 16px;
+    /* cao 16 */
+    border-radius: 4px;
+    /* bo góc nhỏ */
+    border: 1.5px solid;
+    /* viền (màu theo biến thể) */
+}
+
+.slot-legend__swatch--booked {
+    background: #ffd9dc;
+    /* nền hồng */
+    border-color: var(--color-danger);
+    /* viền đỏ */
+}
+
+.slot-legend__swatch--selected {
+    background: #eaf4f7;
+    /* nền xanh nhạt */
+    border-color: var(--color-sidebar-card);
+    /* viền xanh đậm */
+}
+
+
+/* ---------- Các ô nhập bên dưới ---------- */
+
+.schedule-form {
+    display: flex;
+    /* các ô xếp theo cột */
+    flex-direction: column;
+    /* từ trên xuống */
+    gap: 20px;
+    /* khoảng cách */
+    margin-top: 24px;
+    /* cách hai khung phía trên */
+}
+
+.schedule-form .form__row {
+    gap: 24px;
+    /* khoảng cách hai cột */
+}
+
+
+/* ============================================================
+   profile.css - DÙNG CHUNG CHO 6 MÀN HỒ SƠ
+   (thông tin, lịch sử, xét nghiệm, lịch sắp tới, điều trị, kê thuốc)
+   ============================================================ */
+
+.card__actions {
+    margin-top: 28px;
+    /* cách danh sách thông tin */
+}
+
+
+/* ---------- Lịch sử khám: visit-item ---------- */
+
+.visit-list {
+    display: flex;
+    /* các lần khám xếp theo cột */
+    flex-direction: column;
+    /* từ trên xuống */
+    gap: 24px;
+    /* khoảng cách giữa các lần khám */
+}
+
+.visit-item {
+    display: flex;
+    /* thông tin trái, nút phải */
+    justify-content: space-between;
+    /* dàn hai bên */
+    align-items: center;
+    /* giữa dọc */
+    padding: 21px;
+    /* khoảng cách trong */
+    border: 1px solid var(--color-stroke);
+    /* viền nhạt */
+    border-radius: var(--radius-md);
+    /* bo góc */
+}
+
+.visit-item__datetime {
+    font-weight: 700;
+    /* ngày giờ đậm */
+    margin-bottom: 8px;
+    /* cách dòng dưới */
+}
+
+.visit-item__doctor,
+.visit-item__reason {
+    font-size: 13px;
+    /* chữ nhỏ */
+    color: var(--color-subtitle);
+    /* chữ xám */
+    margin-bottom: 6px;
+    /* cách dòng dưới */
+}
+
+.visit-item__actions {
+    display: flex;
+    /* badge và nút cùng hàng */
+    align-items: center;
+    /* giữa dọc */
+    gap: 12px;
+    /* khoảng cách */
+}
+
+
+/* ---------- Lịch khám sắp tới / Kết quả điều trị / Kê thuốc: các thẻ ---------- */
+
+.appointment-card__header,
+.treatment-card__header,
+.prescription-card__header {
+    display: flex;
+    /* tiêu đề trái, badge phải */
+    justify-content: space-between;
+    /* dàn hai bên */
+    align-items: center;
+    /* giữa dọc */
+    margin-bottom: 16px;
+    /* cách nội dung dưới */
+}
+
+.appointment-card__actions {
+    display: flex;
+    /* hai nút cùng hàng */
+    gap: 12px;
+    /* khoảng cách */
+    margin-top: 32px;
+    /* cách danh sách thông tin */
+}
+
+.treatment-card+.treatment-card,
+.prescription-card+.prescription-card {
+    margin-top: 24px;
+    /* khoảng cách giữa các thẻ */
+}
+
+.treatment-card__title,
+.prescription-card__title {
+    font-weight: 700;
+    /* tiêu đề thẻ đậm */
+    margin-bottom: 8px;
+    /* cách dòng dưới */
+}
+
+.treatment-card__subtitle,
+.prescription-card__doctor {
+    font-size: 13px;
+    /* chữ nhỏ */
+    color: var(--color-subtitle);
+    /* chữ xám */
+}
+
+.prescription-card__header {
+    display: block;
+    /* thẻ kê thuốc: tiêu đề xếp dọc, không có badge */
+}
+
+
+/* ============================================================
+   doctor-select.css - RIÊNG CHO BƯỚC 2: Chọn bác sĩ
+   ============================================================ */
+
+
+/* ---------- Danh sách bác sĩ đã khám trước đó ---------- */
+
+.recent-doctors__list {
+    display: flex;
+    /* các thẻ xếp theo cột */
+    flex-direction: column;
+    /* từ trên xuống */
+    gap: 12px;
+    /* khoảng cách giữa thẻ */
+    margin-top: 12px;
+    /* cách tiêu đề */
+}
+
+.doctor-mini {
+    display: flex;
+    /* avatar, thông tin, nút cùng hàng */
+    align-items: center;
+    /* giữa dọc */
+    gap: 14px;
+    /* khoảng cách */
+    padding: 14px;
+    /* khoảng cách trong */
+    border: 1px solid var(--color-stroke);
+    /* viền nhạt */
+    border-radius: var(--radius-md);
+    /* bo góc */
+    background: var(--color-white);
+    /* nền trắng */
+}
+
+.doctor-mini--selected {
+    border: 2px solid var(--color-sidebar-card);
+    /* thẻ đang chọn: viền xanh đậm */
+    background: var(--color-bg);
+    /* nền xám xanh nhạt */
+}
+
+.avatar {
+    width: 44px;
+    /* avatar rộng 44 */
+    height: 44px;
+    /* cao 44 */
+    border-radius: 10px;
+    /* bo góc vuông mềm */
+    background: #8ab9c4;
+    /* nền xanh nhạt */
+    color: var(--color-title);
+    /* chữ viết tắt */
+    display: flex;
+    /* canh chữ */
+    align-items: center;
+    /* giữa dọc */
+    justify-content: center;
+    /* giữa ngang */
+    font-weight: 700;
+    /* chữ đậm */
+    flex-shrink: 0;
+    /* không bị bóp */
+}
+
+.avatar--lg {
+    width: 56px;
+    /* avatar lớn trong thẻ lưới */
+    height: 56px;
+    /* cao 56 */
+    border-radius: 14px;
+    /* bo góc */
+    background: #b9e5cf;
+    /* nền xanh lá nhạt */
+}
+
+.doctor-mini__info {
+    flex: 1;
+    /* chiếm hết chỗ giữa */
+    line-height: 1.4;
+    /* giãn dòng */
+}
+
+.doctor-mini__name {
+    font-size: 16px;
+    /* cỡ chữ 16 */
+    font-weight: 600;
+    /* chữ đậm vừa */
+}
+
+.doctor-mini__meta {
+    font-size: 14px;
+    /* cỡ chữ 14 */
+    color: var(--color-subtitle);
+    /* chữ xám */
+}
+
+.doctor-mini__status {
+    font-size: 14px;
+    /* cỡ chữ 14 */
+    font-weight: 700;
+    /* chữ đậm */
+    color: var(--color-sidebar-card);
+    /* chữ xanh đậm */
+}
+
+
+/* ---------- Ô tìm kiếm + sắp xếp ---------- */
+
+.doctor-filter {
+    display: grid;
+    /* chia hai cột */
+    grid-template-columns: 2fr 1fr;
+    /* ô tìm kiếm rộng gấp đôi */
+    gap: 12px;
+    /* khoảng cách */
+}
+
+.search-box {
+    position: relative;
+    /* để đặt icon kính lúp bên trong */
+}
+
+.search-box .field__input {
+    height: 52px;
+    /* cao 52 */
+    padding-left: 40px;
+    /* chừa chỗ cho icon */
+}
+
+.search-box__icon {
+    position: absolute;
+    /* đặt đè lên ô nhập */
+    left: 14px;
+    /* cách mép trái */
+    top: 50%;
+    /* giữa theo chiều dọc */
+    transform: translateY(-50%);
+    /* căn giữa chính xác */
+    color: var(--color-subtitle);
+    /* màu icon */
+}
+
+.doctor-filter .field__input {
+    height: 52px;
+    /* ô sắp xếp cũng cao 52 */
+}
+
+
+/* ---------- Chip lọc chuyên khoa ---------- */
+
+.chip-group {
+    display: flex;
+    /* các chip cùng hàng */
+    flex-wrap: wrap;
+    /* xuống dòng nếu hết chỗ */
+    gap: 10px;
+    /* khoảng cách */
+    margin-top: 20px;
+    /* cách ô tìm kiếm */
+}
+
+.chip {
+    height: 30px;
+    /* cao 30 */
+    padding: 0 14px;
+    /* khoảng cách trái phải */
+    border: 1px solid var(--color-stroke);
+    /* viền nhạt */
+    border-radius: 999px;
+    /* bo tròn hai đầu */
+    background: var(--color-white);
+    /* nền trắng */
+    font-size: 12px;
+    /* chữ nhỏ */
+    font-weight: 600;
+    /* chữ đậm vừa */
+    color: var(--color-subtitle);
+    /* chữ xám */
+    cursor: pointer;
+    /* con trỏ bàn tay */
+}
+
+.chip--active {
+    background: #e3f2f6;
+    /* nền xanh nhạt */
+    border-color: var(--color-primary);
+    /* viền xanh */
+    color: var(--color-primary);
+    /* chữ xanh */
+}
+
+.list-note {
+    margin-top: 20px;
+    /* cách chip */
+    font-size: 14px;
+    /* cỡ chữ 14 */
+    color: var(--color-subtitle);
+    /* chữ xám */
+    line-height: 1.5;
+    /* giãn dòng */
+}
+
+
+/* ---------- Lưới thẻ bác sĩ ---------- */
+
+.doctor-grid {
+    display: grid;
+    /* chia lưới */
+    grid-template-columns: 1fr 1fr;
+    /* hai cột bằng nhau */
+    gap: 16px;
+    /* khoảng cách */
+    margin-top: 20px;
+    /* cách ghi chú */
+}
+
+.doctor-card {
+    position: relative;
+    /* để đặt nút tròn chọn ở góc phải */
+    display: flex;
+    /* avatar và thông tin cùng hàng */
+    gap: 12px;
+    /* khoảng cách */
+    padding: 16px;
+    /* khoảng cách trong */
+    border: 1px solid var(--color-stroke);
+    /* viền nhạt */
+    border-radius: var(--radius-md);
+    /* bo góc */
+    background: var(--color-white);
+    /* nền trắng */
+    cursor: pointer;
+    /* con trỏ bàn tay */
+}
+
+.doctor-card--selected {
+    border: 2px solid var(--color-sidebar-card);
+    /* thẻ đang chọn: viền xanh đậm */
+    background: var(--color-bg);
+    /* nền xám xanh nhạt */
+}
+
+.doctor-card__radio {
+    position: absolute;
+    /* đặt ở góc phải trên */
+    top: 14px;
+    /* cách mép trên */
+    right: 14px;
+    /* cách mép phải */
+    width: 20px;
+    /* rộng 20 */
+    height: 20px;
+    /* cao 20 */
+    border: 1.5px solid var(--color-input-stroke);
+    /* viền xám xanh */
+    border-radius: 50%;
+    /* hình tròn */
+}
+
+.doctor-card--selected .doctor-card__radio {
+    background: var(--color-sidebar-card);
+    /* đang chọn: nền xanh đậm */
+    border-color: var(--color-sidebar-card);
+    /* viền xanh đậm */
+}
+
+.doctor-card__info {
+    font-size: 13px;
+    /* cỡ chữ 13 */
+    line-height: 1.4;
+    /* giãn dòng */
+}
+
+.doctor-card__name {
+    font-size: 14px;
+    /* cỡ chữ 14 */
+    font-weight: 700;
+    /* chữ đậm */
+}
+
+.doctor-card__meta {
+    color: #7d949c;
+    /* chữ xám nhạt */
+    font-size: 12px;
+    /* chữ nhỏ */
+}
+
+.doctor-card__specialty {
+    color: var(--color-primary);
+    /* chuyên khoa màu xanh */
+    font-weight: 700;
+    /* chữ đậm */
+    font-size: 12px;
+    /* chữ nhỏ */
+}
+
+.doctor-card__price {
+    font-weight: 700;
+    /* giá tiền đậm */
+    font-size: 14px;
+    /* cỡ chữ 14 */
+}
+
+
+/* ---------- Thanh "Đã chọn" ---------- */
+
+.selection-bar {
+    display: flex;
+    /* hai phần cùng hàng */
+    justify-content: space-between;
+    /* một bên trái, một bên phải */
+    margin-top: 20px;
+    /* cách lưới */
+    padding-top: 20px;
+    /* cách đường kẻ */
+    border-top: 1px solid var(--color-stroke);
+    /* đường kẻ trên */
+    font-size: 14px;
+    /* cỡ chữ 14 */
+    color: var(--color-subtitle);
+    /* chữ xám */
+}
+
+.selection-bar__value strong {
+    color: var(--color-title);
+    /* tên bác sĩ đậm, màu đen */
+}
+
+
+/* ============================================================
+   confirm.css - RIÊNG CHO BƯỚC 4: Xác nhận đặt lịch (+ popup trùng lịch)
+   ============================================================ */
+
+.summary-group+.summary-group {
+    margin-top: 24px;
+    /* cách nhóm phía trên */
+}
+
+.summary-grid {
+    display: grid;
+    /* chia lưới */
+    grid-template-columns: 1fr 1fr;
+    /* hai cột */
+    column-gap: 48px;
+    /* khoảng cách hai cột */
+    margin-top: 8px;
+    /* cách tiêu đề nhóm */
+}
+
+.summary-item {
+    padding: 16px 0 10px;
+    /* khoảng cách trong */
+    border-bottom: 1px solid var(--color-stroke);
+    /* đường kẻ dưới */
+}
+
+.summary-item--full {
+    grid-column: 1 / -1;
+    /* chiếm cả hai cột */
+}
+
+.summary-item__label {
+    font-size: 13px;
+    /* chữ nhỏ */
+    color: var(--color-subtitle);
+    /* chữ xám */
+    margin-bottom: 8px;
+    /* cách giá trị */
+}
+
+.summary-item__value {
+    font-size: 16px;
+    /* cỡ chữ 16 */
+    font-weight: 700;
+    /* chữ đậm */
+}
+
+.notice {
+    margin-top: 24px;
+    /* cách nhóm trên */
+    padding: 16px 20px;
+    /* khoảng cách trong */
+    background: #dff5e8;
+    /* nền xanh lá nhạt */
+    border-radius: var(--radius-sm);
+    /* bo góc */
+    color: #1d6b43;
+    /* chữ xanh lá đậm */
+    line-height: 1.5;
+    /* giãn dòng */
+}
+
+
+/* ---------- Popup trùng lịch ---------- */
+
+.modal__summary {
+    margin-top: 18px;
+    /* cách nội dung trên */
+    padding: 16px;
+    /* khoảng cách trong */
+    background: var(--color-danger-bg);
+    /* nền đỏ nhạt */
+    border-radius: var(--radius-sm);
+    /* bo góc */
+    display: flex;
+    /* xếp theo cột */
+    flex-direction: column;
+    /* từ trên xuống */
+    gap: 8px;
+    /* khoảng cách */
+    align-items: flex-start;
+    /* canh trái */
+}
+
+.modal__summary-doctor {
+    font-size: 15px;
+    /* tên bác sĩ */
+}
+
+.modal__summary-datetime {
+    font-size: 13px;
+    /* ngày giờ */
+    color: var(--color-subtitle);
+    /* chữ xám */
+}
+
+
+/* ============================================================
+   common.css - CSS DÙNG CHUNG CHO CẢ 13 MÀN HÌNH
+   Viết một lần, màn nào cũng gắn file này (theo sheet "Khung chung")
+   ============================================================ */
+
+
+/* ---------- 1. BIẾN MÀU, FONT, BO GÓC (lấy từ Figma variables) ---------- */
+
+:root {
+    --color-sidebar: #0b4a57;
+    /* màu nền cột trái */
+    --color-sidebar-card: #12606f;
+    /* màu thẻ người dùng trong cột trái */
+    --color-primary: #0a7385;
+    /* màu nút chính, chữ nhấn */
+    --color-stroke: #d5e4e8;
+    /* màu viền thẻ, đường kẻ */
+    --color-input-stroke: #8aa4ad;
+    /* màu viền ô nhập */
+    --color-bg: #f3f8fa;
+    /* màu nền vùng nội dung */
+    --color-title: #0f2a33;
+    /* màu chữ tiêu đề */
+    --color-subtitle: #4a626b;
+    /* màu chữ mô tả (xám) */
+    --color-white: #ffffff;
+    /* màu trắng */
+    --color-danger: #c0262d;
+    /* màu đỏ báo lỗi */
+    --color-danger-bg: #fdeceb;
+    /* nền đỏ nhạt */
+    --color-success: #1a8a4f;
+    /* màu xanh lá trạng thái hoàn thành */
+    --color-success-bg: #dff5e8;
+    /* nền xanh lá nhạt */
+    --color-info: #1565c0;
+    /* màu xanh dương trạng thái sắp tới */
+    --color-info-bg: #e3f0fc;
+    /* nền xanh dương nhạt */
+    --font-heading: "Bricolage Grotesque", sans-serif;
+    /* font tiêu đề */
+    --font-body: "Inter", sans-serif;
+    /* font nội dung */
+    --radius-sm: 10px;
+    /* bo góc nhỏ (nút, ô nhập) */
+    --radius-md: 16px;
+    /* bo góc vừa (khung nhỏ) */
+    --radius-lg: 24px;
+    /* bo góc lớn (thẻ card, popup) */
+}
+
+
+/* ---------- 2. RESET CƠ BẢN ---------- */
+
+* {
+    box-sizing: border-box;
+    /* padding không làm phình kích thước */
+    margin: 0;
+    /* bỏ margin mặc định */
+    padding: 0;
+    /* bỏ padding mặc định */
+}
+
+body {
+    font-family: var(--font-body);
+    /* font mặc định cả trang */
+    font-size: 14px;
+    /* cỡ chữ mặc định */
+    color: var(--color-title);
+    /* màu chữ mặc định */
+    background: var(--color-bg);
+    /* màu nền trang */
+}
+
+a {
+    color: inherit;
+    /* link lấy màu chữ cha */
+    text-decoration: none;
+    /* bỏ gạch chân */
+}
+
+ul,
+ol {
+    list-style: none;
+    /* bỏ chấm đầu dòng */
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    /* ô nhập và nút dùng cùng font trang */
+    font-size: inherit;
+    /* cùng cỡ chữ */
+}
+
+.is-hidden {
+    display: none !important;
+    /* class dùng cho TS ẩn/hiện phần tử */
+}
+
+
+/* ---------- 3. KHUNG TOÀN TRANG: app-shell = sidebar + main ---------- */
+
+.app-shell {
+    display: flex;
+    /* chia cột trái và vùng nội dung theo hàng ngang */
+    min-height: 100vh;
+    /* cao tối thiểu bằng màn hình */
+}
+
+.main {
+    flex: 1;
+    /* chiếm hết phần còn lại bên phải */
+    background: var(--color-bg);
+    /* nền xám xanh nhạt */
+    padding: 60px 40px;
+    /* cách mép trên/dưới 60, trái/phải 40 */
+}
+
+.content {
+    max-width: 760px;
+    /* khối nội dung rộng tối đa 760 như Figma */
+    margin: 0 auto;
+    /* canh giữa */
+}
+
+
+/* ---------- 4. SIDEBAR (cột trái) ---------- */
+
+.sidebar {
+    width: 400px;
+    /* rộng 400 như Figma */
+    flex-shrink: 0;
+    /* không bị co lại */
+    background: var(--color-sidebar);
+    /* nền xanh đậm */
+    color: var(--color-white);
+    /* chữ trắng */
+    padding: 40px 32px;
+    /* khoảng cách trong */
+    display: flex;
+    /* xếp các khối theo cột */
+    flex-direction: column;
+    /* từ trên xuống */
+}
+
+.sidebar__brand {
+    display: flex;
+    /* logo và tên nằm cùng hàng */
+    align-items: center;
+    /* canh giữa theo chiều dọc */
+    gap: 12px;
+    /* khoảng cách logo - tên */
+    margin-bottom: 40px;
+    /* cách khối phía dưới */
+}
+
+.sidebar__logo {
+    width: 40px;
+    /* rộng 40 */
+    height: 40px;
+    /* cao 40 */
+    border-radius: var(--radius-sm);
+    /* bo góc */
+    background: var(--color-white);
+    /* nền trắng khi chưa có ảnh */
+    object-fit: cover;
+    /* ảnh vừa khung */
+}
+
+.sidebar__title {
+    margin-bottom: 16px;
+    /* cách dòng mô tả */
+}
+
+.sidebar__subtitle {
+    font-size: 16px;
+    /* cỡ chữ 16 */
+    line-height: 1.5;
+    /* giãn dòng */
+    color: rgba(255, 255, 255, 0.8);
+    /* trắng hơi mờ */
+    margin-bottom: 32px;
+    /* cách phần các bước */
+}
+
+.sidebar__footer {
+    margin-top: auto;
+    /* đẩy xuống đáy cột trái */
+    font-size: 16px;
+    /* cỡ chữ 16 */
+    color: rgba(255, 255, 255, 0.9);
+    /* trắng hơi mờ */
+}
+
+.sidebar__footer:hover {
+    text-decoration: underline;
+    /* gạch chân khi rê chuột */
+}
+
+
+/* ---------- 4a. STEPPER (4 bước ở sidebar đặt lịch) ---------- */
+
+.stepper {
+    display: flex;
+    /* xếp các bước theo cột */
+    flex-direction: column;
+    /* từ trên xuống */
+}
+
+.stepper__item {
+    position: relative;
+    /* để vẽ đường nối dọc */
+    display: flex;
+    /* số và tên cùng hàng */
+    align-items: center;
+    /* canh giữa dọc */
+    gap: 16px;
+    /* khoảng cách số - tên */
+    padding-bottom: 20px;
+    /* khoảng cách giữa các bước */
+}
+
+.stepper__item:not(:last-child)::after {
+    content: "";
+    /* tạo đường nối */
+    position: absolute;
+    /* đặt theo bước */
+    left: 17px;
+    /* nằm giữa vòng tròn */
+    top: 40px;
+    /* bắt đầu dưới vòng tròn */
+    height: 22px;
+    /* chiều dài đường nối */
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    /* nét kẻ dọc */
+}
+
+.stepper__number {
+    width: 36px;
+    /* vòng tròn rộng 36 */
+    height: 36px;
+    /* cao 36 */
+    border-radius: 50%;
+    /* bo tròn */
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    /* viền trắng mờ */
+    display: flex;
+    /* canh số giữa vòng tròn */
+    align-items: center;
+    /* giữa dọc */
+    justify-content: center;
+    /* giữa ngang */
+    flex-shrink: 0;
+    /* không bị bóp méo */
+}
+
+.stepper__label {
+    color: rgba(255, 255, 255, 0.85);
+    /* trắng hơi mờ */
+}
+
+.stepper__item--done .stepper__number,
+.stepper__item--active .stepper__number {
+    background: var(--color-white);
+    /* vòng tròn nền trắng */
+    border-color: var(--color-white);
+    /* viền trắng */
+    color: var(--color-sidebar);
+    /* số màu xanh đậm */
+}
+
+.stepper__item--active .stepper__label {
+    color: var(--color-white);
+    /* bước đang chọn: chữ trắng rõ */
+}
+
+
+/* ---------- 4b. SIDEBAR HỒ SƠ: user-card + nav-item ---------- */
+
+.user-card {
+    display: flex;
+    /* avatar và chữ cùng hàng */
+    align-items: center;
+    /* canh giữa dọc */
+    gap: 16px;
+    /* khoảng cách avatar - chữ */
+    background: var(--color-sidebar-card);
+    /* nền xanh nhạt hơn */
+    border-radius: var(--radius-md);
+    /* bo góc */
+    padding: 16px;
+    /* khoảng cách trong */
+    margin-bottom: 32px;
+    /* cách menu */
+}
+
+.user-card__avatar {
+    width: 48px;
+    /* avatar 48 */
+    height: 48px;
+    /* cao 48 */
+    border-radius: 50%;
+    /* hình tròn */
+    background: #dbe8ec;
+    /* nền xám xanh nhạt */
+    color: var(--color-sidebar);
+    /* màu icon */
+    display: flex;
+    /* canh icon */
+    align-items: center;
+    /* giữa dọc */
+    justify-content: center;
+    /* giữa ngang */
+    font-weight: 700;
+    /* chữ đậm */
+}
+
+.user-card__name {
+    font-size: 16px;
+    /* cỡ chữ 16 */
+    font-weight: 600;
+    /* chữ đậm vừa */
+}
+
+.user-card__phone {
+    font-size: 14px;
+    /* cỡ chữ 14 */
+    color: rgba(255, 255, 255, 0.8);
+    /* trắng mờ */
+}
+
+.nav-item {
+    display: block;
+    /* mỗi mục một hàng */
+    padding: 12px 16px;
+    /* khoảng cách trong */
+    border-radius: var(--radius-sm);
+    /* bo góc */
+    margin-bottom: 4px;
+    /* cách mục dưới */
+    color: rgba(255, 255, 255, 0.9);
+    /* trắng hơi mờ */
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    /* rê chuột: sáng nhẹ */
+}
+
+.nav-item--active {
+    background: var(--color-bg);
+    /* mục đang chọn: nền sáng */
+    color: var(--color-sidebar);
+    /* chữ xanh đậm */
+    font-weight: 700;
+    /* chữ đậm */
+}
+
+
+/* ---------- 5. TIÊU ĐỀ TRANG: page-header ---------- */
+
+.page-header {
+    margin-bottom: 24px;
+    /* cách thẻ card bên dưới */
+}
+
+.page-eyebrow {
+    display: block;
+    /* nằm riêng một dòng */
+    color: var(--color-primary);
+    /* màu xanh nhấn */
+    margin-bottom: 8px;
+    /* cách tiêu đề */
+}
+
+.page-title {
+    color: var(--color-title);
+    /* màu tiêu đề */
+}
+
+.page-subtitle {
+    color: var(--color-subtitle);
+    /* chữ xám */
+}
+
+.field__required {
+    color: var(--color-danger);
+    /* dấu * đỏ */
+}
+
+
+/* ---------- 6. CARD (thẻ trắng) ---------- */
+
+.card {
+    background: var(--color-white);
+    /* nền trắng */
+    border: 1px solid var(--color-stroke);
+    /* viền xám xanh nhạt */
+    border-radius: var(--radius-lg);
+    /* bo góc lớn */
+    padding: 40px;
+    /* khoảng cách trong */
+}
+
+.section-title {
+    color: var(--color-title);
+    /* màu chữ */
+}
+
+.section-hint {
+    font-size: 14px;
+    /* cỡ chữ 14 */
+    color: var(--color-subtitle);
+    /* chữ xám */
+    margin-top: 4px;
+    /* cách tiêu đề */
+}
+
+.divider {
+    border: 0;
+    /* bỏ viền mặc định của hr */
+    border-top: 1px solid var(--color-stroke);
+    /* đường kẻ ngang */
+    margin: 20px 0;
+    /* cách trên dưới */
+}
+
+.form-actions {
+    display: flex;
+    /* các nút cùng hàng */
+    justify-content: space-between;
+    /* Quay lại bên trái, Tiếp tục bên phải */
+    align-items: center;
+    /* canh giữa dọc */
+    margin-top: 24px;
+    /* cách phần trên */
+}
+
+.form-actions--stacked {
+    flex-direction: column;
+    /* xếp nút theo cột */
+    gap: 12px;
+    /* khoảng cách giữa các nút */
+    align-items: stretch;
+    /* nút rộng hết khung */
+}
+
+
+/* ---------- 7. BUTTON ---------- */
+
+.btn {
+    display: inline-flex;
+    /* chữ canh giữa nút */
+    align-items: center;
+    /* giữa dọc */
+    justify-content: center;
+    /* giữa ngang */
+    height: 48px;
+    /* cao 48 (btn--md) */
+    padding: 0 28px;
+    /* khoảng cách trái phải */
+    border-radius: var(--radius-sm);
+    /* bo góc */
+    border: 1px solid transparent;
+    /* viền trong suốt, để các biến thể đổi màu */
+    font-size: 15px;
+    /* cỡ chữ */
+    font-weight: 600;
+    /* chữ đậm vừa */
+    cursor: pointer;
+    /* con trỏ bàn tay */
+}
+
+.btn--primary {
+    background: var(--color-primary);
+    /* nền xanh chính */
+    color: var(--color-white);
+    /* chữ trắng */
+}
+
+.btn--primary:hover {
+    background: var(--color-sidebar-card);
+    /* rê chuột: xanh đậm hơn */
+}
+
+.btn--secondary {
+    background: var(--color-white);
+    /* nền trắng */
+    border-color: var(--color-stroke);
+    /* viền nhạt */
+    color: var(--color-sidebar);
+    /* chữ xanh đậm */
+}
+
+.btn--secondary:hover {
+    background: var(--color-bg);
+    /* rê chuột: nền xám nhạt */
+}
+
+.btn--ghost {
+    background: transparent;
+    /* không nền */
+    color: var(--color-subtitle);
+    /* chữ xám */
+    padding: 0 8px;
+    /* ít khoảng cách hơn */
+}
+
+.btn--danger {
+    background: var(--color-white);
+    /* nền trắng */
+    border-color: var(--color-danger);
+    /* viền đỏ */
+    color: var(--color-danger);
+    /* chữ đỏ */
+}
+
+.btn--md {
+    height: 48px;
+    /* nút vừa cao 48 (mặc định) */
+    padding: 0 28px;
+    /* khoảng cách trái phải */
+}
+
+.btn--sm {
+    height: 36px;
+    /* cao 36 */
+    padding: 0 16px;
+    /* khoảng cách trái phải */
+    font-size: 12px;
+    /* chữ nhỏ */
+}
+
+.btn--full {
+    width: 100%;
+    /* rộng hết khung */
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    /* mờ đi khi bị khóa */
+    cursor: not-allowed;
+    /* con trỏ cấm */
+}
+
+
+/* ---------- 8. FIELD (ô nhập) ---------- */
+
+.field {
+    display: flex;
+    /* nhãn và ô nhập xếp theo cột */
+    flex-direction: column;
+    /* từ trên xuống */
+    gap: 6px;
+    /* khoảng cách nhãn - ô nhập */
+}
+
+.field__label {
+    color: var(--color-title);
+    /* màu chữ */
+}
+
+.field--full {
+    grid-column: 1 / -1;
+    /* ô chiếm trọn hàng nếu nằm trong lưới */
+    width: 100%;
+    /* rộng hết khung */
+}
+
+.field__input {
+    width: 100%;
+    /* rộng hết khung */
+    height: 44px;
+    /* cao 44 */
+    padding: 0 14px;
+    /* khoảng cách trong */
+    border: 1px solid var(--color-input-stroke);
+    /* viền xám xanh */
+    border-radius: 8px;
+    /* bo góc */
+    background: var(--color-white);
+    /* nền trắng */
+    color: var(--color-title);
+    /* màu chữ */
+}
+
+.field__input::placeholder {
+    color: #9fb3ba;
+    /* chữ gợi ý màu nhạt */
+}
+
+.field__input:focus {
+    outline: 2px solid var(--color-primary);
+    /* viền xanh khi bấm vào */
+    outline-offset: 0;
+    /* sát viền */
+}
+
+.field__note {
+    font-size: 12px;
+    /* chữ nhỏ */
+    color: var(--color-subtitle);
+    /* màu xám */
+}
+
+.field__error {
+    font-size: 12px;
+    /* chữ nhỏ */
+    color: var(--color-danger);
+    /* màu đỏ */
+    display: none;
+    /* mặc định ẩn, TS sẽ bật lên */
+}
+
+.field--error .field__input {
+    border-color: var(--color-danger);
+    /* viền đỏ khi lỗi */
+}
+
+.field--error .field__error {
+    display: block;
+    /* hiện dòng báo lỗi */
+}
+
+.field--select .field__input {
+    appearance: none;
+    /* bỏ mũi tên mặc định của trình duyệt */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234a626b' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    /* mũi tên ˅ tự vẽ bằng SVG */
+    background-repeat: no-repeat;
+    /* không lặp ảnh */
+    background-position: right 14px center;
+    /* đặt mũi tên sát mép phải */
+    padding-right: 36px;
+    /* chừa chỗ cho mũi tên */
+}
+
+.field--textarea .field__input {
+    height: 189px;
+    /* ô nhập nhiều dòng cao 189 */
+    padding: 12px 14px;
+    /* khoảng cách trong */
+    resize: vertical;
+    /* cho kéo dãn theo chiều dọc */
+}
+
+
+/* ---------- 9. BADGE ---------- */
+
+.badge {
+    display: inline-flex;
+    /* nhãn nhỏ gọn */
+    align-items: center;
+    /* giữa dọc */
+    gap: 6px;
+    /* khoảng cách chấm - chữ */
+    padding: 4px 12px;
+    /* khoảng cách trong */
+    border-radius: 999px;
+    /* bo tròn hai đầu */
+}
+
+.badge--success {
+    background: var(--color-success-bg);
+    /* nền xanh lá nhạt */
+    color: var(--color-success);
+    /* chữ xanh lá */
+}
+
+.badge--info {
+    background: var(--color-info-bg);
+    /* nền xanh dương nhạt */
+    color: var(--color-info);
+    /* chữ xanh dương */
+}
+
+.badge--danger {
+    background: var(--color-white);
+    /* nền trắng */
+    border: 1px solid var(--color-danger);
+    /* viền đỏ */
+    color: var(--color-danger);
+    /* chữ đỏ */
+}
+
+
+/* ---------- 10. INFO-ROW (nhãn trái, giá trị phải) ---------- */
+
+.info-list {
+    display: flex;
+    /* các dòng xếp theo cột */
+    flex-direction: column;
+    /* từ trên xuống */
+}
+
+.info-row {
+    display: flex;
+    /* nhãn và giá trị cùng hàng */
+    align-items: center;
+    /* giữa dọc */
+    min-height: 48px;
+    /* mỗi dòng cao 48 */
+    border-bottom: 1px solid var(--color-stroke);
+    /* đường kẻ dưới mỗi dòng */
+}
+
+.info-row__label {
+    width: 204px;
+    /* cột nhãn rộng cố định */
+    color: var(--color-subtitle);
+    /* chữ xám */
+}
+
+.info-row__value {
+    color: var(--color-title);
+    /* màu chữ */
+}
+
+
+/* ---------- 11. TABLE (xét nghiệm, kê thuốc) ---------- */
+
+.table-wrap {
+    border: 1px solid var(--color-stroke);
+    /* viền quanh bảng */
+    border-radius: var(--radius-md);
+    /* bo góc */
+    overflow: hidden;
+    /* cắt góc thừa */
+}
+
+.data-table {
+    width: 100%;
+    /* bảng rộng hết khung */
+    border-collapse: collapse;
+    /* gộp viền ô */
+}
+
+.data-table__th {
+    background: var(--color-bg);
+    /* nền tiêu đề cột */
+    text-align: left;
+    /* canh trái */
+    padding: 16px;
+    /* khoảng cách trong */
+    font-size: 14px;
+    /* cỡ chữ 14 */
+    font-weight: 600;
+    /* chữ đậm vừa */
+}
+
+.data-table__td {
+    padding: 16px;
+    /* khoảng cách trong */
+    border-top: 1px solid var(--color-stroke);
+    /* đường kẻ trên mỗi hàng */
+    font-size: 14px;
+    /* cỡ chữ 14 */
+}
+
+
+/* ---------- 12. MODAL (popup) ---------- */
+
+.modal-overlay {
+    position: fixed;
+    /* phủ kín màn hình */
+    inset: 0;
+    /* sát 4 cạnh */
+    background: rgba(15, 42, 51, 0.5);
+    /* lớp mờ tối */
+    display: flex;
+    /* canh popup giữa màn hình */
+    align-items: center;
+    /* giữa dọc */
+    justify-content: center;
+    /* giữa ngang */
+    z-index: 100;
+    /* nằm trên mọi thứ */
+}
+
+.modal {
+    width: 480px;
+    /* popup rộng 480 */
+    max-width: calc(100% - 32px);
+    /* không tràn màn hình nhỏ */
+    background: var(--color-white);
+    /* nền trắng */
+    border-radius: var(--radius-lg);
+    /* bo góc lớn */
+    padding: 32px;
+    /* khoảng cách trong */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    /* đổ bóng */
+}
+
+.modal__header {
+    display: flex;
+    /* icon và tiêu đề cùng hàng */
+    gap: 14px;
+    /* khoảng cách */
+    margin-bottom: 18px;
+    /* cách phần dưới */
+}
+
+.modal__icon {
+    width: 44px;
+    /* icon rộng 44 */
+    height: 44px;
+    /* cao 44 */
+    border-radius: 50%;
+    /* hình tròn */
+    display: flex;
+    /* canh dấu ! */
+    align-items: center;
+    /* giữa dọc */
+    justify-content: center;
+    /* giữa ngang */
+    font-weight: 700;
+    /* chữ đậm */
+    flex-shrink: 0;
+    /* không bị bóp */
+}
+
+.modal__icon--error {
+    background: var(--color-danger-bg);
+    /* nền đỏ nhạt */
+    color: var(--color-danger);
+    /* dấu ! đỏ */
+}
+
+.modal__title {
+    font-family: var(--font-heading);
+    /* font tiêu đề */
+    font-size: 22px;
+    /* cỡ chữ 22 */
+    font-weight: 700;
+    /* chữ đậm */
+}
+
+.modal__message {
+    font-size: 14px;
+    /* cỡ chữ 14 */
+    color: var(--color-subtitle);
+    /* chữ xám */
+    line-height: 1.5;
+    /* giãn dòng */
+}
+
+.modal__actions {
+    display: flex;
+    /* các nút cùng hàng */
+    gap: 12px;
+    /* khoảng cách giữa nút */
+    margin-top: 20px;
+    /* cách phần trên */
+}
+
+.modal__actions .btn {
+    height: 36px;
+    /* nút trong popup cao 36 */
+}
+
+.modal__actions--stacked {
+    flex-direction: column;
+    /* nút xếp dọc */
+}
+
+.modal__actions--stacked .btn {
+    height: 52px;
+    /* nút xếp dọc cao 52 */
+    width: 100%;
+    /* rộng hết khung */
+}
+
+.alert {
+    border-radius: var(--radius-sm);
+    /* bo góc */
+    padding: 16px;
+    /* khoảng cách trong */
+    font-size: 14px;
+    /* cỡ chữ 14 */
+    line-height: 1.6;
+    /* giãn dòng */
+}
+
+.alert--error {
+    background: #ffd9dc;
+    /* nền hồng nhạt */
+    border: 1px solid var(--color-danger);
+    /* viền đỏ */
+    color: var(--color-danger);
+    /* chữ đỏ */
+}
+
+
+/* ============================================================
+   auth.css - RIÊNG CHO BƯỚC 1: Đăng ký / Đăng nhập / Popup lỗi đăng ký
+   (dùng thêm sau common.css)
+   ============================================================ */
+
+
+/* ---------- Tabs: Đăng ký tài khoản | Đã có tài khoản? Đăng nhập ---------- */
+
+.tabs {
+    display: flex;
+    /* hai tab cùng hàng */
+    gap: 2px;
+    /* khe hở giữa hai tab */
+    padding: 4px;
+    /* khoảng cách trong khung tabs */
+    background: var(--color-bg);
+    /* nền xám nhạt */
+    border: 1px solid var(--color-stroke);
+    /* viền nhạt */
+    border-radius: var(--radius-md);
+    /* bo góc */
+    margin-bottom: 20px;
+    /* cách thẻ form bên dưới */
+}
+
+.tab {
+    flex: 1;
+    /* hai tab chia đều chiều rộng */
+    height: 40px;
+    /* cao 40 */
+    border: 0;
+    /* bỏ viền mặc định của button */
+    background: transparent;
+    /* không nền */
+    border-radius: var(--radius-sm);
+    /* bo góc */
+    color: var(--color-subtitle);
+    /* chữ xám */
+    font-weight: 500;
+    /* chữ vừa */
+    cursor: pointer;
+    /* con trỏ bàn tay */
+}
+
+.tab--active {
+    background: var(--color-white);
+    /* tab đang chọn: nền trắng */
+    color: var(--color-sidebar);
+    /* chữ xanh đậm */
+    font-weight: 700;
+    /* chữ đậm */
+}
+
+
+/* ---------- Lưới ô nhập ---------- */
+
+.form__grid {
+    display: flex;
+    /* các hàng xếp theo cột */
+    flex-direction: column;
+    /* từ trên xuống */
+    gap: 12px;
+    /* khoảng cách giữa các hàng */
+}
+
+.form__row {
+    display: grid;
+    /* chia cột bằng grid */
+    grid-template-columns: 1fr 1fr;
+    /* hai cột bằng nhau */
+    gap: 24px;
+    /* khoảng cách giữa hai cột */
+}
+
+.form__row--birthday {
+    grid-template-columns: 1.75fr 1fr;
+    /* hàng ngày sinh: cột trái rộng hơn */
+}
+
+
+/* ---------- Giới tính (radio) ---------- */
+
+.radio-group {
+    display: flex;
+    /* nhãn và các lựa chọn xếp theo cột */
+    flex-direction: column;
+    /* từ trên xuống */
+    gap: 6px;
+    /* khoảng cách nhãn - lựa chọn */
+}
+
+.radio-group__options {
+    display: flex;
+    /* các lựa chọn cùng hàng */
+    gap: 20px;
+    /* khoảng cách giữa lựa chọn */
+    height: 44px;
+    /* cao bằng ô nhập bên cạnh */
+    align-items: center;
+    /* giữa dọc */
+}
+
+.radio {
+    display: flex;
+    /* nút tròn và chữ cùng hàng */
+    align-items: center;
+    /* giữa dọc */
+    gap: 8px;
+    /* khoảng cách tròn - chữ */
+    cursor: pointer;
+    /* con trỏ bàn tay */
+}
+
+.radio input {
+    accent-color: var(--color-primary);
+    /* màu nút tròn khi chọn */
+    width: 18px;
+    /* rộng 18 */
+    height: 18px;
+    /* cao 18 */
+}
+
+
+/* ---------- Ô tích điều khoản ---------- */
+
+.checkbox {
+    display: flex;
+    /* ô tích và chữ cùng hàng */
+    align-items: center;
+    /* giữa dọc */
+    gap: 8px;
+    /* khoảng cách ô tích - chữ */
+    margin-top: 24px;
+    /* cách lưới ô nhập */
+    cursor: pointer;
+    /* con trỏ bàn tay */
+}
+
+.checkbox input {
+    width: 20px;
+    /* ô tích rộng 20 */
+    height: 20px;
+    /* cao 20 */
+    accent-color: var(--color-primary);
+    /* màu ô tích khi chọn */
+}
+
+.checkbox__link {
+    color: #1d5fd0;
+    /* chữ "Điều khoản sử dụng" màu xanh dương */
+}
+
+.checkbox+.form-actions {
+    margin-top: 28px;
+    /* cách ô tích điều khoản */
 }
