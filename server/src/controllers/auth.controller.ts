@@ -19,7 +19,7 @@ export function loginController(
       const data = body ? JSON.parse(body) : {};
       const phone = typeof data.phone === "string" ? data.phone.trim() : "";
       const password = typeof data.password === "string" ? data.password : "";
-
+      console.log(data);
       const result = loginService(phone, password);
 
       if (!result.success) {
