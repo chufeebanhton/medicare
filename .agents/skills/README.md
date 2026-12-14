@@ -1,6 +1,6 @@
 # Skills dùng chung cho AI
 
-> **Trạng thái:** DRAFT | **Cập nhật:** 2026-12-09 | **Chủ sở hữu:** Vỹ
+> **Trạng thái:** DRAFT | **Cập nhật:** 2026-12-12 | **Chủ sở hữu:** Vỹ
 
 Mỗi thư mục là một skill: `<tên>/SKILL.md`. Skill là một bộ hướng dẫn ngắn để AI làm việc theo cách của nhóm. Skill là tùy chọn, không bắt buộc.
 
@@ -22,7 +22,19 @@ Mỗi thư mục là một skill: `<tên>/SKILL.md`. Skill là một bộ hướ
    - **Guide** (mặc định): bạn tự viết code, AI dạy bằng `think-before-code`. Vẫn ở chế độ **Ask**.
    - **Build**: AI viết code. Chuyển sang chế độ **Agent**.
    - **Change** để sửa brief, hoặc **Stop**.
-4. Xong tính năng: gõ `/context-update` để tài liệu khớp với code.
+4. Xong tính năng: cập nhật tài liệu theo chuỗi dưới đây.
+
+### Cập nhật tài liệu sau khi xong tính năng
+
+Chạy `/context-update` sau commit code cuối cùng và trước khi mở PR. Không cần `git add`: skill đọc cả thay đổi chưa commit lẫn các commit trong nhánh.
+
+1. Hoàn thành code và test, rồi commit (`feat: ...` hoặc `fix: ...`).
+2. Gõ `/context-update`. Có thể thêm một mô tả ngắn, một khoảng commit hoặc số PR, nhưng không bắt buộc. AI cập nhật `origin/main`, chọn mốc so sánh, nói rõ mốc đó và hỏi bạn xác nhận. Sau đó AI đọc các file đã đổi, chọn tài liệu bị ảnh hưởng và in bảng đề xuất. Chưa sửa gì.
+3. Đọc bảng đề xuất rồi duyệt. AI chỉ sửa tài liệu bạn đã duyệt. Tài liệu của người khác: AI ghi thay đổi cần sửa vào phần "Cần chủ sở hữu duyệt" thay vì sửa.
+4. Commit phần sửa tài liệu thành một commit riêng (`docs: ...`) để người duyệt PR xem code và tài liệu tách nhau.
+5. Đẩy nhánh, mở PR, và dán mục "Cần chủ sở hữu duyệt" vào mô tả PR.
+
+Sửa code sau khi PR bị góp ý thì chạy lại `/context-update`. Chạy lại an toàn vì mọi thay đổi đều qua bước duyệt.
 
 ## Đặt skill ở đâu
 
