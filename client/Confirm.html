@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bước 4 - Xác nhận đặt lịch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/features/doctor/doctor.css">
+</head>
+
+<body>
+    <div class="app-shell" id="booking_step_04_confirm">
+        <aside class="sidebar sidebar--booking">
+            <div class="sidebar__brand">
+                <img class="sidebar__logo" src="../images/logo.png" alt="MediCare">
+                <span class="sidebar__brand-name text-brand">MediCare</span>
+            </div>
+            <h1 class="sidebar__title text-h2">Đặt lịch khám bác sĩ</h1>
+            <p class="sidebar__subtitle">Hoàn tất 4 bước để đặt lịch khám nhanh chóng.</p>
+            <ol class="stepper">
+                <li class="stepper__item stepper__item--done">
+                    <span class="stepper__number text-14-medium">1</span>
+                    <span class="stepper__label text-h7">Đăng nhập / Đăng ký</span>
+                </li>
+                <li class="stepper__item stepper__item--done">
+                    <span class="stepper__number text-14-medium">2</span>
+                    <span class="stepper__label text-h7">Chọn Bác sĩ</span>
+                </li>
+                <li class="stepper__item stepper__item--done">
+                    <span class="stepper__number text-14-medium">3</span>
+                    <span class="stepper__label text-h7">Đặt lịch khám</span>
+                </li>
+                <li class="stepper__item stepper__item--active">
+                    <span class="stepper__number text-14-medium">4</span>
+                    <span class="stepper__label text-h7">Xác nhận đặt lịch</span>
+                </li>
+            </ol>
+            <a class="sidebar__footer" href="schedule.html">← Quay lại đặt lịch</a>
+        </aside>
+        <main class="main">
+            <div class="content">
+                <header class="page-header">
+                    <span class="page-eyebrow text-14-semibold">Bước 4/4</span>
+                    <h2 class="page-title text-h3">Xác nhận đặt lịch</h2>
+                    <p class="page-subtitle text-14-regular">Vui lòng kiểm tra lại thông tin trước khi hoàn tất đặt lịch.</p>
+                </header>
+                <section class="card" id="confirm_card">
+                    <section class="summary-group">
+                        <h3 class="section-title text-16-bold">Thông tin bệnh nhân</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <p class="summary-item__label">Họ và tên</p>
+                                <p class="summary-item__value" id="confirm_full_name">Nguyễn Văn A</p>
+                            </div>
+                            <div class="summary-item">
+                                <p class="summary-item__label">Số điện thoại</p>
+                                <p class="summary-item__value" id="confirm_phone">0901 234 567</p>
+                            </div>
+                            <div class="summary-item">
+                                <p class="summary-item__label">Email</p>
+                                <p class="summary-item__value" id="confirm_email">nguyenvana@email.com</p>
+                            </div>
+                            <div class="summary-item">
+                                <p class="summary-item__label">Ngày sinh</p>
+                                <p class="summary-item__value" id="confirm_birthday">12/08/1998</p>
+                            </div>
+                            <div class="summary-item">
+                                <p class="summary-item__label">Giới tính</p>
+                                <p class="summary-item__value" id="confirm_gender">Nam</p>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="summary-group">
+                        <h3 class="section-title text-16-bold">Thông tin lịch khám</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <p class="summary-item__label">Bác sĩ</p>
+                                <p class="summary-item__value" id="confirm_doctor">BS. Nguyễn Minh Anh</p>
+                            </div>
+                            <div class="summary-item">
+                                <p class="summary-item__label">Chuyên khoa</p>
+                                <p class="summary-item__value" id="confirm_specialty">Nội tổng quát</p>
+                            </div>
+                            <div class="summary-item">
+                                <p class="summary-item__label">Ngày khám</p>
+                                <p class="summary-item__value" id="confirm_date">Thứ Tư, 02/12/2026</p>
+                            </div>
+                            <div class="summary-item">
+                                <p class="summary-item__label">Khung giờ</p>
+                                <p class="summary-item__value" id="confirm_time">09:00 - 09:30</p>
+                            </div>
+                            <div class="summary-item summary-item--full">
+                                <p class="summary-item__label">Cơ sở khám</p>
+                                <p class="summary-item__value" id="confirm_facility">Phòng khám trung tâm – 123 Nguyễn Văn Linh</p>
+                            </div>
+                            <div class="summary-item">
+                                <p class="summary-item__label">Hình thức khám</p>
+                                <p class="summary-item__value" id="confirm_visit_type">Khám trực tiếp</p>
+                            </div>
+                            <div class="summary-item">
+                                <p class="summary-item__label">Lý do khám</p>
+                                <p class="summary-item__value" id="confirm_reason">Khám sức khỏe định kỳ</p>
+                            </div>
+                            <div class="summary-item">
+                                <p class="summary-item__label">Phí khám</p>
+                                <p class="summary-item__value" id="confirm_fee">250.000đ / lượt (30 phút)</p>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="notice">Vui lòng kiểm tra kỹ thông tin. Sau khi xác nhận, phòng khám sẽ tiếp nhận yêu cầu và liên hệ với bạn để xác nhận lịch hẹn.</div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn--ghost btn--md" id="confirm_back">← Quay lại chỉnh sửa</button>
+                        <button type="button" class="btn btn--primary btn--md" id="confirm_submit">Xác nhận đặt lịch</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <div class="modal-overlay is-hidden" id="conflict_overlay">
+        <div class="modal" id="booking_conflict_modal" role="alertdialog" aria-labelledby="conflict_title">
+            <div class="modal__header">
+                <span class="modal__icon modal__icon--error">!</span>
+            </div>
+            <div class="modal__body">
+                <h3 class="modal__title" id="conflict_title">Đặt lịch không thành công</h3>
+                <p class="modal__message">Rất tiếc, khung giờ này vừa có người khác đặt trước khi bạn xác nhận. Vui lòng chọn khung giờ khác hoặc bác sĩ khác.</p>
+            </div>
+            <div class="modal__summary">
+                <p class="modal__summary-doctor" id="conflict_doctor">BS. Nguyễn Minh Anh</p>
+                <p class="modal__summary-datetime" id="conflict_datetime">Thứ Tư, 02/12/2026 · 09:00 - 09:30</p>
+                <span class="badge badge--danger text-12-semibold">Đã có người đặt</span>
+            </div>
+            <div class="modal__actions modal__actions--stacked">
+                <button type="button" class="btn btn--primary btn--md" id="conflict_other_slot">Chọn khung giờ khác</button>
+                <button type="button" class="btn btn--secondary btn--md" id="conflict_other_doctor">Chọn bác sĩ khác</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

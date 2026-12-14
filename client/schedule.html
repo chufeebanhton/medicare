@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bước 3 - Đặt lịch khám</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./src/features/doctor/doctor.css">
+
+</head>
+
+<body>
+
+    <div class="app-shell" id="booking_step_03_schedule">
+
+        <aside class="sidebar sidebar--booking">
+
+            <div class="sidebar__brand">
+
+                <img class="sidebar__logo" src="../images/logo.png" alt="MediCare">
+
+                <span class="sidebar__brand-name text-brand">MediCare</span>
+
+            </div>
+            <h1 class="sidebar__title text-h2">Đặt lịch khám bác sĩ</h1>
+
+            <p class="sidebar__subtitle">Hoàn tất 4 bước để đặt lịch khám nhanh chóng.</p>
+
+            <ol class="stepper">
+
+                <li class="stepper__item stepper__item--done">
+
+                    <span class="stepper__number text-14-medium">1</span>
+
+                    <span class="stepper__label text-h7">Đăng nhập / Đăng ký</span>
+
+                </li>
+                <li class="stepper__item stepper__item--done">
+
+                    <span class="stepper__number text-14-medium">2</span>
+
+                    <span class="stepper__label text-h7">Chọn Bác sĩ</span>
+
+                </li>
+                <li class="stepper__item stepper__item--active">
+
+                    <span class="stepper__number text-14-medium">3</span>
+
+                    <span class="stepper__label text-h7">Đặt lịch khám</span>
+
+                </li>
+                <li class="stepper__item stepper__item--upcoming">
+
+                    <span class="stepper__number text-14-medium">4</span>
+
+                    <span class="stepper__label text-h7">Xác nhận đặt lịch</span>
+
+                </li>
+            </ol>
+            <a class="sidebar__footer" href="doctor.html">← Quay lại đặt lịch</a>
+
+        </aside>
+        <main class="main">
+
+            <div class="content">
+
+                <header class="page-header">
+
+                    <span class="page-eyebrow text-14-semibold">Bước 3/4</span>
+
+                    <h2 class="page-title text-h3">Đặt lịch khám</h2>
+
+                    <p class="page-subtitle text-14-regular">Chọn ngày, khung giờ và cung cấp một vài thông tin về buổi khám.</p>
+
+                </header>
+                <section class="card" id="schedule_card">
+
+                    <div class="doctor-summary">
+
+                        <div class="avatar">MA</div>
+
+                        <div class="doctor-mini__info">
+
+                            <p class="doctor-mini__name" id="summary_doctor_name">BS. Nguyễn Minh Anh</p>
+
+                            <p class="doctor-mini__meta">Nội tổng quát</p>
+
+                            <p class="doctor-mini__meta">Khám gần nhất: [dd/mm/yyyy]</p>
+
+                        </div>
+                    </div>
+                    <div class="booking-panels">
+
+                        <div class="panel panel--calendar">
+
+                            <h3 class="section-title text-16-bold">1. Chọn ngày khám</h3>
+
+                            <div class="calendar__header">
+
+                                <button type="button" class="calendar__nav calendar__nav--prev" id="calendar_prev">‹</button>
+
+                                <span class="calendar__month" id="calendar_month">Tháng 12, 2026</span>
+
+                                <button type="button" class="calendar__nav calendar__nav--next" id="calendar_next">›</button>
+
+                            </div>
+                            <div class="calendar" id="calendar">
+
+                                <div class="calendar__grid" id="calendar_weekdays">
+
+                                    <span class="calendar__weekday">CN</span><span class="calendar__weekday">T2</span><span class="calendar__weekday">T3</span><span class="calendar__weekday">T4</span><span class="calendar__weekday">T5</span><span class="calendar__weekday">T6</span>
+                                    <span class="calendar__weekday">T7</span>
+
+                                </div>
+                                <div class="calendar__grid" id="calendar_days"></div>
+
+                            </div>
+                            <p class="calendar__note">Chỉ chọn được từ hôm nay đến hết 3 tháng tới.</p>
+
+                        </div>
+                        <div class="panel panel--slots">
+
+                            <h3 class="section-title text-16-bold">2. Chọn khung giờ</h3>
+
+                            <p class="section-hint" id="slot_date_label">Hôm nay · Thứ Tư, 02/12/2026</p>
+
+                            <div class="slot-grid" id="slot_grid">
+
+                                <button type="button" class="slot" data-time="08:00 - 08:30">08:00 - 08:30</button>
+
+                                <button type="button" class="slot slot--booked" data-time="08:30 - 09:00" disabled>08:30 - 09:00</button>
+
+                                <button type="button" class="slot" data-time="09:00 - 09:30">09:00 - 09:30</button>
+
+                                <button type="button" class="slot slot--booked" data-time="09:30 - 10:00" disabled>09:30 - 10:00</button>
+
+                                <button type="button" class="slot" data-time="10:00 - 10:30">10:00 - 10:30</button>
+
+                                <button type="button" class="slot" data-time="10:30 - 11:00">10:30 - 11:00</button>
+
+                                <button type="button" class="slot" data-time="11:00 - 11:30">11:00 - 11:30</button>
+
+                                <button type="button" class="slot" data-time="11:30 - 12:00">11:30 - 12:00</button>
+
+                                <button type="button" class="slot" data-time="13:30 - 14:00">13:30 - 14:00</button>
+
+                                <button type="button" class="slot" data-time="14:00 - 14:30">14:00 - 14:30</button>
+
+                            </div>
+                            <div class="slot-legend">
+
+                                <span class="slot-legend__item"><span class="slot-legend__swatch slot-legend__swatch--booked"></span>Đã có người đặt</span>
+
+                                <span class="slot-legend__item"><span class="slot-legend__swatch slot-legend__swatch--selected"></span>Đang chọn</span>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="schedule-form">
+
+                        <div class="field field--full field--select">
+
+                            <label class="field__label text-14-semibold" for="schedule_facility">Cơ sở khám <span class="field__required">*</span></label>
+
+                            <select class="field__input field__select" id="schedule_facility">
+                <option value="Phòng khám trung tâm – 123 Nguyễn Văn Linh">Phòng khám trung tâm – 123 Nguyễn Văn Linh</option>
+                <option value="Phòng khám cơ sở 2 – 45 Lê Lợi">Phòng khám cơ sở 2 – 45 Lê Lợi</option>
+            </select>
+                        </div>
+                        <div class="form__row">
+
+                            <div class="field field--select">
+
+                                <label class="field__label text-14-semibold" for="schedule_visit_type">Hình thức khám <span class="field__required">*</span></label>
+
+                                <select class="field__input field__select" id="schedule_visit_type">
+                  <option value="Khám trực tiếp">Khám trực tiếp</option>
+                  <option value="Khám online">Khám online</option>
+                </select>
+                            </div>
+                            <div class="field">
+
+                                <label class="field__label text-14-semibold" for="schedule_reason">Lý do khám <span class="field__required">*</span></label>
+
+                                <input class="field__input" id="schedule_reason" type="text" placeholder="Khám sức khỏe định kỳ">
+
+                            </div>
+                        </div>
+                        <div class="field field--full field--textarea">
+
+                            <label class="field__label text-14-semibold" for="schedule_note">Ghi chú cho bác sĩ <span class="field__note">(không bắt buộc)</span></label>
+
+                            <textarea class="field__input" id="schedule_note" placeholder="Mô tả triệu chứng hoặc lưu ý nếu có..."></textarea>
+
+                        </div>
+                    </div>
+                    <div class="form-actions">
+
+                        <button type="button" class="btn btn--ghost btn--md" id="schedule_back">← Quay lại</button>
+
+                        <button type="button" class="btn btn--secondary btn--md" id="schedule_next" disabled>Tiếp tục</button>
+
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+
+</body>
+
+</html>
