@@ -1,0 +1,11 @@
+:root {
+    --font-family: Inter, "Segoe UI", Arial, sans-serif;
+    --page-background: #f3f8fa;
+    --teal-900: #064b53;
+    --teal-800: #0c6771;
+    --teal-700: #117987;
+    --ink: #172b3d;
+    --muted: #71818c;
+    --line: #d9e3e6;
+    --focus-ring: #70bdc5;
+}

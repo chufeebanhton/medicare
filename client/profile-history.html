@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch sử khám</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles/common.css">
+    <link rel="stylesheet" href="./src/styles/profile.css">
+    <link rel="stylesheet" href="./src/styles/text.css">
+</head>
+
+<body>
+    <div class="app-shell" id="profile_history">
+        <aside class="sidebar sidebar--profile">
+            <div class="sidebar__brand">
+                <img class="sidebar__logo" src="./src/assets/images/logo.png" alt="MediCare">
+                <span class="sidebar__brand-name text-brand">MediCare</span>
+            </div>
+            <div class="user-card">
+                <div class="user-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <p class="user-card__name" id="user_name">[Họ và tên]</p>
+                    <p class="user-card__phone" id="user_phone">[Số điện thoại]</p>
+                </div>
+            </div>
+            <nav>
+                <a class="nav-item text-h7" href="profile-info.html">Thông tin cá nhân</a>
+                <a class="nav-item nav-item--active text-h7" href="profile-history.html">Lịch sử khám</a>
+                <a class="nav-item text-h7" href="profile-lab-results.html">Kết quả xét nghiệm</a>
+                <a class="nav-item text-h7" href="profile-upcoming.html">Lịch khám sắp tới</a>
+                <a class="nav-item text-h7" href="profile-treatment.html">Kết quả điều trị</a>
+                <a class="nav-item text-h7" href="profile-prescription.html">Kê thuốc</a>
+            </nav>
+            <a class="sidebar__footer" href="auth.html">← Quay lại đặt lịch</a>
+        </aside>
+        <main class="main">
+            <div class="content">
+                <header class="page-header">
+                    <span class="page-eyebrow text-14-semibold">Hồ sơ của tôi</span>
+                    <h2 class="page-title text-h3">Lịch sử khám</h2>
+                    <p class="page-subtitle text-14-regular">Các lần khám trước đây của bạn.</p>
+                </header>
+                <section class="card">
+                    <div class="visit-list" id="visit_list">
+                        <div class="visit-item">
+                            <div class="visit-item__info">
+                                <p class="visit-item__datetime">[dd/mm/yyyy] · [hh:mm]</p>
+                                <p class="visit-item__doctor">BS. [Họ tên bác sĩ] · [Tên chuyên khoa]</p>
+                                <p class="visit-item__reason">Lý do khám: [Lý do khám]</p>
+                            </div>
+                            <div class="visit-item__actions">
+                                <span class="badge badge--success text-12-semibold">● Đã hoàn thành</span>
+                                <button type="button" class="btn btn--secondary btn--sm">Xem chi tiết</button>
+                            </div>
+                        </div>
+                        <div class="visit-item">
+                            <div class="visit-item__info">
+                                <p class="visit-item__datetime">[dd/mm/yyyy] · [hh:mm]</p>
+                                <p class="visit-item__doctor">BS. [Họ tên bác sĩ] · [Tên chuyên khoa]</p>
+                                <p class="visit-item__reason">Lý do khám: [Lý do khám]</p>
+                            </div>
+                            <div class="visit-item__actions">
+                                <span class="badge badge--success text-12-semibold">● Đã hoàn thành</span>
+                                <button type="button" class="btn btn--secondary btn--sm">Xem chi tiết</button>
+                            </div>
+                        </div>
+                        <div class="visit-item">
+                            <div class="visit-item__info">
+                                <p class="visit-item__datetime">[dd/mm/yyyy] · [hh:mm]</p>
+                                <p class="visit-item__doctor">BS. [Họ tên bác sĩ] · [Tên chuyên khoa]</p>
+                                <p class="visit-item__reason">Lý do khám: [Lý do khám]</p>
+                            </div>
+                            <div class="visit-item__actions">
+                                <span class="badge badge--success text-12-semibold">● Đã hoàn thành</span>
+                                <button type="button" class="btn btn--secondary btn--sm">Xem chi tiết</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>
