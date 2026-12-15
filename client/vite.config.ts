@@ -7,6 +7,13 @@ export default defineConfig({
                 main: "index.html",
                 auth: "auth.html",
                 doctor: "doctor.html",
+                schedule: "schedule.html",
+                profileInfo: "profile-info.html",
+                profileHistory: "profile-history.html",
+                profileLabResults: "profile-lab-results.html",
+                profilePrescription: "profile-prescription.html",
+                profileTreatment: "profile-treatment.html",
+                profileUpcoming: "profile-upcoming.html"
             },
         },
     },
