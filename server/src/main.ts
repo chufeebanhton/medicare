@@ -1,10 +1,6 @@
-import { createServer } from "node:http";
+// Step 1 (main.ts)
+// Khởi chạy server với cú pháp
 
-const server = createServer((req, res) => {
-  res.writeHead(200, { "Content-Type": "text/plain" });
-  res.end("Server is running!");
-});
+import { startServer } from "./server.js";
 
-server.listen(3000, () => {
-  console.log("Server running at http://localhost:3000");
-});
+startServer();
