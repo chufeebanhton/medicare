@@ -1,21 +1,25 @@
 import type { AuthElements } from "./authElements";
 import type { AuthMode } from "./authMode";
 import type { AuthFormValidator } from "./authValidation";
+import { login } from "./authAPI";
 
-export const initializeAuthForm = (
+export const initializeAuthForm = async (
     elements: AuthElements,
     getMode: () => AuthMode,
     validateForm: AuthFormValidator,
-): void => {
-    elements.authForm.addEventListener("submit", (event) => {
+): Promise<void> => {
+    elements.authForm.addEventListener("submit", async (event) => {
         event.preventDefault();
-
+           
         if (!validateForm()) {
             return;
         }
 
-        elements.message.textContent = getMode() === "login"
-            ? "Chức năng đăng nhập chưa được kết nối."
-            : "Chức năng đăng ký chưa được kết nối.";
+        if(getMode() === "login") {
+            let isLoggedIn = await login(elements.phoneInput.value, elements.passwordInput.value);
+            if (isLoggedIn === true) { window.location.href = "/doctor"; }
+        } else {
+            alert("M dang register");
+        }
     });
 };
