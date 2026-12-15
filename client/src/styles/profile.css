@@ -1,0 +1,77 @@
+/* ============================================================
+   profile.css - DÙNG CHUNG CHO 6 MÀN HỒ SƠ
+   (thông tin, lịch sử, xét nghiệm, lịch sắp tới, điều trị, kê thuốc)
+   ============================================================ */
+
+.card__actions {
+    margin-top: 28px;
+}
+
+.visit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.visit-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 21px;
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-md);
+}
+
+.visit-item__datetime {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.visit-item__doctor,
+.visit-item__reason {
+    font-size: 13px;
+    color: var(--color-subtitle);
+    margin-bottom: 6px;
+}
+
+.visit-item__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.appointment-card__header,
+.treatment-card__header,
+.prescription-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.appointment-card__actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.treatment-card+.treatment-card,
+.prescription-card+.prescription-card {
+    margin-top: 24px;
+}
+
+.treatment-card__title,
+.prescription-card__title {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.treatment-card__subtitle,
+.prescription-card__doctor {
+    font-size: 13px;
+    color: var(--color-subtitle);
+}
+
+.prescription-card__header {
+    display: block;
+}

@@ -1,0 +1,117 @@
+:root {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #172b3d;
+    background: #f3f8fa;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+    font-weight: 400;
+
+    --teal-900: #064b53;
+    --teal-800: #0c6771;
+    --teal-700: #117987;
+    --ink: #172b3d;
+    --muted: #71818c;
+    --line: #d9e3e6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+}
+
+.home-page {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 24px;
+}
+
+.home-card {
+    width: min(100%, 520px);
+    padding: 48px 36px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 36px rgb(22 66 75 / 6%);
+    text-align: center;
+}
+
+.home-mark {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 18px;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--teal-700);
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.home-eyebrow {
+    margin: 0 0 12px;
+    color: var(--teal-700);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.home-card h1 {
+    margin: 0;
+    font-size: clamp(26px, 5vw, 36px);
+    letter-spacing: -0.035em;
+}
+
+.home-card > p:not(.home-eyebrow) {
+    margin: 14px 0 26px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.home-link {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24px;
+    border-radius: 8px;
+    color: #fff;
+    background: var(--teal-700);
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.home-link:hover {
+    background: var(--teal-800);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #70bdc5;
+    outline-offset: 3px;
+}

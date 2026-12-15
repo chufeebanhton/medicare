@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin cá nhân</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles/common.css">
+    <link rel="stylesheet" href="./src/styles/profile.css">
+    <link rel="stylesheet" href="./src/styles/text.css">
+</head>
+
+<body>
+    <div class="app-shell" id="profile_info">
+        <aside class="sidebar sidebar--profile">
+            <div class="sidebar__brand">
+                <img class="sidebar__logo" src="../images/logo.png" alt="MediCare">
+                <span class="sidebar__brand-name text-brand">MediCare</span>
+            </div>
+            <div class="user-card">
+                <div class="user-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <p class="user-card__name" id="user_name">[Họ và tên]</p>
+                    <p class="user-card__phone" id="user_phone">[Số điện thoại]</p>
+                </div>
+            </div>
+            <nav>
+                <a class="nav-item nav-item--active text-h7" href="profile-info.html">Thông tin cá nhân</a>
+                <a class="nav-item text-h7" href="profile-history.html">Lịch sử khám</a>
+                <a class="nav-item text-h7" href="profile-lab-results.html">Kết quả xét nghiệm</a>
+                <a class="nav-item text-h7" href="profile-upcoming.html">Lịch khám sắp tới</a>
+                <a class="nav-item text-h7" href="profile-treatment.html">Kết quả điều trị</a>
+                <a class="nav-item text-h7" href="profile-prescription.html">Kê thuốc</a>
+            </nav>
+            <a class="sidebar__footer" href="auth.html">← Quay lại đặt lịch</a>
+        </aside>
+        <main class="main">
+            <div class="content">
+                <header class="page-header">
+                    <span class="page-eyebrow text-14-semibold">Hồ sơ của tôi</span>
+                    <h2 class="page-title text-h3">Thông tin cá nhân</h2>
+                    <p class="page-subtitle text-14-regular">Thông tin bạn đã cung cấp khi đăng ký tài khoản.</p>
+                </header>
+                <section class="card">
+                    <div class="info-list">
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Họ và tên</span>
+                            <span class="info-row__value text-16-semibold" id="info_full_name">[Họ và tên]</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Số điện thoại</span>
+                            <span class="info-row__value text-16-semibold" id="info_phone">[Số điện thoại]</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Email</span>
+                            <span class="info-row__value text-16-semibold" id="info_email">[Email]</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Ngày sinh</span>
+                            <span class="info-row__value text-16-semibold" id="info_birthday">[dd/mm/yyyy]</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-row__label text-14-regular">Giới tính</span>
+                            <span class="info-row__value text-16-semibold" id="info_gender">[Giới tính]</span>
+                        </div>
+                    </div>
+                    <div class="card__actions">
+                        <button type="button" class="btn btn--primary btn--sm" id="profile_edit">Chỉnh sửa</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../js/profile_info.js"></script>
+</body>
+
+</html>
