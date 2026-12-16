@@ -1,21 +1,21 @@
 {
-  "name": "medicare-server",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "tsc",
-    "start": "node dist/main.js",
-    "watch": "tsx watch src/main.ts",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
-    "test:server": "npm run typecheck && npm test"
-  },
-  "devDependencies": {
-    "@types/node": "^22.0.0",
-    "tsx": "^4.20.0",
-    "typescript": "^5.9.3",
-    "vite": "^8.4.0",
-    "vitest": "^5.1.2"
-  }
+    "name": "medicare-server",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "tsc",
+        "typecheck": "tsc --noEmit",
+        "start": "node --env-file=.env dist/main.js",
+        "watch": "tsx watch src/main.ts",
+        "test": "vitest run --passWithNoTests",
+        "test:server": "npm run typecheck && npm test"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "tsx": "^4.20.0",
+        "typescript": "^5.9.3",
+        "vite": "^8.4.0",
+        "vitest": "^5.1.2"
+    }
 }
