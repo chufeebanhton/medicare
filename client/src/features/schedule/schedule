@@ -1,0 +1,34 @@
+// ===== FILE 2: schedule.ts =====
+// Chức năng của Bước 3: chọn ngày, chọn khung giờ, kiểm tra form, rồi sang Bước 4.
+import { ScheduleElements } from "./scheduleElements";
+
+const BACK_PAGE = "doctor.html";
+const NEXT_PAGE = "confirm.html";
+const STORAGE_KEY = "booking_schedule";
+const MONTHS_AHEAD = 3;
+const WEEKDAYS = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
+
+export interface BookingSchedule {
+    doctorName: string;
+    dateKey: string;
+    dateLabel: string;
+    time: string;
+    facility: string;
+    visitType: string;
+    reason: string;
+    note: string;
+};
+
+interface ScheduleState {
+    viewYear: number;
+    viewMonth: number;
+    selectedDate: Date | null;
+    selectedSlot: string | null;
+}
+
+// ----- HÀM HỖ TRỢ VỀ NGÀY GIỜ -----
+const startOfDay = (date: Date): Date => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+const pad = (value: number): string => String(value).padStart(2, "0");
+const formatDate = (date: Date): string => `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
+const toDateKey = (date: Date): string => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+const formatLongDate = (date: Date): string => `${WEEKDAYS[date.getDay()]}, ${formatDate(date)}`;
