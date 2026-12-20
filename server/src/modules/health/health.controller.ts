@@ -1,7 +1,6 @@
 import { IncomingMessage } from "http";
 import type { AuthContext, HttpResponse, RouteParams } from "../../routes/types/route.type.js";
 import { ApiError } from "../../shared/responseHepler/index.js";
-
 import { check } from "./health.service.js";
 
 interface HealthData {

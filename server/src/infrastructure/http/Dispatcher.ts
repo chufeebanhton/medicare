@@ -34,7 +34,6 @@ export class Dispatcher {
         }
 
         const { route, params } = match;
-        console.log(route);
 
         // Route public bỏ qua verifier; route được bảo vệ phải xác thực trước khi đọc body/gọi handler.
         if (route.authRequired) {

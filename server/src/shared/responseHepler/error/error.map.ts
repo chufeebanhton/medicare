@@ -85,7 +85,7 @@ export const errorMap = {
         status: 401,
         body: {
             code: "Token is not existed",
-            message: "Access Token is not existed"
+            message: "Access Token is not existed or has been revoked"
         }
     },
     INVALID_TOKEN: {
