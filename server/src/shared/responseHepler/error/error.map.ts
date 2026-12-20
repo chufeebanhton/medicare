@@ -108,6 +108,15 @@ export const errorMap = {
             code: "User is not Existed",
             message: "User is not Existed"
         }
+    },
+
+    // Header Client error
+    UNAUTHORIZED_HEADER: {
+        status: 401,
+        body: {
+            code: "401 Unauthorized",
+            message: "Header Invalid"
+        }
     }
 } as const satisfies Record<string, errorBody>;
 

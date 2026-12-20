@@ -37,7 +37,10 @@ export class Dispatcher {
 
         // Route public bỏ qua verifier; route được bảo vệ phải xác thực trước khi đọc body/gọi handler.
         if (route.authRequired) {
-            
+            const authorization = req.headers.authorization;
+            if (!authorization) throw new ApiError("UNAUTHORIZED_HEADER")
+            const [scheme, token] = authorization.split(" ");
+            if (scheme !== "Bearer" || !token) throw new ApiError("UNAUTHORIZED_HEADER")
         }
 
         // Chỉ đọc JSON body cho các method thường nhận dữ liệu từ client.
