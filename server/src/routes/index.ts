@@ -1,19 +1,20 @@
-import type { AuthController } from "../modules/auth/auth.controller.js";
-import { createAuthRouter } from "./auth.router.js";
-import { health } from "./health.router.js";
-import type { RouteGroup } from "../infrastructure/http/route.types.js";
+import type { RouteGroup } from "./types/route.type.js";
 
-export function registerRouters(
-    authController: AuthController,
-): RouteGroup[] {
-    return [
-        {
-            prefix: "/api/v1/auth",
-            router: createAuthRouter(authController),
-        },
-        {
-            prefix: "/api/v1/health",
-            router: health
-        }
-    ];
+import { createHealthRoutes } from "../modules/health/health.route.js";
+
+const API_PREFIX = process.env.API_PREFIX ?? "/api/v1";
+
+
+
+export function registerRoutes(): Map<string, RouteGroup> {
+    const healthGroup: RouteGroup = {
+        prefix: `${API_PREFIX.replace(/\/+$/, "")}/health`,
+        router: createHealthRoutes(),
+    };
+
+    return new Map([
+        [
+            healthGroup.prefix, healthGroup
+        ]
+    ]);
 }
