@@ -1,13 +1,15 @@
 import { createServer, RequestListener } from "node:http";
 import { Dispatcher } from "./infrastructure/http/index.js";
+import { createAuthorization } from "./infrastructure/http/Authorization.js";
+import { Database } from "./infrastructure/database/db.js";
 import { registerRoutes } from "./routes/index.js";
 
 const PORT = 3000;
 
 export function createApp(): RequestListener {
-    
+    const database = new Database();
     const routes = registerRoutes();
-    const dispatcher = new Dispatcher(routes);
+    const dispatcher = new Dispatcher(routes, createAuthorization(database));
 
     return (req, res) => dispatcher.distributing(req, res);
 }

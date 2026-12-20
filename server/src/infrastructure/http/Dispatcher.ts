@@ -1,17 +1,23 @@
 import { IncomingMessage, ServerResponse } from "node:http";
 //////// types in http
 import type {
+    AuthContext,
     RouteGroup,
     HttpMethod,
 } from "../../routes/types/route.type.js";
 import { findRoute, normalizePath } from "./routeMatcher.js";
+import type { AuthorizationHandler } from "./Authorization.js";
 //////// response hepler
 import { ApiError, errorMap, sendError, sendSuccess } from "../../shared/responseHepler/index.js";
 
+/////// Authorization
 const MAX_BODY_SIZE = 1024 * 1024; // 1 MB
 
 export class Dispatcher {
-    constructor(readonly routes: Map<string, RouteGroup>) {}
+    constructor(
+        readonly routes: Map<string, RouteGroup>,
+        private readonly authorize: AuthorizationHandler,
+    ) {}
 
     async distributing(req: IncomingMessage, res: ServerResponse): Promise<void> {
         try {
@@ -35,12 +41,10 @@ export class Dispatcher {
 
         const { route, params } = match;
 
-        // Route public bỏ qua verifier; route được bảo vệ phải xác thực trước khi đọc body/gọi handler.
+        // Chỉ route bật authRequired mới tra session và user trong database.
+        let authContext: AuthContext | undefined;
         if (route.authRequired) {
-            const authorization = req.headers.authorization;
-            if (!authorization) throw new ApiError("UNAUTHORIZED_HEADER")
-            const [scheme, token] = authorization.split(" ");
-            if (scheme !== "Bearer" || !token) throw new ApiError("UNAUTHORIZED_HEADER")
+            authContext = await this.authorize(req);
         }
 
         // Chỉ đọc JSON body cho các method thường nhận dữ liệu từ client.
@@ -52,7 +56,7 @@ export class Dispatcher {
         }
 
         // Gọi handler với body đã parse, request gốc và các path params nếu có.
-        const result = await route.handler(body, req, params);
+        const result = await route.handler(body, req, params, authContext);
         console.log(result);
         // Đóng gói kết quả handler thành success response; dùng status/message mặc định nếu thiếu.
         sendSuccess(
