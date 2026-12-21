@@ -10,6 +10,51 @@ Tài liệu này mô tả wiring của server: điểm khởi động, compositi
 
 Đây là tài liệu kiến trúc wiring, không phải hợp đồng API. Tài liệu không liệt kê endpoint, route nghiệp vụ cụ thể, body schema, hay response schema theo từng module. Các tên `Module`, `ModuleRouteFactory`, `ModuleController` và `ModuleService` là placeholder cho mọi module.
 
+### Đọc nhanh: module mới đi dây như thế nào
+
+```mermaid
+flowchart LR
+    Factory[Module route factory] -->|RouteDefinition[]| Registry[registerRoutes]
+    Registry -->|route map lúc khởi động| Dispatcher[Dispatcher]
+    Client[HTTP client] -->|request| Dispatcher
+    Dispatcher -->|gọi handler đã match| Route[Module route handler]
+    Route --> Logic[Module logic]
+    Logic -->|HttpResponse| Route
+    Route -->|HttpResponse| Dispatcher
+    Dispatcher -->|sendSuccess hoặc sendError| Client
+```
+
+Người mới chỉ cần nhớ năm việc:
+
+1. Tạo route factory trong `server/src/modules/<module>/`; factory trả về `RouteDefinition[]`.
+2. Trong route definition, handler gọi phần xử lý của module.
+3. Đăng ký route factory trong `server/src/routes/index.ts`; nếu chưa đăng ký ở đây, request sẽ không tìm thấy route.
+4. Đặt `authRequired: true` trên route cần kiểm tra session/user. Route khác bỏ qua authorization.
+5. Trả `HttpResponse` khi thành công hoặc ném `ApiError` khi cần trả lỗi. `Dispatcher` tự gửi JSON response.
+
+Khung route tối thiểu dưới đây chỉ minh họa cách nối handler; hãy thay placeholder bằng tên và path của module đang làm:
+
+```ts
+import type { RouteDefinition } from "../../routes/types/route.type.js";
+import { moduleController } from "./module.controller.js";
+
+export function createModuleRoutes(): RouteDefinition[] {
+  return [
+    {
+      method: "GET",
+      path: "/<relative-path>",
+      authRequired: false,
+      handler: (body, req, params, authContext) =>
+        moduleController(body, req, params, authContext),
+    },
+  ];
+}
+```
+
+Sau đó `routes/index.ts` tạo một `RouteGroup` cho factory này và đưa cặp `[group.prefix, group]` vào `Map`. Nếu route cần authorization, đổi cờ thành `true`; phần còn lại của đường request không đổi.
+
+`Dispatcher` đã lo việc đọc request, tìm route, xác thực theo cờ route, parse JSON và gửi response. Module không cần tự tạo HTTP server hay tự tìm route. Nếu module cần database, trước khi viết service cần thống nhất nó dùng dữ liệu trong bộ nhớ hay MariaDB; phần “Giới hạn của wiring hiện tại” ghi rõ mâu thuẫn hiện có giữa hướng dẫn Sprint 1 và source.
+
 ## 2. Mô hình wiring tổng quát
 
 Có hai thời điểm cần phân biệt:
