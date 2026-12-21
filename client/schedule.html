@@ -127,7 +127,7 @@
                                 <div class="calendar__grid" id="calendar_days"></div>
 
                             </div>
-                            <p class="calendar__note">Chỉ chọn được từ hôm nay đến hết 3 tháng tới.</p>
+                            <p class="calendar__note" id="calendar_note">Đang tải ngày có lịch làm việc...</p>
 
                         </div>
                         <div class="panel panel--slots">
@@ -136,35 +136,10 @@
 
                             <p class="section-hint" id="slot_date_label">Hôm nay · Thứ Tư, 02/12/2026</p>
 
-                            <div class="slot-grid" id="slot_grid">
-
-                                <button type="button" class="slot" data-time="08:00 - 08:30">08:00 - 08:30</button>
-
-                                <button type="button" class="slot slot--booked" data-time="08:30 - 09:00" disabled>08:30 - 09:00</button>
-
-                                <button type="button" class="slot" data-time="09:00 - 09:30">09:00 - 09:30</button>
-
-                                <button type="button" class="slot slot--booked" data-time="09:30 - 10:00" disabled>09:30 - 10:00</button>
-
-                                <button type="button" class="slot" data-time="10:00 - 10:30">10:00 - 10:30</button>
-
-                                <button type="button" class="slot" data-time="10:30 - 11:00">10:30 - 11:00</button>
-
-                                <button type="button" class="slot" data-time="11:00 - 11:30">11:00 - 11:30</button>
-
-                                <button type="button" class="slot" data-time="11:30 - 12:00">11:30 - 12:00</button>
-
-                                <button type="button" class="slot" data-time="13:30 - 14:00">13:30 - 14:00</button>
-
-                                <button type="button" class="slot" data-time="14:00 - 14:30">14:00 - 14:30</button>
-
-                            </div>
+                            <div class="slot-grid" id="slot_grid">Chọn ngày có lịch làm việc để xem khung giờ.</div>
                             <div class="slot-legend">
-
-                                <span class="slot-legend__item"><span class="slot-legend__swatch slot-legend__swatch--booked"></span>Đã có người đặt</span>
-
                                 <span class="slot-legend__item"><span class="slot-legend__swatch slot-legend__swatch--selected"></span>Đang chọn</span>
-
+                                <span class="slot-legend__item">Chỉ hiển thị khung giờ còn khả dụng</span>
                             </div>
                         </div>
                     </div>
@@ -175,9 +150,8 @@
                             <label class="field__label text-14-semibold" for="schedule_facility">Cơ sở khám <span class="field__required">*</span></label>
 
                             <select class="field__input field__select" id="schedule_facility">
-                <option value="Phòng khám trung tâm – 123 Nguyễn Văn Linh">Phòng khám trung tâm – 123 Nguyễn Văn Linh</option>
-                <option value="Phòng khám cơ sở 2 – 45 Lê Lợi">Phòng khám cơ sở 2 – 45 Lê Lợi</option>
-            </select>
+                                <option value="">Đang tải cơ sở khám...</option>
+                            </select>
                         </div>
                         <div class="form__row">
 
@@ -186,15 +160,14 @@
                                 <label class="field__label text-14-semibold" for="schedule_visit_type">Hình thức khám <span class="field__required">*</span></label>
 
                                 <select class="field__input field__select" id="schedule_visit_type">
-                  <option value="Khám trực tiếp">Khám trực tiếp</option>
-                  <option value="Khám online">Khám online</option>
-                </select>
+                                <option value="IN_PERSON">Khám trực tiếp</option>
+                            </select>
                             </div>
                             <div class="field">
 
                                 <label class="field__label text-14-semibold" for="schedule_reason">Lý do khám <span class="field__required">*</span></label>
 
-                                <input class="field__input" id="schedule_reason" type="text" placeholder="Khám sức khỏe định kỳ">
+                                <input class="field__input" id="schedule_reason" type="text" maxlength="255" placeholder="Khám sức khỏe định kỳ">
 
                             </div>
                         </div>
@@ -206,6 +179,7 @@
 
                         </div>
                     </div>
+                    <p class="schedule-status" id="schedule_status" role="status" aria-live="polite" hidden></p>
                     <div class="form-actions">
 
                         <button type="button" class="btn btn--ghost btn--md" id="schedule_back">← Quay lại</button>
@@ -218,6 +192,7 @@
         </main>
     </div>
 
+    <script type="module" src="./src/features/schedule/schedule.ts"></script>
 
 </body>
 
