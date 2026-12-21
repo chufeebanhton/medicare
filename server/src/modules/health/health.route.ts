@@ -5,10 +5,10 @@ export function createHealthRoutes(): RouteDefinition[] {
     return [
         {
             method: "GET",
-            path: "/check/:doctor/a/:a",
+            path: "/check",
             handler: (body, req, params, authContext) =>
                 checkCtrl(body, req, params, authContext),
-            authRequired: true,
+            authRequired: false,
         },
     ];
 }
