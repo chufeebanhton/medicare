@@ -5,17 +5,22 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
+    "start": "node --env-file=.env dist/main.js",
+    "watch": "tsx watch --env-file=.env src/main.ts",
+    "jwt:playground": "tsx src/scripts/jwt-playground.ts",
+    "jwt:create": "tsx src/scripts/create-token-playground.ts",
     "typecheck": "tsc --noEmit",
-    "start": "node dist/main.js",
-    "watch": "tsx watch src/main.ts",
     "test": "vitest run --passWithNoTests",
     "test:server": "npm run typecheck && npm test"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.8",
     "tsx": "^4.20.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "mariadb": "^3.5.6"
   }
 }

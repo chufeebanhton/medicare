@@ -1,6 +1,3 @@
-// Step 1 (main.ts)
-// Khởi chạy server với cú pháp
-
-import { startServer } from "./server.js";
+import { startServer } from "./app.js";
 
 startServer();
