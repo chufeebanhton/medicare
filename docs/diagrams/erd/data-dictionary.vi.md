@@ -236,7 +236,6 @@ Một mã OTP gửi đến số điện thoại. Không có khóa ngoại. Luồ
 | Chủ đề | Câu hỏi |
 | --- | --- |
 | Thao tác admin | Thao tác nào thu hồi phiên? |
-| Mật khẩu | Xác nhận dùng thuật toán băm chậm thay cho SHA-256 thuần. |
 | Phiên đăng nhập | Xác nhận 7 ngày, và 30 ngày nếu chọn “Duy trì đăng nhập”. |
 | Cookie | Có chuyển token sang cookie không? Code hiện tại dùng header. |
 | OTP (V2) | Các cột token xác thực hoạt động thế nào? |

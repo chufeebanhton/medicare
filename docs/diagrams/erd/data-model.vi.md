@@ -95,10 +95,13 @@ Code hiện tại dùng 15 phút. NIST SP 800-63B-4 khuyến nghị đăng nhậ
 
 ## Mật khẩu
 
-> [!CAUTION]
-> Câu trả lời hiện tại là SHA-256. SHA-256 thuần [không an toàn cho mật khẩu](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), vì băm quá nhanh nên dễ dò.
+Mật khẩu được băm bằng `scrypt`, có sẵn trong Node. Không dùng SHA-256 thuần cho mật khẩu, vì thuật toán này [băm quá nhanh nên dễ bị dò](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
-**Đề xuất:** Argon2id, hoặc `scrypt` có sẵn trong Node. Mỗi mật khẩu dùng một salt ngẫu nhiên riêng. `password_hash` là `VARCHAR(255)`, nên không phải đổi schema.
+| Thành phần | Giá trị |
+| --- | --- |
+| Lưu trong `password_hash` | `saltHex:keyHex` |
+| Salt | 16 byte ngẫu nhiên cho mỗi người dùng, truyền vào `scrypt` dưới dạng chuỗi hex |
+| Độ dài khóa | 64 byte |
 
 ## Quyền đọc hồ sơ khám (V2)
 

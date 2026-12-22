@@ -236,7 +236,6 @@ One OTP code sent to a phone. Has no foreign key. The flow is **TBD**.
 | Topic | Question |
 | --- | --- |
 | Admin action | Which action revokes sessions? |
-| Passwords | Confirm a slow password hash instead of plain SHA-256. |
 | Sessions | Confirm 7 days, and 30 days with “Keep me signed in”. |
 | Cookie | Should the token move to a cookie? The current code uses request headers. |
 | OTP (V2) | How do the verification token fields work? |

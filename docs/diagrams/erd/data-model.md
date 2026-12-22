@@ -95,10 +95,13 @@ The current code uses 15 minutes. NIST SP 800-63B-4 says a password-only login s
 
 ## Passwords
 
-> [!CAUTION]
-> The current answer is SHA-256. Plain SHA-256 is [not safe for passwords](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), because it is too fast to guess against.
+Passwords are hashed with `scrypt`, which is built into Node. Do not use plain SHA-256 for passwords, because it is [too fast to resist guessing](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
-**Proposed:** Argon2id, or `scrypt`, which is built into Node. Use a different random salt for each password. `password_hash` is `VARCHAR(255)`, so the schema does not change.
+| Part | Value |
+| --- | --- |
+| Stored in `password_hash` | `saltHex:keyHex` |
+| Salt | 16 random bytes per user, passed to `scrypt` as the hex text |
+| Key length | 64 bytes |
 
 ## Medical records access (V2)
 
