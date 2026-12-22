@@ -201,3 +201,69 @@
 .selection-bar__value strong {
     color: var(--color-title);
 }
+
+
+/* Trạng thái tải dữ liệu và danh sách bác sĩ từ API. */
+
+.doctor-status {
+    margin-top: 18px;
+    color: var(--color-subtitle);
+    line-height: 1.5;
+}
+
+.doctor-status--error {
+    color: var(--color-danger);
+}
+
+.doctor-status[hidden],
+.doctor-load-more[hidden] {
+    display: none;
+}
+
+.doctor-load-more {
+    display: block;
+    margin: 20px auto 0;
+}
+
+.doctor-card__avatar {
+    overflow: hidden;
+}
+
+.doctor-card__avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.doctor-card__hospital {
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+.doctor-card__address,
+.doctor-card__bio {
+    margin-top: 3px;
+    color: var(--color-subtitle);
+}
+
+.doctor-card__bio {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.doctor-card:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .doctor-grid {
+        grid-template-columns: 1fr;
+    }
+    .doctor-filter {
+        grid-template-columns: 1fr;
+    }
+}

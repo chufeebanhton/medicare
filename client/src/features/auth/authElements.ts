@@ -55,3 +55,4 @@ export const getAuthElements = (): AuthElements => ({
         nextMonthButton: requireElement<HTMLButtonElement>("#next-month"),
     },
 });
+
