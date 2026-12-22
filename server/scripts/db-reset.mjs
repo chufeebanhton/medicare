@@ -60,7 +60,9 @@ try {
   }
   console.log("Database ready.");
 } catch (error) {
-  console.error(error.message);
+  console.error(
+    `Cannot connect to ${DB_HOST}:${DB_PORT}: ${error.code ?? error.message}`,
+  );
   process.exit(1);
 } finally {
   await connection.end();
