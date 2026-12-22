@@ -11,7 +11,9 @@
     "jwt:create": "tsx src/scripts/create-token-playground.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "test:server": "npm run typecheck && npm test"
+    "test:server": "npm run typecheck && npm test",
+    "env:init": "node scripts/env-init.mjs",
+    "db:reset": "node --env-file=.env scripts/db-reset.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
