@@ -1,27 +1,32 @@
 import type { RouteGroup } from "./types/route.type.js";
 
 import { createHealthRoutes } from "../modules/health/health.route.js";
-import { createSessionRouter } from "../modules/auth/index.js";
+import {
+  createSessionRouter,
+  createLoginRouter,
+} from "../modules/auth/index.js";
 
 const API_PREFIX = process.env.API_PREFIX ?? "/api/v1";
 
 export function registerRoutes(): Map<string, RouteGroup> {
-    const healthGroup: RouteGroup = {
-        prefix: `${API_PREFIX.replace(/\/+$/, "")}/health`,
-        router: createHealthRoutes(),
-    };
+  const healthGroup: RouteGroup = {
+    prefix: `${API_PREFIX.replace(/\/+$/, "")}/health`,
+    router: createHealthRoutes(),
+  };
 
-    const sessionGroup: RouteGroup = {
-        prefix: `${API_PREFIX.replace(/\/+$/, "")}/auth`,
-        router: createSessionRouter()
-    }
+  const sessionGroup: RouteGroup = {
+    prefix: `${API_PREFIX.replace(/\/+$/, "")}/auth`,
+    router: createSessionRouter(),
+  };
 
-    return new Map([
-        [
-            healthGroup.prefix, healthGroup
-        ],
-        [
-            sessionGroup.prefix, sessionGroup
-        ]
-    ]);
+  const loginGroup: RouteGroup = {
+    prefix: `${API_PREFIX.replace(/\/+$/, "")}/auth/login`,
+    router: createLoginRouter(),
+  };
+
+  return new Map([
+    [healthGroup.prefix, healthGroup],
+    [sessionGroup.prefix, sessionGroup],
+    [loginGroup.prefix, loginGroup],
+  ]);
 }

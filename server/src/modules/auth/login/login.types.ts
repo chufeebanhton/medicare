@@ -13,4 +13,9 @@ export interface UserWithPasswordHash extends LoginUser {
   passwordHash: string;
 }
 
+export interface LoginResult {
+  token: string;
+  user: LoginUser;
+}
+
 type Role = "PATIENT" | "DOCTOR" | "ADMIN";

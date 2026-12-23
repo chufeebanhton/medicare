@@ -84,7 +84,10 @@ export async function createToken(body: {
 }
 
 /**
- * ? CHƯA IMPLEMENT: hiện tại hàm luôn throw. Cần viết tiếp phần thân
+ * TODO(Nguyen): CHƯA IMPLEMENT - Hiện tại hàm luôn throw. Cần viết tiếp phần thân
+ *
+ * Được gọi bởi: login
+ * Gọi: database
  *
  * * Tạo 1 session bằng cách INSERT INTO sessions
  * @param userId kiểu number của user chuẩn bị cấp session
