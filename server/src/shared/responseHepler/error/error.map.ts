@@ -1,123 +1,139 @@
 interface errorBody {
-    status: number,
-    body: {
-        code: string,
-        message: string,
-    }
+  status: number;
+  body: {
+    code: string;
+    message: string;
+  };
 }
 
 export const errorMap = {
-    // CRUD
-    METHOD_NOT_ALLOWED: {
-        status: 405,
-        body: {
-            code: "METHOD_NOT_ALLOWD",
-            message: "Method Not Allowed: at Dispatcher"
-        }
+  // CRUD
+  METHOD_NOT_ALLOWED: {
+    status: 405,
+    body: {
+      code: "METHOD_NOT_ALLOWD",
+      message: "Method Not Allowed: at Dispatcher",
     },
+  },
 
-    ROUTE_NOT_FOUND: {
-        status: 404,
-        body: {
-            code: "404 NOT FOUND",
-            message: "ROUTE NOT FOUND"
-        }
+  ROUTE_NOT_FOUND: {
+    status: 404,
+    body: {
+      code: "404 NOT FOUND",
+      message: "ROUTE NOT FOUND",
     },
+  },
 
-    // Body Parser error
-    UNSUPPORTED_MEDIA_TYPE: {
-        status: 415,
-        body: {
-            code: "Unsupported Media Type",
-            message: "Content-Type must be application/json"
-        }
+  INVALID_REQUEST: {
+    status: 400,
+    body: {
+      code: "INVALID_REQUEST",
+      message: "Invalid Request",
     },
+  },
 
-    OVER_SIZE_REQUEST_BODY: {
-        status: 413,
-        body: {
-            code: "Over size request body",
-            message: "Request body is too large"
-        }
+  INVALID_CREDENTIALS: {
+    status: 401,
+    body: {
+      code: "INVALID_CREDENTIALS",
+      message: "Wrong username or password",
     },
+  },
 
-    INVALID_JSON_FORMAT: {
-        status: 400,
-        body: {
-            code: "Invalid JSON format",
-            message: "Invalid JSON format"
-        }
+  // Body Parser error
+  UNSUPPORTED_MEDIA_TYPE: {
+    status: 415,
+    body: {
+      code: "Unsupported Media Type",
+      message: "Content-Type must be application/json",
     },
+  },
 
-    // General Error
-    INTERNAL_SERVER_ERROR: {
-        status: 500,
-        body: {
-            code: "INTERNAL_SERVER_ERROR",
-            message: "Internal server error: Unknow scoped"
-        }
+  OVER_SIZE_REQUEST_BODY: {
+    status: 413,
+    body: {
+      code: "Over size request body",
+      message: "Request body is too large",
     },
-    BAD_REQUEST: {
-        status: 400,
-        body: {
-            code: "Bad request",
-            message: "Bad request / Unable to read request body"
-        }
-    },
+  },
 
-    // DB
-    SERVICE_UNAVAILABLE: {
-        status: 503,
-        body: {
-            code: "Service Unavailable",
-            message: "Service Unavailable / Unable connecting DB"
-        }
+  INVALID_JSON_FORMAT: {
+    status: 400,
+    body: {
+      code: "Invalid JSON format",
+      message: "Invalid JSON format",
     },
-    DB_QUERY_FAIL: {
-        status: 500,
-        body: {
-            code: "DB Query is fail",
-            message: "Database query is fail"
-        }
-    },
-    // Access Token
-    UNAUTHORIZED: {
-        status: 401,
-        body: {
-            code: "Token is not existed",
-            message: "Access Token is not existed or has been revoked"
-        }
-    },
-    INVALID_TOKEN: {
-        status: 401,
-        body: {
-            code: "Token is not Invalid",
-            message: "Token is not valid"
-        }
-    },
-    TOKEN_EXPIRED: {
-        status: 401,
-        body: {
-            code: "Token has expired",
-            message: "Token has expired"
-        }
-    },
-    UNAUTHORIZED_USER: {
-        status: 401,
-        body: {
-            code: "User is not Existed",
-            message: "User is not Existed"
-        }
-    },
+  },
 
-    // Header Client error
-    UNAUTHORIZED_HEADER: {
-        status: 401,
-        body: {
-            code: "401 Unauthorized",
-            message: "Header Invalid"
-        }
-    }
+  // General Error
+  INTERNAL_SERVER_ERROR: {
+    status: 500,
+    body: {
+      code: "INTERNAL_SERVER_ERROR",
+      message: "Internal server error: Unknow scoped",
+    },
+  },
+  BAD_REQUEST: {
+    status: 400,
+    body: {
+      code: "Bad request",
+      message: "Bad request / Unable to read request body",
+    },
+  },
+
+  // DB
+  SERVICE_UNAVAILABLE: {
+    status: 503,
+    body: {
+      code: "Service Unavailable",
+      message: "Service Unavailable / Unable connecting DB",
+    },
+  },
+  DB_QUERY_FAIL: {
+    status: 500,
+    body: {
+      code: "DB Query is fail",
+      message: "Database query is fail",
+    },
+  },
+  // Access Token
+  UNAUTHORIZED: {
+    status: 401,
+    body: {
+      code: "Token is not existed",
+      message: "Access Token is not existed or has been revoked",
+    },
+  },
+  INVALID_TOKEN: {
+    status: 401,
+    body: {
+      code: "Token is not Invalid",
+      message: "Token is not valid",
+    },
+  },
+  TOKEN_EXPIRED: {
+    status: 401,
+    body: {
+      code: "Token has expired",
+      message: "Token has expired",
+    },
+  },
+  UNAUTHORIZED_USER: {
+    status: 401,
+    body: {
+      code: "User is not Existed",
+      message: "User is not Existed",
+    },
+  },
+
+  // Header Client error
+  UNAUTHORIZED_HEADER: {
+    status: 401,
+    body: {
+      code: "401 Unauthorized",
+      message: "Header Invalid",
+    },
+  },
 } as const satisfies Record<string, errorBody>;
 
 export type ErrorCode = keyof typeof errorMap;
