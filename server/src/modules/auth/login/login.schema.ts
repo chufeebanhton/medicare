@@ -1,8 +1,7 @@
 import type { LoginBody } from "./login.types.js";
+import { ApiError } from "../../../shared/responseHepler/index.js";
 
 /**
- * TODO(Vy): CHƯA IMPLEMENT - Hiện tại hàm luôn throw. Cần viết tiếp phần thân
- *
  * Được gọi bởi: loginController
  * Gọi: Không
  *
@@ -11,5 +10,31 @@ import type { LoginBody } from "./login.types.js";
  * @returns LoginBody. Không hợp lệ thì throw INVALID_REQUEST
  */
 export function parseLoginBody(body: unknown): LoginBody {
-  throw new Error("not implemented");
+  if (body === null) {
+    throw new ApiError("INVALID_REQUEST");
+  }
+  if (typeof body !== "object") {
+    throw new ApiError("INVALID_REQUEST");
+  }
+  const identifier = "identifier" in body ? body.identifier : undefined;
+  const password = "password" in body ? body.password : undefined;
+  if (!identifier || !password) {
+    throw new ApiError("INVALID_REQUEST");
+  }
+  if (typeof identifier !== "string" || typeof password !== "string") {
+    throw new ApiError("INVALID_REQUEST");
+  }
+
+  const trimIdentifier = identifier.trim();
+  const trimPassword = password.trim();
+  if (trimIdentifier === "" || trimPassword === "") {
+    throw new ApiError("INVALID_CREDENTIALS");
+  }
+
+  const parsedBody: LoginBody = {
+    identifier: trimIdentifier,
+    password: password,
+  };
+
+  return parsedBody;
 }
