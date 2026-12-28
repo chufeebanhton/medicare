@@ -28,6 +28,7 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 index: resolve(import.meta.dirname, "src/index.html"),
+                auth: resolve(import.meta.dirname, "src/auth.html"),
             },
         },
     },
