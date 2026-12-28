@@ -6,15 +6,6 @@ info:
 http:
   method: POST
   url: "{{baseUrl}}/auth/login"
-  params:
-    - name: identifier
-      value: "0912000001"
-      type: query
-      disabled: true
-    - name: password
-      value: Medicare@123
-      type: query
-      disabled: true
   body:
     type: json
     data: |-
