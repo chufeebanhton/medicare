@@ -1,4 +1,4 @@
-import type { LoginResult } from "./login.types.js";
+import type { LoginUser } from "./login.types.js";
 import type { HttpResponse } from "../../../routes/types/route.type.js";
 import { parseLoginBody } from "./login.schema.js";
 import { login } from "./login.service.js";
@@ -13,15 +13,19 @@ import { login } from "./login.service.js";
  */
 export async function loginController(
   body: unknown,
-): Promise<HttpResponse<LoginResult>> {
+): Promise<HttpResponse<LoginUser>> {
   const input = parseLoginBody(body);
 
   const loginResult = await login(input);
+  const user = loginResult.user;
 
-  const responseResult: HttpResponse<LoginResult> = {
+  const responseResult: HttpResponse<LoginUser> = {
     statusCode: 200,
     message: "Login Successfully",
-    data: loginResult,
+    data: user,
+    header: {
+      "Set-Cookie": `session=${loginResult.token}; HttpOnly; SameSite=Lax; Path=/api; Max-Age=604800`,
+    },
   };
 
   return responseResult;
