@@ -1,6 +1,10 @@
+import { scrypt, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
+import { ApiError } from "../../../shared/responseHepler/index.js";
+
+const scryptAsync = promisify(scrypt);
+
 /**
- * TODO(Vy): CHƯA IMPLEMENT - Hiện tại hàm luôn throw. Cần viết tiếp phần thân
- *
  * Được gọi bởi: login
  * Gọi: scrypt
  *
@@ -13,5 +17,19 @@ export async function verifyPassword(
   password: string,
   stored: string,
 ): Promise<boolean> {
-  throw new Error("not implemented");
+  const [salt, key] = stored.split(":");
+  if (!salt || !key) {
+    return false;
+  }
+
+  const newKey = (await scryptAsync(password, salt, 64)) as Buffer;
+
+  const bytes = Buffer.from(key, "hex");
+  if (bytes.byteLength !== 64) {
+    throw new ApiError("DB_QUERY_FAIL");
+  }
+
+  const isValid = timingSafeEqual(newKey, bytes);
+
+  return isValid;
 }
