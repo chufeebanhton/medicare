@@ -84,8 +84,6 @@ export async function createToken(body: {
 }
 
 /**
- * TODO(Nguyen): CHƯA IMPLEMENT - Hiện tại hàm luôn throw. Cần viết tiếp phần thân
- *
  * Được gọi bởi: login
  * Gọi: database
  *
@@ -98,7 +96,26 @@ export async function createToken(body: {
  *
  */
 export async function createSession(userId: number): Promise<string> {
-  throw new Error("not implemented");
+  const token = randomBytes(32).toString("hex");
+  const tokenHash = createHash("sha256").update(token).digest("hex");
+
+  // Thời hạn 7 ngày
+  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+
+  try {
+    await database.withConnection(
+      `
+      INSERT INTO sessions (id, user_id, expires_at)
+      VALUES (?, ?, ?)
+      `,
+      [tokenHash, userId, expiresAt],
+    );
+
+    return token;
+  } catch (error) {
+    console.error("Database error:", error);
+    throw error instanceof Error ? error : new Error(String(error));
+  }
 }
 
 export async function revokeToken(body: {
