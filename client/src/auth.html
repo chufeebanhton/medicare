@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064b53">
+    <title>Đăng nhập / Đăng ký | Medicare</title>
+    <link rel="stylesheet" href="/src/styles/variables.css">
+    <link rel="stylesheet" href="/src/styles/base.css">
+    <link rel="stylesheet" href="/src/features/auth/auth.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Tiến trình đặt lịch">
+            <a class="brand" href="/" aria-label="Medicare - trang chủ">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <rect x="3" y="3" width="34" height="34" rx="8" fill="currentColor"/>
+                        <path d="M20 10v20M10 20h20" stroke="#07545c" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand-copy">
+                    <strong>MediCare</strong>
+                </span>
+            </a>
+
+            <div class="sidebar-intro">
+                <h2>Đặt lịch khám bác sĩ</h2>
+                <p>Hoàn tất 4 bước để đặt lịch khám nhanh chóng.</p>
+            </div>
+            <nav class="step-list">
+                <div class="step step--current" aria-current="step">
+                    <span class="step-number">1</span>
+                    <span>Đăng nhập / Đăng ký</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span>Chọn Bác sĩ</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span>Đặt lịch khám</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <span>Xác nhận đặt lịch</span>
+                </div>
+            </nav>
+
+            <a class="back-link" href="/">← Quay lại đặt lịch</a>
+        </aside>
+
+        <main class="main-content">
+            <section class="auth-section" aria-labelledby="page-title">
+                <div class="auth-heading">
+                    <span class="step-progress">Bước 1/4</span>
+                    <h1 id="page-title">Đăng ký tài khoản</h1>
+                    <p id="auth-description">Các trường có dấu <span>*</span> là bắt buộc.</p>
+                </div>
+
+                <div class="mode-tabs" role="group" aria-label="Chọn hình thức tài khoản">
+                    <button class="mode-tab mode-tab--active" type="button" id="register-tab" aria-pressed="true">
+                        Đăng ký tài khoản
+                    </button>
+                    <button class="mode-tab" type="button" id="login-tab" aria-pressed="false">
+                        Đã có tài khoản? Đăng nhập
+                    </button>
+                </div>
+
+                <form class="auth-card" id="auth-form">
+                    <div class="field field--full" data-register-only>
+                        <label for="full-name">Họ và tên <span class="required-mark">*</span></label>
+                        <input
+                            id="full-name"
+                            name="fullName"
+                            type="text"
+                            autocomplete="name"
+                            placeholder="Lê Trọng Tuấn"
+                            data-register-required
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label id="phone-label" for="phone">
+                            <span id="phone-label-text">Số điện thoại</span>
+                            <span class="required-mark">*</span>
+                        </label>
+                        <input
+                            id="phone"
+                            name="phone"
+                            type="tel"
+                            autocomplete="tel"
+                            placeholder="0901 234 567"
+                            required
+                        >
+                    </div>
+
+                    <div class="field" data-register-only>
+                        <label for="email">Email</label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            placeholder="ten@gmail.com"
+                        >
+                        <!-- <span class="field-hint">Không bắt buộc</span> -->
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Mật khẩu <span class="required-mark">*</span></label>
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            autocomplete="new-password"
+                            placeholder="Nhập Mật Khẩu"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <div class="field" data-register-only>
+                        <label for="confirm-password">Xác nhận mật khẩu <span class="required-mark">*</span></label>
+                        <input
+                            id="confirm-password"
+                            name="confirmPassword"
+                            type="password"
+                            autocomplete="new-password"
+                            placeholder="Nhập lại mật khẩu"
+                            data-register-required
+                            required
+                        >
+                    </div>
+
+                    <div class="field" data-register-only>
+                        <label for="birth-date">Ngày sinh <span class="required-mark">*</span></label>
+                        <div class="date-picker" id="birth-date-picker">
+                            <input
+                                id="birth-date"
+                                type="text"
+                                inputmode="none"
+                                autocomplete="bday"
+                                placeholder="dd/mm/yyyy"
+                                aria-haspopup="dialog"
+                                aria-expanded="false"
+                                aria-controls="birth-date-calendar"
+                                data-register-required
+                                required
+                                readonly
+                            >
+                            <input id="birth-date-value" name="birthDate" type="hidden">
+                            <button
+                                class="calendar-trigger"
+                                id="calendar-trigger"
+                                type="button"
+                                aria-label="Chọn ngày sinh"
+                                aria-controls="birth-date-calendar"
+                                aria-expanded="false"
+                            >
+                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                    <rect x="3" y="5" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M6.5 3.5v3M13.5 3.5v3M3 8.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                            <div
+                                class="date-calendar"
+                                id="birth-date-calendar"
+                                role="dialog"
+                                aria-label="Chọn ngày sinh"
+                                hidden
+                            >
+                                <div class="calendar-header">
+                                    <button class="calendar-nav" id="previous-month" type="button" aria-label="Tháng trước">‹</button>
+                                    <strong id="calendar-month"></strong>
+                                    <select id="calendar-year" aria-label="Năm"></select>
+                                    <button class="calendar-nav" id="next-month" type="button" aria-label="Tháng sau">›</button>
+                                </div>
+                                <div class="calendar-weekdays" aria-hidden="true">
+                                    <span>T2</span><span>T3</span><span>T4</span><span>T5</span>
+                                    <span>T6</span><span>T7</span><span>CN</span>
+                                </div>
+                                <div class="calendar-days" id="calendar-days" aria-label="Các ngày trong tháng"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <fieldset class="gender-field" data-register-only>
+                        <legend>Giới tính <span class="required-mark">*</span></legend>
+                        <div class="gender-options">
+                            <label><input type="radio" name="gender" value="male" data-register-required required> Nam</label>
+                            <label><input type="radio" name="gender" value="female"> Nữ</label>
+                            <label><input type="radio" name="gender" value="lgbt"> LGBT</label>
+                        </div>
+                    </fieldset>
+
+                    <label class="terms-field field--full" data-register-only>
+                        <input id="terms-agreement" name="termsAgreement" type="checkbox" data-register-required required>
+                        <span>Tôi đồng ý với <a href="#terms">Điều khoản sử dụng</a> <span class="required-mark">*</span></span>
+                    </label>
+
+                    <button class="primary-button" type="submit">
+                        <span id="submit-label">Đăng ký tài khoản</span>
+                    </button>
+
+                    <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+
+                    <button class="secondary-button field--full" type="button" id="patient-login">
+                        Đã có tài khoản bệnh nhân? Đăng nhập ngay <span aria-hidden="true">＋</span>
+                    </button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="/src/auth.ts"></script>
+</body>
+</html>
