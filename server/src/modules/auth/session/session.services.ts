@@ -49,40 +49,6 @@ export async function verifyToken(body: {
   }
 }
 
-export async function createToken(body: {
-  userId: string;
-}): Promise<HttpResponse<Session>> {
-  if (!body.userId) throw new ApiError("BAD_REQUEST");
-
-  const userId = body.userId;
-  const token = randomBytes(64).toString("hex");
-  const tokenHash = createHash("sha256").update(token).digest("hex");
-
-  const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // Thời hạn 15'
-
-  try {
-    await database.withConnection(
-      `INSERT INTO sessions (
-                id,
-                user_id,
-                expires_at
-            ) VALUES (?, ?, ?)`,
-      [tokenHash, userId, expiresAt],
-    );
-    return {
-      statusCode: 200,
-      message: "Token created",
-      data: {
-        status: "ok",
-        data: { token: tokenHash },
-      },
-    };
-  } catch (error) {
-    console.error("Database error:", error);
-    throw error instanceof Error ? error : new Error(String(error));
-  }
-}
-
 /**
  * Được gọi bởi: login
  * Gọi: database
