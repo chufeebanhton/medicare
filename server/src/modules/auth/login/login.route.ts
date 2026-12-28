@@ -1,8 +1,7 @@
 import { RouteDefinition } from "../../../routes/types/route.type.js";
+import { loginController } from "./login.controller.js";
 
 /**
- * TODO(Nguyen): CHƯA IMPLEMENT - Hiện tại đang rỗng. Cần viết tiếp phần thân
- *
  * Pipeline đăng nhập: POST /api/v1/auth/login
  * Dispatcher -> login.route -> loginController
  *  1. parseLoginBody      (login.schema)
@@ -16,5 +15,12 @@ import { RouteDefinition } from "../../../routes/types/route.type.js";
  * @returns các API của login router
  */
 export function createLoginRouter(): RouteDefinition[] {
-  return [];
+  return [
+    {
+      method: "POST",
+      path: "/",
+      handler: (body: unknown) => loginController(body),
+      authRequired: false,
+    },
+  ];
 }

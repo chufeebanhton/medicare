@@ -29,7 +29,7 @@ export async function verifyPassword(
     throw new ApiError("DB_QUERY_FAIL");
   }
 
-  const isValid = timingSafeEqual(newKey, bytes);
+  const isCorrectPassword = timingSafeEqual(newKey, bytes);
 
-  return isValid;
+  return isCorrectPassword;
 }

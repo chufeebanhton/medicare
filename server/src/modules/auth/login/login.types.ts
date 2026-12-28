@@ -5,12 +5,12 @@ export interface LoginBody {
 
 export interface LoginUser {
   id: number;
-  fullName: string;
+  full_name: string;
   role: Role;
 }
 
 export interface UserWithPasswordHash extends LoginUser {
-  passwordHash: string;
+  password_hash: string;
 }
 
 export interface LoginResult {
