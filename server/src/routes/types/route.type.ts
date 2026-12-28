@@ -1,15 +1,11 @@
 import type { IncomingMessage } from "node:http";
 
-export type HttpMethod =
-  | "GET"
-  | "POST"
-  | "PUT"
-  | "PATCH"
-  | "DELETE";
+export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 export interface HttpResponse<T = unknown> {
-    statusCode?: number;
-    message?: string;
-    data: T;
+  statusCode?: number;
+  message?: string;
+  data: T;
+  header?: Record<string, string>;
 }
 
 export type RouteParams = Record<string, string>;
