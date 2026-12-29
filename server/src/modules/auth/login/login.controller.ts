@@ -29,5 +29,7 @@ export async function loginController(
     },
   };
 
+  console.log(responseResult);
+
   return responseResult;
 }
