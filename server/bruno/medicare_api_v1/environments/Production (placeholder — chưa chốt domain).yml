@@ -1,0 +1,4 @@
+name: Production (placeholder — chưa chốt domain)
+variables:
+  - name: baseUrl
+    value: https://api.medicare.example.com/api/v1

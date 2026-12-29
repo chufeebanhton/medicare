@@ -1,0 +1,22 @@
+opencollection: 1.0.0
+
+info:
+  name: MediCare API
+
+request:
+  auth:
+    type: apikey
+    key: Authorization
+    value: "{{apiKey}}"
+    placement: header
+
+docs:
+  content: |
+    REST API contract cho MediCare (đặt lịch khám). Bản nháp kỹ thuật suy ra từ ERD v2 (data-model.md / data-dictionary.md). Các endpoint đánh dấu `x-status: backlog` hoặc `x-status: v2` chưa có trong MVP, phụ thuộc tính năng đăng nhập bác sĩ hoặc bảng dữ liệu chưa chốt — cần Nguyên/Tuấn xác nhận trước khi hiện thực.
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
