@@ -29,6 +29,7 @@ export default defineConfig({
             input: {
                 index: resolve(import.meta.dirname, "src/index.html"),
                 auth: resolve(import.meta.dirname, "src/auth.html"),
+                doctor: resolve(import.meta.dirname, "src/doctor.html"),
             },
         },
     },
