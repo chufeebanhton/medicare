@@ -23,6 +23,66 @@ describe("verifySessionCookie", () => {
     expect(query).toHaveBeenCalledTimes(2);
   });
 
+  it("looks up the hash, not the raw token", async () => {
+    const query = vi
+      .fn()
+      .mockResolvedValueOnce([{ userId: 32, expired: 0, revoked: 0 }])
+      .mockResolvedValueOnce([{ id: 32 }]);
+    const verify = createAuthorization({ query } as any);
+
+    const result = await verify(fakeRequest(`theme=dark; session=${TOKEN}`));
+    const hash = createHash("sha256").update(TOKEN).digest("hex");
+
+    expect(result.userId).toBe(32);
+    expect(query).toHaveBeenCalledTimes(2);
+    expect(result).toHaveProperty("sessionId");
+    expect(result).toHaveProperty("tokenId");
+    expect(result.sessionId).toEqual(hash);
+    expect(result.tokenId).toEqual(hash);
+    expect(query).toHaveBeenNthCalledWith(1, expect.any(String), [hash]);
+  });
+
+  it("accepts a valid session with BigInt flags", async () => {
+    const query = vi
+      .fn()
+      .mockResolvedValueOnce([{ userId: 32, expired: 0n, revoked: 0n }])
+      .mockResolvedValueOnce([{ id: 32 }]);
+    const verify = createAuthorization({ query } as any);
+
+    const result = await verify(fakeRequest(`theme=dark; session=${TOKEN}`));
+
+    expect(result.userId).toBe(32);
+    expect(query).toHaveBeenCalledTimes(2);
+  });
+
+  it("rejects an expired session with BigInt flags", async () => {
+    const query = vi
+      .fn()
+      .mockResolvedValueOnce([{ userId: 32, expired: 1n, revoked: 0n }])
+      .mockResolvedValueOnce([{ id: 32 }]);
+    const verify = createAuthorization({ query } as any);
+
+    await expect(() =>
+      verify(fakeRequest(`theme=dark; session=${TOKEN}`)),
+    ).rejects.toThrow("TOKEN_EXPIRED");
+
+    expect(query).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects a revoked session with BigInt flags", async () => {
+    const query = vi
+      .fn()
+      .mockResolvedValueOnce([{ userId: 32, expired: 0n, revoked: 1n }])
+      .mockResolvedValueOnce([{ id: 32 }]);
+    const verify = createAuthorization({ query } as any);
+
+    await expect(() =>
+      verify(fakeRequest(`theme=dark; session=${TOKEN}`)),
+    ).rejects.toThrow("UNAUTHORIZED");
+
+    expect(query).toHaveBeenCalledTimes(1);
+  });
+
   it("rejects when there is no session cookie", async () => {
     const query = vi
       .fn()
@@ -88,25 +148,6 @@ describe("verifySessionCookie", () => {
     expect(query).toHaveBeenCalledOnce();
   });
 
-  it("looks up the hash, not the raw token", async () => {
-    const query = vi
-      .fn()
-      .mockResolvedValueOnce([{ userId: 32, expired: 0, revoked: 0 }])
-      .mockResolvedValueOnce([{ id: 32 }]);
-    const verify = createAuthorization({ query } as any);
-
-    const result = await verify(fakeRequest(`theme=dark; session=${TOKEN}`));
-    const hash = createHash("sha256").update(TOKEN).digest("hex");
-
-    expect(result.userId).toBe(32);
-    expect(query).toHaveBeenCalledTimes(2);
-    expect(result).toHaveProperty("sessionId");
-    expect(result).toHaveProperty("tokenId");
-    expect(result.sessionId).toEqual(hash);
-    expect(result.tokenId).toEqual(hash);
-    expect(query).toHaveBeenNthCalledWith(1, expect.any(String), [hash]);
-  });
-
   it("reject no Cookie header", async () => {
     const query = vi
       .fn()
@@ -134,11 +175,15 @@ describe("verifySessionCookie", () => {
   });
 
   it("the database throws", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     const query = vi.fn().mockRejectedValueOnce(new Error("connection lost"));
     const verify = createAuthorization({ query } as any);
 
     await expect(() =>
       verify(fakeRequest(`theme=dark; session=${TOKEN}`)),
     ).rejects.toThrow("DB_QUERY_FAIL");
+
+    expect(spy).toHaveBeenCalled();
+    spy.mockRestore();
   });
 });

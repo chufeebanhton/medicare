@@ -61,6 +61,7 @@ export function createAuthorization(
         [tokenHash],
       );
     } catch (error) {
+      console.error(error);
       throw new ApiError("DB_QUERY_FAIL");
     }
 
@@ -91,6 +92,7 @@ export function createAuthorization(
     try {
       user = await userStorage.findById(userId);
     } catch (error) {
+      console.error(error);
       throw new ApiError("DB_QUERY_FAIL");
     }
     if (!user) {
@@ -108,9 +110,9 @@ export function createAuthorization(
 }
 
 function isTrue(value: unknown): boolean {
-  return value === true || value === 1 || value === "1";
+  return value === true || value === 1 || value === "1" || value === 1n;
 }
 
 function isFalse(value: unknown): boolean {
-  return value === false || value === 0 || value === "0";
+  return value === false || value === 0 || value === "0" || value === 0n;
 }
