@@ -12,7 +12,7 @@ function guard(publicPages: string[], privatePages: string[]) {
         const loggedIn = /(?:^|;\s*)logged_in=1(?:;|$)/.test(document.cookie);
 
         if (loggedIn && parts.some((p) => publicPages.includes(p))) {
-            location.replace("/");
+            location.replace("/me.html");
         } else if (!loggedIn && parts.some((p) => privatePages.includes(p))) {
             location.replace("/auth.html");
         }
