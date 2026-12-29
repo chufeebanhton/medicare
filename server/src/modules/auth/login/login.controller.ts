@@ -24,7 +24,10 @@ export async function loginController(
     message: "Login Successfully",
     data: user,
     header: {
-      "Set-Cookie": `session=${loginResult.token}; HttpOnly; SameSite=Lax; Path=/api; Max-Age=604800`,
+      "Set-Cookie": [
+        `session=${loginResult.token}; HttpOnly; SameSite=Lax; Path=/api; Max-Age=604800`,
+        "logged_in=1; SameSite=Lax; Path=/; Max-Age=604800"
+      ],
     },
   };
 
