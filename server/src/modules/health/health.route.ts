@@ -8,7 +8,7 @@ export function createHealthRoutes(): RouteDefinition[] {
             path: "/check",
             handler: (body, req, params, authContext) =>
                 checkCtrl(body, req, params, authContext),
-            authRequired: false,
+            authRequired: true,
         },
     ];
 }
