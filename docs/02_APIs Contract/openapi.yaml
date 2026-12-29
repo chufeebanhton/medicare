@@ -53,6 +53,7 @@ components:
         nearestSlot: { type: string, format: date-time, nullable: true, example: "2026-12-31T09:00:00+07:00" }
         consultationFee: {  type: integer, minimum: 0, description: Đơn vị VND / 30p, example: 200000 }
 
+
   securitySchemes:
     cookieAuth:
       type: apiKey
@@ -118,17 +119,13 @@ paths:
                         type: array
                         items: { $ref: "#/components/schemas/Doctor" }
                       message: { example: "Danh sách bác sĩ" }
-              examples:
-                emptyPage:
-                  value:
-                    status: success
-                    message: Danh sách bác sĩ
-                    data: []
-                    meta:
-                      timestamp: "2026-12-29T17:07:48.342Z"
-                      page: 999
-                      limit: 10
-                      total: 25
+                      meta:
+                        required: [page, limit, total]
+                        type: object
+                        properties:
+                          page: { type: integer, example: 1 }
+                          limit: { type: integer, example: 10 }
+                          total: { type: integer, example: 25 }
         "400":
           description: page hoặc limit không hợp lệ
           content:
