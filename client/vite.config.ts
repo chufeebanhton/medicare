@@ -10,9 +10,9 @@ function guard(publicPages: string[], privatePages: string[]) {
             .split(/[\/#?]/);
         // Cookie cờ do BE set, không chứa token
         const loggedIn = /(?:^|;\s*)logged_in=1(?:;|$)/.test(document.cookie);
-
+        console.log(loggedIn);
         if (loggedIn && parts.some((p) => publicPages.includes(p))) {
-            location.replace("/me.html");
+            location.replace("/doctor.html");
         } else if (!loggedIn && parts.some((p) => privatePages.includes(p))) {
             location.replace("/auth.html");
         }

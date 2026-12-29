@@ -1,0 +1,133 @@
+openapi: 3.0.3
+info:
+  title: Medicare API
+  version: 1.0.0
+  description: Hợp đồng api theo luồng Happy path cho Medicare
+
+servers:
+  [
+    {
+      url: http://localhost:3000/api/v1,
+      description: Local Dev
+    }
+  ]
+
+components:
+  schemas:
+    Error:
+      type: object
+      required: [message, errorCode]
+      properties:
+        message: { type: string }
+        errorCode: { type: string }
+
+    BaseResponse:
+      type: object
+      required: [status, message, data, meta]
+      properties:
+        status: { type: string, example: success }
+        message: { type: string }
+        data: {}                 # mỗi API tự định nghĩa
+        meta:
+          type: object
+          required: [timestamp]
+          properties:
+            timestamp: { type: string, format: date-time }
+    User:
+      type: object
+      required: [id, fullName, role]
+      properties:
+        id: { type: integer, example: 32 }
+        fullName: { type: string, example: Đặng Khánh Trang }
+        role: { type: string, example: PATIENT }
+
+    Doctor: 
+      type: object
+      required: [id, fullName, degree, practicingSince, specialty, nearestSlot, consultationFee]
+      properties: 
+        id: { type: integer, example: 12}
+        fullName: { type: string, example: Hồ Ngọc Tùng }
+        degree: { type: string, example: Thạc sĩ}
+        practicingSince: { type: integer, minimum: 1901, maximum: 2155, example: 2015 }
+        specialty: { type: string, example: "Nội chấn thương" }
+        nearestSlot: { type: string, format: date-time, nullable: true, example: "2026-12-31T09:00:00+07:00" }
+        consultationFee: {  type: integer, minimum: 0, description: Đơn vị VND / 30p, example: 200000 }
+
+
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: session
+
+# Mặc định mọi API đều cần đăng nhập
+security:
+  - cookieAuth: []
+
+paths:
+  /auth/login:
+    post:
+      summary: Đăng nhập
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identifier, password]
+              properties:
+                identifier: { type: string, description: Email hoặc số điện thoại, example: a@example.com }
+                password: {type: string}
+      responses:
+        "200": 
+          description: Đăng nhập thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/BaseResponse"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/User"}
+                      message: { example: "Login Successfully" }
+        "401":
+          description: "Sai mật khẩu hoặc tài khoản"
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error"}
+
+  /doctors:
+    get: 
+      summary: Lấy danh sách bác sĩ
+      security: []                                         # bỏ dòng này nếu cần đăng nhập
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+
+      responses:
+        "200":
+          description: Danh sách bác sĩ - Trang vượt quá tổng số trang thì data là mảng rỗng
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/BaseResponse"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#/components/schemas/Doctor" }
+                      message: { example: "Danh sách bác sĩ" }
+                      meta:
+                        required: [page, limit, total]
+                        type: object
+                        properties:
+                          page: { type: integer, example: 1 }
+                          limit: { type: integer, example: 10 }
+                          total: { type: integer, example: 25 }
+        "400":
+          description: page hoặc limit không hợp lệ
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }

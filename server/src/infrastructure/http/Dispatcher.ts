@@ -67,11 +67,9 @@ export class Dispatcher {
     // Đóng gói kết quả handler thành success response; dùng status/message mặc định nếu thiếu.
 
     if (result.header) {
-      const cookieValue = Object.entries(result.header).map(
-        ([, value]) => value,
-      );
-
-      res.setHeader("Set-Cookie", cookieValue);
+      for (const [name, value] of Object.entries(result.header)) {
+        res.setHeader(name, value);
+      }
     }
 
     sendSuccess(

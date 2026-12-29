@@ -11,8 +11,7 @@ export class LoginApiError extends Error {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
     typeof value === "object" && value !== null;
 
-export async function login (phone: string, password: string): Promise<boolean> {
-    console.log(phone, password);
+export async function login (identifier: string, password: string): Promise<boolean> {
     let response: Response;
     try {
         response = await fetch("/api/v1/auth/login", {
@@ -20,7 +19,7 @@ export async function login (phone: string, password: string): Promise<boolean> 
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({ phone, password }),
+            body: JSON.stringify({ identifier, password }),
         });
     } catch (error) {
         if (error instanceof Error) {
