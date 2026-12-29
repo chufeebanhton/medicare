@@ -208,3 +208,21 @@ CREATE TABLE otp_challenges (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 SHOW CREATE TABLE otp_challenges;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
