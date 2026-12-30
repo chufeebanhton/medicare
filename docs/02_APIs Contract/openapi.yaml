@@ -83,6 +83,29 @@ components:
             specialty: { type: string, example: "Nội chấn thương" }
             at: { type: string, format: date, example: "Dập lá lách" } 
 
+    Slot:
+      type: object
+      required: [timeSlotId, startTime, endTime, isAvailable]
+      properties:
+        timeSlotId: { type: integer, example: 12 }
+        startTime: { type: string, format: time, example: "08:00" }
+        endTime: { type: string, format: time, example: "08:30" }
+        isAvailable: { type: boolean, example: true }
+
+    Schedule:
+      type: object
+      required: [scheduleId, workingDate, slots]
+      properties:
+        scheduleId: { type: integer, example: 12 }
+        workingDate: { type: string, format: date, example: "2027-01-12" }
+        slots:
+          type: array
+          items:
+            $ref: "#/components/schemas/Slot"
+            example:
+            - { timeSlotId: 12, startTime: "08:00", endTime: "08:30", isAvailable: true }
+            - { timeSlotId: 13, startTime: "08:30", endTime: "09:00", isAvailable: false }
+
   securitySchemes:
     cookieAuth:
       type: apiKey
@@ -188,7 +211,7 @@ paths:
   
   /appointments/previous:
     get:
-      summary: Lấy lịch khám trước đó (Lấy tất cả lịch khám của người dùng sắp xếp từ gần nhất đến xa nhất)
+      summary: Lấy lịch khám trước đó (Lấy tất cả lịch khám gần nhất của người dùng)
       parameters:
         - { name: userId, in: query, schema: { type: integer, minimum: 1, default: 1 } }
       responses: 
@@ -204,3 +227,6 @@ paths:
                       data:
                         type: array
                         items: { $ref: "#components/schemas/Previous" }
+
+  /schedule/workingdays:
+    summary: Lấy danh sách ngày làm việc của bác sĩ trong
