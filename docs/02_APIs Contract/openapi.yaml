@@ -83,6 +83,29 @@ components:
             specialty: { type: string, example: "Nội chấn thương" }
             at: { type: string, format: date, example: "Dập lá lách" } 
 
+    Slot:
+      type: object
+      required: [timeSlotId, startTime, endTime, isAvailable]
+      properties:
+        timeSlotId: { type: integer, example: 12 }
+        startTime: { type: string, format: time, example: "08:00" }
+        endTime: { type: string, format: time, example: "08:30" }
+        isAvailable: { type: boolean, example: true }
+
+    Schedule:
+      type: object
+      required: [scheduleId, workingDate, slots]
+      properties:
+        scheduleId: { type: integer, example: 12 }
+        workingDate: { type: string, format: date, example: "2027-01-12" }
+        slots:
+          type: array
+          items:
+            $ref: "#/components/schemas/Slot"
+            example:
+            - { timeSlotId: 12, startTime: "08:00", endTime: "08:30", isAvailable: true }
+            - { timeSlotId: 13, startTime: "08:30", endTime: "09:00", isAvailable: false }
+
     SCDate:
       type: object
       required: [date, status, scheduleId]
@@ -212,7 +235,7 @@ paths:
                       data:
                         type: array
                         items: { $ref: "#components/schemas/Previous" }
-    
+
   /schedule/workingdays:
     get:
       summary: Lấy danh sách ngày làm việc của bác sĩ
@@ -265,4 +288,58 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
-    
+  
+  /schedule/slots:
+    get:
+      summary: Lấy khung giờ khám của một lịch làm việc
+      description: Gọi khi người dùng chọn một ngày. scheduleId lấy từ /schedule/workingdays.
+      parameters:
+        - { name: doctorId, in: query, required: true, schema: { type: integer, minimum: 1 }, example: 12 }
+        - { name: scheduleId, in: query, required: true, schema: { type: integer, minimum: 1 }, example: 103 }
+      responses:
+        "200":
+          description: Lịch khám trong ngày
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/BaseResponse"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/Schedule" }
+              examples:
+                conSlot:
+                  summary: Còn slot trống
+                  value:
+                    status: success
+                    message: OK
+                    data:
+                      scheduleId: 103
+                      workingDate: "2027-01-04"
+                      slots:
+                        - { timeSlotId: 1, startTime: "08:00", endTime: "08:30", isAvailable: true }
+                        - { timeSlotId: 2, startTime: "08:30", endTime: "09:00", isAvailable: false }
+                        - { timeSlotId: 3, startTime: "09:00", endTime: "09:30", isAvailable: true }
+                    meta: { timestamp: "2026-12-30T22:23:00.000Z" }
+                kinLich:
+                  summary: Đã kín lịch
+                  value:
+                    status: success
+                    message: OK
+                    data:
+                      scheduleId: 102
+                      workingDate: "2027-01-02"
+                      slots:
+                        - { timeSlotId: 1, startTime: "08:00", endTime: "08:30", isAvailable: false }
+                        - { timeSlotId: 2, startTime: "08:30", endTime: "09:00", isAvailable: false }
+                    meta: { timestamp: "2026-12-30T22:23:00.000Z" }
+        "400":
+          description: Thiếu tham số, sai định dạng ngày hoặc ngày ngoài khoảng 3 tháng
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "404":
+          description: Không tìm thấy bác sĩ hoặc bác sĩ không làm việc ngày này
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
