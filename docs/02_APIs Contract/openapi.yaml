@@ -84,8 +84,8 @@ paths:
               type: object
               required: [identifier, password]
               properties:
-                identifier: { type: string, description: Email hoặc số điện thoại, example: a@example.com }
-                password: {type: string}
+                identifier: { type: string, description: Email hoặc số điện thoại, example: 0912000001 }
+                password: {type: string, example: "Medicare@123"}
       responses:
         "200": 
           description: Đăng nhập thành công
