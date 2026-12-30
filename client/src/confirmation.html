@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bước 4 - Xác nhận đặt lịch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/common.css">
+    <link rel="stylesheet" href="./styles/text.css">
+    <link rel="stylesheet" href="./features/confirmation/confirmation.css">
+    <link rel="stylesheet" href="./styles/responsive.css">
+</head>
+
+<body>
+    <div class="app-shell" id="booking_step_04_confirmation">
+        <aside class="sidebar sidebar--booking">
+            <div class="sidebar__brand">
+                <img class="sidebar__logo" src="./images/logo.png" alt="MediCare">
+                <span class="sidebar__brand-name text-brand">MediCare</span>
+            </div>
+            <h1 class="sidebar__title text-h2">Đặt lịch khám bác sĩ</h1>
+            <p class="sidebar__subtitle">Hoàn tất 4 bước để đặt lịch khám nhanh chóng.</p>
+            <ol class="stepper">
+                <li class="stepper__item stepper__item--done">
+                    <span class="stepper__number text-14-medium">1</span>
+                    <span class="stepper__label text-h7">Đăng nhập / Đăng ký</span>
+                </li>
+                <li class="stepper__item stepper__item--done">
+                    <span class="stepper__number text-14-medium">2</span>
+                    <span class="stepper__label text-h7">Chọn Bác sĩ</span>
+                </li>
+                <li class="stepper__item stepper__item--done">
+                    <span class="stepper__number text-14-medium">3</span>
+                    <span class="stepper__label text-h7">Đặt lịch khám</span>
+                </li>
+                <li class="stepper__item stepper__item--active">
+                    <span class="stepper__number text-14-medium">4</span>
+                    <span class="stepper__label text-h7">Xác nhận đặt lịch</span>
+                </li>
+            </ol>
+            <a class="sidebar__footer" id="confirmation_back_link" href="schedule.html">← Quay lại đặt lịch</a>
+        </aside>
+
+        <main class="main">
+            <div class="content">
+                <header class="page-header">
+                    <span class="page-eyebrow text-14-semibold">Bước 4/4</span>
+                    <h2 class="page-title text-h3">Xác nhận đặt lịch</h2>
+                    <p class="page-subtitle text-14-regular">Kiểm tra lại thông tin trước khi xác nhận lịch khám.</p>
+                </header>
+
+                <section class="card confirmation-card" aria-label="Thông tin xác nhận đặt lịch">
+                    <div class="confirmation-section">
+                        <h3 class="confirmation-section__title text-16-bold">Thông tin bệnh nhân</h3>
+                        <div class="info-list">
+                            <div class="info-row">
+                                <span class="info-row__label">Họ và tên</span>
+                                <span class="info-row__value" id="patient_name">Chưa cập nhật</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label">Số điện thoại</span>
+                                <span class="info-row__value" id="patient_phone">Chưa cập nhật</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label">Email</span>
+                                <span class="info-row__value" id="patient_email">Chưa cập nhật</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="confirmation-section">
+                        <h3 class="confirmation-section__title text-16-bold">Thông tin lịch khám</h3>
+                        <div class="info-list">
+                            <div class="info-row">
+                                <span class="info-row__label">Bác sĩ</span>
+                                <span class="info-row__value" id="confirmation_doctor">Chưa có thông tin</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label">Chuyên khoa</span>
+                                <span class="info-row__value" id="confirmation_specialty">Chưa có thông tin</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label">Cơ sở khám</span>
+                                <span class="info-row__value" id="confirmation_facility">Chưa có thông tin</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label">Ngày khám</span>
+                                <span class="info-row__value" id="confirmation_date">Chưa có thông tin</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label">Khung giờ</span>
+                                <span class="info-row__value" id="confirmation_time">Chưa có thông tin</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label">Hình thức khám</span>
+                                <span class="info-row__value" id="confirmation_visit_type">Chưa có thông tin</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-row__label">Lý do khám</span>
+                                <span class="info-row__value" id="confirmation_reason">Chưa có thông tin</span>
+                            </div>
+                            <div class="info-row info-row--last">
+                                <span class="info-row__label">Ghi chú</span>
+                                <span class="info-row__value" id="confirmation_note">Không có</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="confirmation-notice">
+                        Vui lòng kiểm tra kỹ ngày, giờ và cơ sở khám. Lịch hẹn chỉ được gửi sau khi hệ thống xác nhận.
+                    </p>
+                    <p class="confirmation-status" id="confirmation_status" role="status" aria-live="polite" hidden></p>
+
+                    <div class="form-actions confirmation-actions">
+                        <button type="button" class="btn btn--ghost btn--md" id="confirmation_edit">← Chỉnh sửa lịch</button>
+                        <button type="button" class="btn btn--primary btn--md" id="confirmation_submit">Xác nhận đặt lịch</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="/confirmation.ts"></script>
+</body>
+
+</html>

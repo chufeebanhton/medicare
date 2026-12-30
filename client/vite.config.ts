@@ -75,6 +75,7 @@ export default defineConfig({
                 // Khi tạo trang mới thì thêm vào đây, ví dụ:
                 doctor: resolve(import.meta.dirname, "src/doctor.html"),
                 schedule: resolve(import.meta.dirname, "src/schedule.html"),
+                confirmation: resolve(import.meta.dirname, "src/confirmation.html"),
             },
         },
     },

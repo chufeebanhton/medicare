@@ -1,0 +1,130 @@
+#booking_step_04_confirmation .sidebar--booking {
+    width: 344px;
+    padding: 48px 32px 40px;
+}
+
+#booking_step_04_confirmation .sidebar__brand {
+    margin-bottom: 56px;
+}
+
+#booking_step_04_confirmation .sidebar__title {
+    max-width: 280px;
+    line-height: 1.25;
+}
+
+#booking_step_04_confirmation .stepper {
+    margin-top: 8px;
+}
+
+#booking_step_04_confirmation .stepper__item {
+    min-height: 64px;
+    padding-bottom: 24px;
+}
+
+#booking_step_04_confirmation .stepper__item:not(:last-child)::after {
+    top: 44px;
+    height: 24px;
+}
+
+#booking_step_04_confirmation .main {
+    padding: 48px 56px;
+}
+
+#booking_step_04_confirmation .content {
+    max-width: 920px;
+}
+
+#booking_step_04_confirmation .page-header {
+    margin-bottom: 20px;
+}
+
+#booking_step_04_confirmation .page-title {
+    margin-bottom: 4px;
+}
+
+.confirmation-card {
+    padding: 24px;
+}
+
+.confirmation-section + .confirmation-section {
+    margin-top: 24px;
+}
+
+.confirmation-section__title {
+    margin-bottom: 8px;
+}
+
+.confirmation-card .info-row {
+    min-height: 42px;
+}
+
+.confirmation-card .info-row__label {
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.confirmation-card .info-row__value {
+    overflow-wrap: anywhere;
+}
+
+.confirmation-card .info-row--last {
+    border-bottom: 0;
+}
+
+.confirmation-notice {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--color-success-bg);
+    color: var(--color-success);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.confirmation-status {
+    margin-top: 12px;
+    color: var(--color-danger);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.confirmation-status[hidden] {
+    display: none;
+}
+
+.confirmation-actions {
+    margin-top: 20px;
+}
+
+@media (max-width: 767px) {
+    #booking_step_04_confirmation .sidebar--booking {
+        width: 100%;
+        padding: 16px;
+    }
+
+    #booking_step_04_confirmation .main {
+        padding: 20px 12px;
+    }
+
+    .confirmation-card {
+        padding: 16px;
+    }
+
+    .confirmation-card .info-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px 0;
+    }
+
+    .confirmation-card .info-row__label {
+        width: auto;
+        font-size: 12px;
+    }
+
+    .confirmation-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+}

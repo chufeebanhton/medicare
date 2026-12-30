@@ -23,6 +23,9 @@ export const getScheduleElements = () => ({
     retryButton: requireElement<HTMLButtonElement>("#schedule_retry"), // Nút thử lại
     slotGrid: requireElement<HTMLElement>("#slot_grid"), // Lưới khung giờ
     facility: requireElement<HTMLSelectElement>("#schedule_facility"), // Ô cơ sở khám
+    visitType: requireElement<HTMLSelectElement>("#schedule_visit_type"),
+    reason: requireElement<HTMLInputElement>("#schedule_reason"),
+    note: requireElement<HTMLTextAreaElement>("#schedule_note"),
     backButton: requireElement<HTMLButtonElement>("#schedule_back"), // Nút quay lại
     nextButton: requireElement<HTMLButtonElement>("#schedule_next"), // Nút tiếp tục
 });

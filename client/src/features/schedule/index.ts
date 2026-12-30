@@ -33,6 +33,8 @@ export const InitializeSchedule = (elements: ScheduleElements): void => {
     let selectedSlotId: number | null = null; // Chưa chọn giờ nào
     let showMonth = new Date(start.getFullYear(), start.getMonth(), 1); // Tháng đang xem trên lịch
     let slots: Slot[] = []; // Khung giờ của ngày đang chọn
+    let doctorName = "";
+    let hospital = "";
     let requestNumber = 0; // Đếm lần gọi, để bỏ qua kết quả cũ khi thay đổi ngày quá nhanh
 
     // Hiện thông báo; message rỗng thì ẩn
@@ -91,7 +93,7 @@ export const InitializeSchedule = (elements: ScheduleElements): void => {
             button.className = "calendar__day";
             button.textContent = String(index + 1);
             button.disabled = dateText < today || dateText > maxDate; // Khóa ngày quá khứ và quá xa 
-            button.classList.toggle("calendar__day--disable", button.disabled);
+            button.classList.toggle("calendar__day--disabled", button.disabled);
             button.classList.toggle("calendar__day--selected", dateText === selectedDate);
             button.addEventListener("click", () => {
                 selectedDate = dateText; // Đổi ngày
@@ -124,6 +126,8 @@ export const InitializeSchedule = (elements: ScheduleElements): void => {
             if (currentRequest !== requestNumber) return; // Đã đổi ngày khác thì bỏ qua
 
             slots = data.schedule.slots;
+            doctorName = data.name;
+            hospital = data.hospital;
             elements.doctorName.textContent =`BS. ${data.name}`;
             elements.avatar.textContent = data.name.split(" ").slice(-2).map((word) => word.charAt(0)).join(""); // Chữ viết tắt
             elements.remaining.textContent = `Còn ${data.remainingDaysInMonth} ngày trong tháng`;
@@ -151,12 +155,33 @@ export const InitializeSchedule = (elements: ScheduleElements): void => {
     });
     elements.nextMonth.addEventListener("click", () => {
         showMonth = new Date (showMonth.getFullYear(), showMonth.getMonth() + 1, 1); // Tới tháng 1
-        renderCalendar;
+        renderCalendar();
     });
     elements.retryButton.addEventListener("click", () => void loadSchedule()); // Thử lại
     elements.backButton.addEventListener("click", () => { window.location.href = "doctor.html"; }); // Về bước 2
     elements.nextButton.addEventListener("click", () => {
-           setStatus("Đã lưu khung giờ, Trang xác nhận bước 4 chưa được làm."); // Sau này đổi thành chuyển trang
+        const selectedSlot = slots.find((slot) => slot.timeSlotId === selectedSlotId);
+        if (!selectedSlot) {
+            setStatus("Vui lòng chọn khung giờ khám.", true);
+            return;
+        }
+
+        const saved = {
+            doctorId,
+            doctorName,
+            specialty: elements.specialty.textContent ?? "",
+            hospital,
+            facility: elements.facility.value,
+            date: selectedDate,
+            timeSlotId: selectedSlot.timeSlotId,
+            startTime: selectedSlot.startTime,
+            endTime: selectedSlot.endTime,
+            visitType: elements.visitType.value,
+            reason: elements.reason.value.trim(),
+            note: elements.note.value.trim(),
+        };
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+        window.location.href = `confirmation.html?doctorId=${doctorId}`;
     });
 
     renderCalendar(); // Vẽ lịch lần đầu
