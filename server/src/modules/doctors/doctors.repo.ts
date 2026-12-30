@@ -18,6 +18,7 @@ function vietnamHour(now: Date = new Date()): string {
 
 export async function findDoctors(
   params: DoctorQueryParam,
+  db: Pick<Database, "withConnection"> = database,
 ): Promise<DoctorsList> {
   const page = params.page;
   const limit = params.limit;
@@ -77,12 +78,9 @@ export async function findDoctors(
   values.push(limit, offset);
 
   try {
-    const rows = await database.withConnection<DoctorDataRow[]>(
-      doctorsQuery,
-      values,
-    );
+    const rows = await db.withConnection<DoctorDataRow[]>(doctorsQuery, values);
 
-    const totalRows = await database.withConnection<{ total: number }[]>(
+    const totalRows = await db.withConnection<{ total: bigint }[]>(
       countQuery,
       whereValues,
     );
