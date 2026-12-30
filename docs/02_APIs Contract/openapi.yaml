@@ -60,6 +60,28 @@ components:
         id: { type: integer, example: 1 }
         specialtyName: { type: string, example: "Nội chấn thương" }
         totalDoctors: { type: integer, example: 10}
+    
+    AppointmentBase:
+      type: object
+      required: [id, specialty, at, hospital, reason, consultationFee]
+      properties:
+        id: { type: integer, example: 1 }
+        doctor: {type: string, example: "Hồ Khánh Phương" }
+        specialty: { type: string, example: "Nội chấn thương" }
+        at: { type: string, format: date, example: "12/01/2027" }
+        hospital: { type: string, example: "Bệnh viện Đa Khoa Nẵng" }
+        reason: { type: string, example: "Dập lá lách" }
+        consultationFee: {  type: integer, minimum: 0, description: Đơn vị VND / 30p, example: 200000 }
+
+    Previous:
+      allOf:
+        - type: object
+          required: [id, doctorName, specialty, at]
+          properties:
+            id: { type: integer, example: 12 }
+            doctorName: { type: string, example: "Hồ Khánh Phương" }
+            specialty: { type: string, example: "Nội chấn thương" }
+            at: { type: string, format: date, example: "Dập lá lách" } 
 
   securitySchemes:
     cookieAuth:
@@ -163,3 +185,22 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+  
+  /appointments/previous:
+    get:
+      summary: Lấy lịch khám trước đó (Lấy tất cả lịch khám của người dùng sắp xếp từ gần nhất đến xa nhất)
+      parameters:
+        - { name: userId, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+      responses: 
+        "200":
+          description: Danh sách các buổi khám gần nhất
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/BaseResponse"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#components/schemas/Previous" }
