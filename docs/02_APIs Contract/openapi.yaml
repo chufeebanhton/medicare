@@ -68,7 +68,7 @@ components:
         id: { type: integer, example: 1 }
         doctor: {type: string, example: "Hồ Khánh Phương" }
         specialty: { type: string, example: "Nội chấn thương" }
-        at: { type: string, format: date, example: "12/01/2027" }
+        at: { type: string, format: date, example: "2027-01-12" }
         hospital: { type: string, example: "Bệnh viện Đa Khoa Nẵng" }
         reason: { type: string, example: "Dập lá lách" }
         consultationFee: {  type: integer, minimum: 0, description: Đơn vị VND / 30p, example: 200000 }
@@ -82,6 +82,14 @@ components:
             doctorName: { type: string, example: "Hồ Khánh Phương" }
             specialty: { type: string, example: "Nội chấn thương" }
             at: { type: string, format: date, example: "Dập lá lách" } 
+
+    SCDate:
+      type: object
+      required: [date, status, scheduleId]
+      properties:
+        date: { type: string, format: date, example: "2027-01-12" }
+        status: { type: string, enum: [AVAILABLE, FULL, OFF], example: AVAILABLE }
+        scheduleId: { type: integer, nullable: true, example: 12 }
 
   securitySchemes:
     cookieAuth:
@@ -188,7 +196,7 @@ paths:
   
   /appointments/previous:
     get:
-      summary: Lấy lịch khám trước đó (Lấy tất cả lịch khám của người dùng sắp xếp từ gần nhất đến xa nhất)
+      summary: Lấy lịch khám trước đó (Lấy tất cả lịch khám gần nhất của người dùng)
       parameters:
         - { name: userId, in: query, schema: { type: integer, minimum: 1, default: 1 } }
       responses: 
@@ -204,3 +212,57 @@ paths:
                       data:
                         type: array
                         items: { $ref: "#components/schemas/Previous" }
+    
+  /schedule/workingdays:
+    get:
+      summary: Lấy danh sách ngày làm việc của bác sĩ
+      description: Trả về các ngày từ hôm nay đến hết 3 tháng sau.
+      parameters:
+        - { name: doctorId, in: query, required: true, schema: { type: integer, minimum: 1 } }
+      responses:
+        "200":
+          description: Danh sách ngày làm việc
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/BaseResponse"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#/components/schemas/SCDate" }
+              examples:
+                nhieuNgay:
+                  summary: Có ngày trống, ngày kín và ngày nghỉ
+                  value:
+                    status: success
+                    message: OK
+                    data:
+                      - { date: "2026-12-31", status: AVAILABLE, scheduleId: 101 }
+                      - { date: "2027-01-01", status: "OFF", scheduleId: null }
+                      - { date: "2027-01-02", status: FULL, scheduleId: 102 }
+                      - { date: "2027-01-03", status: "OFF", scheduleId: null }
+                      - { date: "2027-01-04", status: AVAILABLE, scheduleId: 103 }
+                      - { date: "2027-01-05", status: AVAILABLE, scheduleId: 104 }
+                      - { date: "2027-01-06", status: FULL, scheduleId: 105 }
+                    meta: { timestamp: "2026-12-30T22:11:00.000Z" }
+                khongCoLich:
+                  summary: Bác sĩ chưa có lịch làm việc
+                  value:
+                    status: success
+                    message: OK
+                    data: []
+                    meta: { timestamp: "2026-12-30T22:11:00.000Z" }
+
+        "400":
+          description: Tham số không hợp lệ
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "404":
+          description: Không tìm thấy bác sĩ
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+    
