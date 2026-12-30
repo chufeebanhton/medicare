@@ -25,7 +25,7 @@ export interface Doctor {
 
 export interface DoctorListResponse {
     data: Doctor[];
-    pagination: {
+        pagination: {
         page: number;
         limit: number;
         total: number;
