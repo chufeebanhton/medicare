@@ -52,7 +52,14 @@ components:
         specialty: { type: string, example: "Nội chấn thương" }
         nearestSlot: { type: string, format: date-time, nullable: true, example: "2026-12-31T09:00:00+07:00" }
         consultationFee: {  type: integer, minimum: 0, description: Đơn vị VND / 30p, example: 200000 }
-
+    
+    Specialty: 
+      type: object
+      required: [id, specialtyName, totalDoctors]
+      properties:
+        id: { type: integer, example: 1 }
+        specialtyName: { type: string, example: "Nội chấn thương" }
+        totalDoctors: { type: integer, example: 10}
 
   securitySchemes:
     cookieAuth:
@@ -128,6 +135,31 @@ paths:
                           total: { type: integer, example: 25 }
         "400":
           description: page hoặc limit không hợp lệ
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  /specialties: 
+    get:
+      summary: Lấy danh sách chuyên khoa và tổng số lượng bác sĩ cho mỗi chuyên khoa
+      security: []
+
+      responses:
+        "200":
+          description: Danh sách chuyên khoa và số lượng bác sĩ
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/BaseResponse"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#components/schemas/Specialty" }
+                      message: { example: "Danh sách các chuyên khoa cùng tổng số bác sĩ tương ứng" }
+        "404": 
+          description: Không tìm thấy 
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
