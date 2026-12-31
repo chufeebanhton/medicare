@@ -1,8 +1,6 @@
 import type { Schedule, ScheduleDate, Slot, WorkingDayStatus } from "../types/schedule";
 import { toDate, toDateText } from "../utils/scheduleDate";
 
-export const MOCK_FACILITY_NAME = "Phòng khám trung tâm - 123 Nguyễn Văn Linh";
-
 const makeStatus = (date: Date, offset: number): WorkingDayStatus => {
     if (date.getDay() === 0) return "OFF";
     if (offset > 0 && offset % 6 === 0) return "FULL";

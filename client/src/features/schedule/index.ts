@@ -1,34 +1,19 @@
 import { renderCalendar } from "./components/calendar";
 import { renderSlots } from "./components/slots";
-import { MOCK_FACILITY_NAME } from "./data/mockScheduleData";
 import { getScheduleSlots, getWorkingDays } from "./services/scheduleService";
-import type { ScheduleDate, Slot, StoredDoctor } from "./types/schedule";
+import { getDoctorState } from "./state/doctor.state";
+import type { ScheduleDate, Slot } from "./types/schedule";
 import { ScheduleApiError } from "./types/schedule";
 import { addMonthsClamped, formatDate, getTodayInVietnam, toDate, toDateText } from "./utils/scheduleDate";
 import type { ScheduleElements } from "./scheduleElement";
 
 const SCHEDULE_STORAGE_KEY = "selected_schedule";
-const DOCTOR_STORAGE_KEY = "selected_doctor";
 const MAX_MONTHS = 3;
-
-// Đọc bác sĩ đã chọn ở bước trước. Khi đổi API, phần này có thể chuyển sang
-// nhận thông tin bác sĩ từ response/API state thay vì localStorage.
-const getStoredDoctor = (): StoredDoctor | null => {
-    try {
-        const value: unknown = JSON.parse(window.localStorage.getItem(DOCTOR_STORAGE_KEY) ?? "null");
-        if (!value || typeof value !== "object") return null;
-        const doctor = value as Partial<StoredDoctor>;
-        if (typeof doctor.id !== "number" || typeof doctor.fullName !== "string") return null;
-        return { id: doctor.id, fullName: doctor.fullName, specialty: doctor.specialty ?? "" };
-    } catch {
-        return null;
-    }
-};
 
 // Khởi tạo trang đặt lịch, giữ state của ngày/slot đang chọn và nối các thao tác UI.
 // Phần gọi dữ liệu được tách sang scheduleService để có thể thay mock bằng fetch.
 export const InitializeSchedule = (elements: ScheduleElements): void => {
-    const doctor = getStoredDoctor();
+    const doctor = getDoctorState();
     const queryDoctorId = Number(new URLSearchParams(window.location.search).get("doctorId"));
     const doctorId = Number.isInteger(queryDoctorId) && queryDoctorId > 0 ? queryDoctorId : doctor?.id ?? 0;
     const today = getTodayInVietnam();
@@ -154,7 +139,10 @@ export const InitializeSchedule = (elements: ScheduleElements): void => {
         ? doctor.fullName.split(" ").slice(-2).map((word) => word.charAt(0)).join("")
         : "BS";
     elements.specialty.textContent = doctor?.id === doctorId ? doctor.specialty : "";
-    elements.facility.replaceChildren(new Option(MOCK_FACILITY_NAME, MOCK_FACILITY_NAME));
+    const facilityName = doctor?.id === doctorId ? doctor.hospitalName : "";
+    elements.facility.replaceChildren(
+        new Option(facilityName || "Chưa có dữ liệu cơ sở khám", facilityName),
+    );
 
     elements.previousMonth.addEventListener("click", () => {
         showMonth = new Date(showMonth.getFullYear(), showMonth.getMonth() - 1, 1);
