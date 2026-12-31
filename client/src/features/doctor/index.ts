@@ -5,11 +5,19 @@ import { loadDoctors } from "./services/loadDoctors";
 import { createDoctorPageState } from "./state/doctorPageState";
 import { getSelectedDoctor } from "./state/selectedDoctor";
 import { setDoctorStatus } from "./utils/doctorStatus";
-import { getDoctorPageFromUrl, updateDoctorPageUrl } from "./utils/doctorUrl";
+import { bindDoctorSearch } from "./utils/doctorSearch";
+import {
+    getDoctorNameFromUrl,
+    getDoctorPageFromUrl,
+    updateDoctorPageUrl,
+    updateDoctorSearchUrl,
+} from "./utils/doctorUrl";
 import { DOCTORS_PER_PAGE } from "./utils/doctorPagination";
 
 export const initializeDoctor = (elements: DoctorElements): void => {
-    const state = createDoctorPageState(getDoctorPageFromUrl());
+    const initialName = getDoctorNameFromUrl();
+    const state = createDoctorPageState(getDoctorPageFromUrl(), initialName);
+    elements.searchInput.value = initialName;
     const selectedDoctor = getSelectedDoctor();
     const selectedDoctorIdFromUrl = Number(new URLSearchParams(window.location.search).get("doctorId"));
     state.selectedDoctorId = Number.isInteger(selectedDoctorIdFromUrl) && selectedDoctorIdFromUrl > 0
@@ -30,6 +38,14 @@ export const initializeDoctor = (elements: DoctorElements): void => {
             console.error("Không thể tải danh sách chuyên khoa:", error);
             setDoctorStatus(elements, "Không thể tải danh sách chuyên khoa.", true);
         });
+
+    bindDoctorSearch(elements.searchInput, (name) => {
+        if (name === state.name) return;
+        state.name = name;
+        state.page = 1;
+        updateDoctorSearchUrl(state.page, state.name);
+        void loadDoctors(elements, state);
+    });
 
     elements.previousButton.addEventListener("click", () => {
         if (state.page <= 1) return;
@@ -61,6 +77,8 @@ export const initializeDoctor = (elements: DoctorElements): void => {
 
     window.addEventListener("popstate", () => {
         state.page = getDoctorPageFromUrl();
+        state.name = getDoctorNameFromUrl();
+        elements.searchInput.value = state.name;
         void loadDoctors(elements, state);
     });
 
