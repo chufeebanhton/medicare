@@ -2,7 +2,7 @@ import { getSpecialties, type Specialty } from "./apis/specialties";
 import { getHospitals } from "./apis/hospitalAPI";
 import type { DoctorElements } from "./doctorElement";
 import { renderHospitalOptions } from "./components/hospitals";
-import { renderSpecialtyChips } from "./components/specialties";
+import { renderSpecialtyChips, setActiveSpecialtyChip } from "./components/specialties";
 import { loadDoctors } from "./services/loadDoctors";
 import { createDoctorPageState } from "./state/doctorPageState";
 import { getSelectedDoctor } from "./state/selectedDoctor";
@@ -10,6 +10,8 @@ import { setDoctorStatus } from "./utils/doctorStatus";
 import { bindDoctorSearch } from "./utils/doctorSearch";
 import {
     getDoctorNameFromUrl,
+    getDoctorHospitalIdFromUrl,
+    getDoctorSpecialtyIdFromUrl,
     getDoctorPageFromUrl,
     updateDoctorPageUrl,
     updateDoctorSearchUrl,
@@ -18,7 +20,12 @@ import { DOCTORS_PER_PAGE } from "./utils/doctorPagination";
 
 export const initializeDoctor = (elements: DoctorElements): void => {
     const initialName = getDoctorNameFromUrl();
-    const state = createDoctorPageState(getDoctorPageFromUrl(), initialName);
+    const state = createDoctorPageState(
+        getDoctorPageFromUrl(),
+        initialName,
+        getDoctorHospitalIdFromUrl(),
+        getDoctorSpecialtyIdFromUrl(),
+    );
     elements.searchInput.value = initialName;
     const selectedDoctor = getSelectedDoctor();
     const selectedDoctorIdFromUrl = Number(new URLSearchParams(window.location.search).get("doctorId"));
@@ -34,7 +41,18 @@ export const initializeDoctor = (elements: DoctorElements): void => {
 
     getSpecialties()
         .then((specialties: Specialty[]) => {
-            renderSpecialtyChips(elements.specialtyChipsContainer, specialties, "");
+            renderSpecialtyChips(
+                elements.specialtyChipsContainer,
+                specialties,
+                state.specialtyId === null ? "" : String(state.specialtyId),
+                (specialtyId) => {
+                    if (specialtyId === state.specialtyId) return;
+                    state.specialtyId = specialtyId;
+                    state.page = 1;
+                    updateDoctorSearchUrl(state.page, state.name, state.hospitalId, state.specialtyId);
+                    void loadDoctors(elements, state);
+                },
+            );
         })
         .catch((error) => {
             console.error("Không thể tải danh sách chuyên khoa:", error);
@@ -42,7 +60,10 @@ export const initializeDoctor = (elements: DoctorElements): void => {
         });
 
     getHospitals()
-        .then((hospitals) => renderHospitalOptions(elements.hospitalSelect, hospitals))
+        .then((hospitals) => {
+            renderHospitalOptions(elements.hospitalSelect, hospitals);
+            elements.hospitalSelect.value = state.hospitalId === null ? "" : String(state.hospitalId);
+        })
         .catch((error) => {
             console.error("Không thể tải danh sách cơ sở y tế:", error);
         });
@@ -51,7 +72,15 @@ export const initializeDoctor = (elements: DoctorElements): void => {
         if (name === state.name) return;
         state.name = name;
         state.page = 1;
-        updateDoctorSearchUrl(state.page, state.name);
+        updateDoctorSearchUrl(state.page, state.name, state.hospitalId, state.specialtyId);
+        void loadDoctors(elements, state);
+    });
+
+    elements.hospitalSelect.addEventListener("change", () => {
+        const value = elements.hospitalSelect.value;
+        state.hospitalId = value ? Number(value) : null;
+        state.page = 1;
+        updateDoctorSearchUrl(state.page, state.name, state.hospitalId, state.specialtyId);
         void loadDoctors(elements, state);
     });
 
@@ -86,7 +115,11 @@ export const initializeDoctor = (elements: DoctorElements): void => {
     window.addEventListener("popstate", () => {
         state.page = getDoctorPageFromUrl();
         state.name = getDoctorNameFromUrl();
+        state.hospitalId = getDoctorHospitalIdFromUrl();
+        state.specialtyId = getDoctorSpecialtyIdFromUrl();
         elements.searchInput.value = state.name;
+        elements.hospitalSelect.value = state.hospitalId === null ? "" : String(state.hospitalId);
+        setActiveSpecialtyChip(elements.specialtyChipsContainer, state.specialtyId);
         void loadDoctors(elements, state);
     });
 

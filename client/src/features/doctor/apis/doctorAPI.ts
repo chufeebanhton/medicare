@@ -28,15 +28,19 @@ export class DoctorApiError extends Error {
     }
 }
 
-// Fetch danh sách bác sĩ, có thể lọc theo tên qua query param `name`.
+// Fetch danh sách bác sĩ; các bộ lọc được gửi dưới dạng query params nếu có giá trị.
 export async function getDoctors(
     page = 1,
     limit = 4,
     name = "",
+    hospitalId: number | null = null,
+    specialtyId: number | null = null,
 ): Promise<DoctorListResponse> {
     const query = new URLSearchParams({ page: String(page), limit: String(limit) });
     const keyword = name.trim();
     if (keyword) query.set("name", keyword);
+    if (hospitalId !== null) query.set("hospitalId", String(hospitalId));
+    if (specialtyId !== null) query.set("specialtyId", String(specialtyId));
 
     const response = await fetch(`/api/v1/doctors?${query.toString()}`, {
         headers: { Accept: "application/json" },
