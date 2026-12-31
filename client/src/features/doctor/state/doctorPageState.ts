@@ -1,4 +1,5 @@
 import type { Doctor } from "../apis/doctorAPI";
+import type { DoctorSort } from "../utils/doctorSort";
 
 export interface DoctorPageState {
     doctors: Doctor[];
@@ -8,6 +9,7 @@ export interface DoctorPageState {
     name: string;
     hospitalId: number | null;
     specialtyId: number | null;
+    sort: DoctorSort;
 }
 
 export const createDoctorPageState = (
@@ -15,6 +17,7 @@ export const createDoctorPageState = (
     name = "",
     hospitalId: number | null = null,
     specialtyId: number | null = null,
+    sort: DoctorSort = "default",
 ): DoctorPageState => ({
     doctors: [],
     selectedDoctorId: null,
@@ -23,4 +26,5 @@ export const createDoctorPageState = (
     name,
     hospitalId,
     specialtyId,
+    sort,
 });
