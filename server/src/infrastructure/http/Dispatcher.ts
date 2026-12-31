@@ -77,6 +77,7 @@ export class Dispatcher {
       result.data,
       result.message ?? "Success",
       result.statusCode ?? 200,
+      result.meta
     );
   }
 

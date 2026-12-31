@@ -47,8 +47,7 @@ export async function findDoctors(
               AND (sch.work_date > ? OR (sch.work_date = ? AND ts.start_time > ?))
             ORDER BY sch.work_date, ts.start_time
             LIMIT 1) AS nearestSlot `;
-  const selectCountQuery: string = `
-    SELECT COUNT(*) as total `;
+  const selectCountQuery: string = `SELECT COUNT(*) as total `;
   const fromJoinQuery: string = `
     FROM doctors d
     JOIN users u ON u.id = d.user_id

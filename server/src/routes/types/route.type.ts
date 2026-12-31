@@ -6,6 +6,7 @@ export interface HttpResponse<T = unknown> {
   message?: string;
   data: T;
   header?: Record<string, string>;
+  meta?: Record<string, number>;
 }
 
 export type RouteParams = Record<string, string>;
