@@ -1,0 +1,92 @@
+/* auth-responsive.css - dùng cho auth.html (nạp SAU auth.css) */
+
+
+/* ========== TABLET: từ 1024px trở xuống ========== */
+
+@media (max-width: 1024px) {
+    .app-shell {
+        grid-template-columns: 260px minmax(0, 1fr);
+        /* Sidebar 260px */
+    }
+    .sidebar {
+        padding: 32px 20px;
+        /* Bớt đệm */
+    }
+    .auth-section {
+        width: min(100% - 40px, 720px);
+        /* Chừa lề mỗi bên 20px */
+    }
+}
+
+
+/* ========== MOBILE: từ 767px trở xuống ========== */
+
+@media (max-width: 767px) {
+    .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+        /* Còn 1 cột */
+        grid-template-rows: auto 1fr;
+        /* Sidebar chỉ cao vừa nội dung */
+    }
+    .sidebar {
+        min-height: auto;
+        /* Không cao hết màn hình nữa */
+        padding: 16px;
+    }
+    .sidebar-intro {
+        margin: 12px 0 0;
+    }
+    .sidebar-intro h2 {
+        max-width: none;
+        font-size: 22px;
+    }
+    .sidebar-intro p,
+    .back-link {
+        display: none;
+        /* Ẩn cho giống 2 trang còn lại */
+    }
+    .auth-section {
+        width: min(100% - 24px, 560px);
+        /* Lề mỗi bên 12px */
+        justify-content: flex-start;
+        /* Nội dung bắt đầu từ trên */
+        padding: 20px 0;
+    }
+    .auth-card {
+        grid-template-columns: minmax(0, 1fr);
+        /* Form 1 cột */
+        padding: 16px;
+    }
+    .field--full {
+        grid-column: 1;
+    }
+    .field input {
+        font-size: 16px;
+        /* iPhone không tự phóng to */
+    }
+}
+
+
+/* ========== MOBILE: thanh tiến trình nằm ngang ========== */
+
+@media (max-width: 767px) {
+    .step-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        /* 4 bước trên 1 hàng */
+        gap: 4px;
+        margin-top: 16px;
+    }
+    .step {
+        flex-direction: column;
+        /* Số ở trên, chữ ở dưới */
+        justify-content: flex-start;
+        gap: 6px;
+        font-size: 12px;
+        line-height: 1.3;
+        text-align: center;
+    }
+    .step--current .step-number {
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35);
+        /* Vòng sáng: bạn đang ở đây */
+    }
+}

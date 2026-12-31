@@ -1,0 +1,353 @@
+/* ============================================================
+   doctor-select.css - RIÊNG CHO BƯỚC 2: Chọn bác sĩ
+   ============================================================ */
+
+.recent-doctors__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.doctor-mini {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+}
+
+.doctor-mini--selected {
+    border: 2px solid var(--color-sidebar-card);
+    background: var(--color-bg);
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #8ab9c4;
+    color: var(--color-title);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.avatar--lg {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: #b9e5cf;
+}
+
+.doctor-mini__info {
+    flex: 1;
+    line-height: 1.4;
+}
+
+.doctor-mini__name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.doctor-mini__meta {
+    font-size: 14px;
+    color: var(--color-subtitle);
+}
+
+.doctor-mini__status {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-sidebar-card);
+}
+
+.doctor-filter {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    /* 3 ô trên 1 hàng */
+    gap: 12px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box .field__input {
+    height: 52px;
+    padding-left: 40px;
+}
+
+.search-box__icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-subtitle);
+}
+
+.doctor-filter .field__input {
+    height: 52px;
+}
+
+.chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.chip {
+    height: 30px;
+    padding: 0 14px;
+    border: 1px solid var(--color-stroke);
+    border-radius: 999px;
+    background: var(--color-white);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-subtitle);
+    cursor: pointer;
+}
+
+.chip--active {
+    background: #e3f2f6;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.list-note {
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--color-subtitle);
+    line-height: 1.5;
+}
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.doctor-card {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--color-stroke);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    cursor: pointer;
+}
+
+.doctor-card--selected {
+    border: 2px solid var(--color-sidebar-card);
+    background: var(--color-bg);
+}
+
+.doctor-card__radio {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--color-input-stroke);
+    border-radius: 50%;
+}
+
+.doctor-card--selected .doctor-card__radio {
+    background: var(--color-sidebar-card);
+    border-color: var(--color-sidebar-card);
+}
+
+.doctor-card__info {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.doctor-card__name {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.doctor-card__meta {
+    color: #7d949c;
+    font-size: 12px;
+}
+
+.doctor-card__specialty {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.doctor-card__price {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.selection-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-stroke);
+    font-size: 14px;
+    color: var(--color-subtitle);
+}
+
+.selection-bar__value strong {
+    color: var(--color-title);
+}
+
+
+/* Trạng thái tải dữ liệu và danh sách bác sĩ từ API. */
+
+.doctor-status {
+    margin-top: 18px;
+    color: var(--color-subtitle);
+    line-height: 1.5;
+}
+
+.doctor-status--error {
+    color: var(--color-danger);
+}
+
+.doctor-status[hidden],
+.doctor-load-more[hidden] {
+    display: none;
+}
+
+.doctor-load-more {
+    display: block;
+    margin: 20px auto 0;
+}
+
+.doctor-card__avatar {
+    overflow: hidden;
+}
+
+.doctor-card__avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.doctor-card__hospital {
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+.doctor-card__address,
+.doctor-card__bio {
+    margin-top: 3px;
+    color: var(--color-subtitle);
+}
+
+.doctor-card__bio {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.doctor-card:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .doctor-grid {
+        grid-template-columns: 1fr;
+    }
+    .doctor-filter {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== Card bác sĩ theo Figma ===== */
+
+.doctor-card__avatar {
+    display: flex;
+    /* Dùng flex để căn chữ */
+    align-items: center;
+    /* Căn giữa theo chiều dọc */
+    justify-content: center;
+    /* Căn giữa theo chiều ngang */
+    flex-shrink: 0;
+    /* Không cho ô avatar bị bóp nhỏ */
+    width: 58px;
+    /* Rộng */
+    height: 58px;
+    /* Cao */
+    border-radius: 16px;
+    /* Bo góc */
+    background: #b6e5ca;
+    /* Nền xanh nhạt */
+    font-family: var(--font-heading);
+    /* Font tiêu đề */
+    font-size: 18px;
+    /* Cỡ chữ */
+    font-weight: 600;
+    /* Độ đậm */
+}
+
+.doctor-card__info {
+    flex: 1;
+    /* Chiếm hết chỗ còn lại */
+    min-width: 0;
+    /* Cho chữ tự xuống dòng */
+}
+
+.doctor-card__radio {
+    position: static;
+    /* Nằm cạnh khối chữ, không đè lên tên */
+    display: flex;
+    /* Để căn dấu ✓ */
+    align-items: center;
+    /* Căn giữa dọc */
+    justify-content: center;
+    /* Căn giữa ngang */
+    flex-shrink: 0;
+    /* Giữ hình tròn */
+    color: var(--color-white);
+    /* Dấu ✓ màu trắng */
+    font-size: 12px;
+    /* Cỡ dấu ✓ */
+}
+
+.doctor-card__slot {
+    color: var(--color-subtitle);
+    /* Màu chữ phụ */
+}
+
+.doctor-card__duration {
+    color: var(--color-subtitle);
+    /* Màu chữ phụ */
+}
+
+
+/* ===== Thanh chuyển trang ===== */
+
+.pagination {
+    display: flex;
+    /* Xếp 3 phần trên một hàng */
+    justify-content: center;
+    /* Nằm giữa */
+    align-items: center;
+    /* Thẳng hàng */
+    gap: 16px;
+    /* Khoảng cách */
+    margin-top: 20px;
+    /* Cách lưới card */
+}
+
+#doctor_retry[hidden] {
+    display: none;
+    /* Ẩn nút "Thử lại" khi không có lỗi */
+}
