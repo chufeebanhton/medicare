@@ -1,0 +1,1 @@
+export { createWdRouter } from "./workingdays/index.js";
