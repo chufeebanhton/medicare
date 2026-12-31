@@ -3,12 +3,24 @@ import type { DoctorElements } from "./doctorElement";
 import { renderSpecialtyChips } from "./components/specialties";
 import { loadDoctors } from "./services/loadDoctors";
 import { createDoctorPageState } from "./state/doctorPageState";
+import { getSelectedDoctor } from "./state/selectedDoctor";
 import { setDoctorStatus } from "./utils/doctorStatus";
 import { getDoctorPageFromUrl, updateDoctorPageUrl } from "./utils/doctorUrl";
 import { DOCTORS_PER_PAGE } from "./utils/doctorPagination";
 
 export const initializeDoctor = (elements: DoctorElements): void => {
     const state = createDoctorPageState(getDoctorPageFromUrl());
+    const selectedDoctor = getSelectedDoctor();
+    const selectedDoctorIdFromUrl = Number(new URLSearchParams(window.location.search).get("doctorId"));
+    state.selectedDoctorId = Number.isInteger(selectedDoctorIdFromUrl) && selectedDoctorIdFromUrl > 0
+        ? selectedDoctorIdFromUrl
+        : selectedDoctor?.id ?? null;
+
+    if (selectedDoctor?.id === state.selectedDoctorId) {
+        elements.selectedDoctorName.textContent = `BS. ${selectedDoctor.fullName}`;
+        elements.selectedDoctorNote.textContent = selectedDoctor.specialty;
+        elements.nextButton.disabled = false;
+    }
 
     getSpecialties()
         .then((specialties: Specialty[]) => {
@@ -39,7 +51,11 @@ export const initializeDoctor = (elements: DoctorElements): void => {
     });
     elements.nextButton.addEventListener("click", () => {
         if (state.selectedDoctorId !== null) {
-            window.location.href = `schedule.html?doctorId=${state.selectedDoctorId}`;
+            const params = new URLSearchParams({
+                doctorId: String(state.selectedDoctorId),
+                returnPage: String(state.page),
+            });
+            window.location.href = `schedule.html?${params.toString()}`;
         }
     });
 

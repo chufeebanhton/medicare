@@ -154,7 +154,13 @@ export const InitializeSchedule = (elements: ScheduleElements): void => {
     });
     elements.retryButton.addEventListener("click", () => void loadWorkingDays());
     elements.backButton.addEventListener("click", () => {
-        window.location.href = "doctor.html";
+        const params = new URLSearchParams(window.location.search);
+        const returnPage = Number(params.get("returnPage"));
+        const doctorPage = Number.isInteger(returnPage) && returnPage > 0 ? returnPage : 1;
+        const doctorUrl = new URL("doctor.html", window.location.href);
+        doctorUrl.searchParams.set("page", String(doctorPage));
+        doctorUrl.searchParams.set("doctorId", String(doctorId));
+        window.location.href = doctorUrl.toString();
     });
     elements.nextButton.addEventListener("click", () => {
         setStatus("Đã lưu khung giờ, trang xác nhận bước 4 chưa được làm.");
