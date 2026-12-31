@@ -36,6 +36,7 @@ export async function findDoctors(
           d.degree AS degree,
           d.practicing_since AS practicingSince,
           s.name AS specialty,
+          h.name AS hospitalName,
           d.consultation_fee AS consultationFee,
           (SELECT CONCAT(sch.work_date, 'T', ts.start_time, '+07:00')
             FROM schedules sch
@@ -51,7 +52,9 @@ export async function findDoctors(
   const fromJoinQuery: string = `
     FROM doctors d
     JOIN users u ON u.id = d.user_id
-    JOIN specialties s ON s.id = d.specialty_id `;
+    JOIN specialties s ON s.id = d.specialty_id 
+    JOIN hospitals h ON h.id = d.hospital_id `;
+    
   let whereQuery: string = `WHERE d.status = 'ACTIVE' `;
   const orderByQuery: string = `ORDER BY nearestSlot IS NULL, nearestSlot, u.full_name, d.id `;
   const limitOffsetQuery: string = `LIMIT ? OFFSET ? `;

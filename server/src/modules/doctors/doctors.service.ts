@@ -5,6 +5,6 @@ export async function listDoctors(
   params: DoctorQueryParam,
 ): Promise<DoctorsList> {
   const result = await findDoctors(params);
-
+  console.log(result);
   return result;
 }

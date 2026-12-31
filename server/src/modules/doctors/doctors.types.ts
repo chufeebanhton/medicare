@@ -12,6 +12,7 @@ export interface DoctorDataRow {
   practicingSince: number;
   specialty: string;
   consultationFee: number;
+  hospitalName: string;
   nearestSlot: string | null;
 }
 
