@@ -15,8 +15,8 @@ export function createSpecialtiesRoutes(): RouteDefinition[] {
     {
       method: "GET",
       path: "/",
-      authRequired: false,
       handler: () => listSpecialtiesCtrl(),
+      authRequired: false,
     },
   ];
 }
