@@ -1,3 +1,5 @@
+import type { DoctorSort } from "../utils/doctorSort";
+
 export interface LastAppointment {
     appointmentId: number;
     date: string;
@@ -35,12 +37,14 @@ export async function getDoctors(
     name = "",
     hospitalId: number | null = null,
     specialtyId: number | null = null,
+    sort: DoctorSort = "default",
 ): Promise<DoctorListResponse> {
     const query = new URLSearchParams({ page: String(page), limit: String(limit) });
     const keyword = name.trim();
     if (keyword) query.set("name", keyword);
     if (hospitalId !== null) query.set("hospitalId", String(hospitalId));
     if (specialtyId !== null) query.set("specialtyId", String(specialtyId));
+    if (sort !== "default") query.set("sort", sort);
 
     const response = await fetch(`/api/v1/doctors?${query.toString()}`, {
         headers: { Accept: "application/json" },
