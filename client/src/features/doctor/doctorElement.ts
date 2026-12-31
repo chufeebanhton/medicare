@@ -28,5 +28,5 @@ export const getDoctorElements = (): DoctorElements => ({
     selectedDoctorName: requireElement<HTMLElement>("#selected_doctor_name"),
     selectedDoctorNote: requireElement<HTMLElement>("#selected_doctor_note"),
     backButton: requireElement<HTMLButtonElement>("#doctor_back"),
-    nextButton: requireElement<HTMLButtonElement>("#doctor_next"),
+    nextButton: requireElement<HTMLButtonElement>("#doctor_next")
 });
