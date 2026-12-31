@@ -1,0 +1,51 @@
+info:
+  name: doctors - default page -- 200
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/doctors"
+  params:
+    - name: page
+      value: "200"
+      type: query
+      disabled: true
+    - name: limit
+      value: "4"
+      type: query
+      disabled: true
+    - name: name
+      value: long
+      type: query
+      disabled: true
+    - name: specialtyId
+      value: "2"
+      type: query
+      disabled: true
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("return default page with no query", function () {
+          const body = res.getBody();
+          expect(res.getStatus()).to.equal(200);
+          expect(body.status).to.equal("success");
+          expect(body.message).to.equal("Danh sách bác sĩ");
+          expect(body.meta.page).to.equal(1);
+          expect(body.meta.limit).to.equal(10);
+          expect(body.meta.total).to.be.a("number").and.at.least(body.data.length);
+          expect(body.data).to.be.an("array").with.lengthOf(10);
+          expect(body.data[0]).to.have.all.keys("id", "fullName", "degree", "practicingSince",
+                                             "specialty", "consultationFee", "nearestSlot");
+          bru.setVar("page1Id", body.data.map((d) => d.id));
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

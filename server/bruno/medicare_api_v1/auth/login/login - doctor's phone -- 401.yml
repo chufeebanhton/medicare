@@ -1,7 +1,7 @@
 info:
-  name: POST login - found no user -> 401
+  name: login - doctor's phone -> 401
   type: http
-  seq: 5
+  seq: 4
 
 http:
   method: POST
@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "identifier": "0935555555",
+        "identifier": "0990000001",
         "password": "Medicare@123"
       }
   auth: inherit

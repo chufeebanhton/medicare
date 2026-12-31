@@ -5,6 +5,7 @@ export interface HttpResponse<T = unknown> {
   statusCode?: number;
   message?: string;
   data: T;
+  meta?: Record<string, number>;
   header?: Record<string, string[] | string>;
 }
 
