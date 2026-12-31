@@ -169,6 +169,11 @@ paths:
   /doctors:
     get: 
       summary: Lấy danh sách bác sĩ
+        - Query rỗng trả toàn bộ mặc định limit 10
+        - Query = name = tìm kiếm theo tên
+        - Query page & limit = pagination
+        - Query specialtyId = tìm kiếm theo chuyên khoa
+        -  
       security: []                                         # bỏ dòng này nếu cần đăng nhập
       parameters:
         - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
