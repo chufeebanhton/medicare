@@ -1,0 +1,1 @@
+export { createSpecialtiesRoutes } from "./specialties.route.js";
