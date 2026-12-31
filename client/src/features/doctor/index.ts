@@ -1,5 +1,7 @@
-import { getDoctors, DoctorApiError, type Doctor } from "./doctorAPI";
+import { getDoctors, DoctorApiError, type Doctor } from "./apis/doctorAPI";
 import type { DoctorElements } from "./doctorElement";
+import { getSpecialties, type Specialty } from "./apis/specialties";
+import { renderSpecialtyChips } from "./components/specialties";
 
 const PAGE_SIZE = 4;
 let SELECTED_DOCTOR_KEY = "selected_doctor";
@@ -161,6 +163,17 @@ export const initializeDoctor = (elements: DoctorElements): void => {
         page: getPageFromUrl(),
         total: 0,
     };
+
+    // Specialty chips sẽ được render lại khi loadDoctors xong, nhưng trước đó vẫn cần hiển thị nút "Tất cả" để người dùng biết có thể chọn tất cả bác sĩ.
+
+    getSpecialties().then((specialties: Specialty[]) => {
+        renderSpecialtyChips(elements.specialtyChipsContainer, specialties, ""); // Hiện nút "Tất cả" trước khi tải dữ liệu
+        console.log("Danh sách chuyên khoa:", specialties);
+    }).catch((error) => {
+        console.error("Không thể tải danh sách chuyên khoa:", error);
+        setStatus(elements, "Không thể tải danh sách chuyên khoa.", true);
+    });
+
 
     elements.previousButton.addEventListener("click", () => {
         if (state.page <= 1) return;
