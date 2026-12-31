@@ -1,7 +1,7 @@
 info:
-  name: POST login - wrong password -> 401
+  name: login - found no user -> 401
   type: http
-  seq: 3
+  seq: 5
 
 http:
   method: POST
@@ -10,8 +10,8 @@ http:
     type: json
     data: |-
       {
-        "identifier": "benhnhan01@example.test",
-        "password": "Nhamnhi123"
+        "identifier": "0935555555",
+        "password": "Medicare@123"
       }
   auth: inherit
 

@@ -1,0 +1,151 @@
+/* responsive.css - dùng cho doctor.html và schedule.html
+   Desktop (trên 1024px) giữ nguyên, không bị ảnh hưởng */
+
+
+/* ========== TABLET: từ 1024px trở xuống ========== */
+
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 260px;
+        /* Sidebar hẹp lại (desktop là 400px) */
+        padding: 32px 20px;
+        /* Bớt đệm */
+    }
+    .sidebar__title {
+        font-size: 28px;
+        /* Tiêu đề nhỏ lại */
+        line-height: 1.35;
+        /* Khoảng cách dòng */
+    }
+    .stepper__label {
+        font-size: 14px;
+        /* Chữ các bước nhỏ lại */
+    }
+    .main {
+        min-width: 0;
+        /* Cho phần nội dung co lại, không tràn ngang */
+        padding: 32px 20px;
+        /* Bớt đệm */
+    }
+    .card {
+        padding: 24px;
+        /* Card bớt đệm */
+    }
+}
+
+
+/* Tablet đứng: khung lịch và khung giờ xếp trên dưới */
+
+@media (max-width: 900px) {
+    .booking-panels {
+        grid-template-columns: minmax(0, 1fr);
+        /* Còn 1 cột */
+    }
+}
+
+
+/* ========== MOBILE: từ 767px trở xuống ========== */
+
+@media (max-width: 767px) {
+    .app-shell {
+        flex-direction: column;
+        /* Sidebar lên trên, nội dung xuống dưới */
+    }
+    .sidebar {
+        width: 100%;
+        /* Rộng hết màn hình */
+        padding: 16px;
+        /* Đệm nhỏ */
+    }
+    .sidebar__subtitle,
+    .sidebar__footer {
+        display: none;
+        /* Ẩn bớt cho gọn (không còn .stepper ở đây) */
+    }
+    .sidebar__brand {
+        margin-bottom: 8px;
+        /* Sát tiêu đề hơn */
+    }
+    .sidebar__title {
+        margin-bottom: 0;
+        /* Bỏ khoảng trống dưới */
+        font-size: 22px;
+        /* Chữ nhỏ */
+    }
+    .main {
+        padding: 20px 12px;
+        /* Sát mép hơn */
+    }
+    .card {
+        padding: 16px;
+        /* Đệm nhỏ */
+    }
+    .page-title {
+        font-size: 28px;
+        /* Tiêu đề trang nhỏ lại */
+        line-height: 1.3;
+    }
+    .schedule-form .form__row {
+        grid-template-columns: minmax(0, 1fr);
+        /* Ô nhập xếp 1 cột */
+    }
+    .panel {
+        padding: 12px;
+        /* Khung lịch bớt đệm */
+    }
+    .selection-bar {
+        flex-direction: column;
+        /* "Đã chọn" và chuyên khoa xếp trên dưới */
+        align-items: flex-start;
+        gap: 4px;
+    }
+    .field__input {
+        font-size: 16px;
+        /* Từ 16px thì iPhone không tự phóng to khi bấm vào ô */
+    }
+}
+
+
+/* ========== MOBILE: thanh tiến trình nằm ngang ========== */
+
+@media (max-width: 767px) {
+    .stepper {
+        display: grid;
+        /* Chia cột */
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        /* 4 bước bằng nhau */
+        margin-top: 16px;
+        /* Cách tiêu đề */
+    }
+    .stepper__item {
+        flex-direction: column;
+        /* Số ở trên, chữ ở dưới */
+        gap: 6px;
+        padding-bottom: 0;
+        text-align: center;
+    }
+    .stepper__label {
+        padding: 0 2px;
+        /* Chữ không dính nhau */
+        font-size: 12px;
+        line-height: 1.3;
+    }
+    .stepper__item:not(:last-child)::after {
+        top: 18px;
+        /* Đường nối ngang giữa 2 vòng tròn */
+        left: calc(50% + 22px);
+        width: calc(100% - 44px);
+        height: 0;
+        border-left: 0;
+        /* Bỏ đường dọc */
+        border-top: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .stepper__item--active .stepper__number {
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35);
+        /* Vòng sáng: bạn đang ở đây */
+    }
+    .stepper__item--active .stepper__label {
+        font-weight: 700;
+        /* Chữ bước hiện tại in đậm */
+    }
+}

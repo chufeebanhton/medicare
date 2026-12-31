@@ -18,14 +18,16 @@ export async function loginController(
 
   const loginResult = await login(input);
   const user = loginResult.user;
-
+  const cookie: string[] = [
+    `session=${loginResult.token}; HttpOnly; SameSite=Lax; Path=/api; Max-Age=604800`,
+    "logged_in=1; SameSite=Lax; Path=/; Max-Age=604800",
+  ];
   const responseResult: HttpResponse<LoginUser> = {
     statusCode: 200,
     message: "Login Successfully",
     data: user,
     header: {
-      session: `session=${loginResult.token}; HttpOnly; SameSite=Lax; Path=/api; Max-Age=604800`,
-      loggedIn: "logged_in=1; SameSite=Lax; Path=/; Max-Age=604800",
+      "Set-Cookie": cookie,
     },
   };
 

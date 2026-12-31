@@ -1,7 +1,7 @@
 info:
-  name: POST login - doctor's phone -> 401
+  name: login - broken JSON -> 400
   type: http
-  seq: 4
+  seq: 7
 
 http:
   method: POST
@@ -10,19 +10,17 @@ http:
     type: json
     data: |-
       {
-        "identifier": "0990000001",
+        "identifier": "0912000001",
         "password": "Medicare@123"
-      }
   auth: inherit
 
 runtime:
   scripts:
     - type: tests
       code: |-
-        test("returns 401 and no cookie", function () {
-          expect(res.getStatus()).to.equal(401);
-          expect(res.getBody().error.code).to.equal("INVALID_CREDENTIALS");
-          expect(res.getHeader("set-cookie")).to.be.undefined;
+        test("returns 400 for broken JSON", function () {
+          expect(res.getStatus()).to.equal(400);
+          expect(res.getBody().error.code).to.equal("INVALID_JSON_FORMAT");
         });
 
 settings:
