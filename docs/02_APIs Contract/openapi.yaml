@@ -317,7 +317,6 @@ paths:
       summary: Lấy khung giờ khám của một lịch làm việc
       description: Gọi khi người dùng chọn một ngày. scheduleId lấy từ /schedule/workingdays.
       parameters:
-        - { name: doctorId, in: query, required: true, schema: { type: integer, minimum: 1 }, example: 12 }
         - { name: scheduleId, in: query, required: true, schema: { type: integer, minimum: 1 }, example: 103 }
       responses:
         "200":
