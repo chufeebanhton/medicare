@@ -25,6 +25,7 @@ export async function findDoctors(
   const name = params.name;
   const specialtyId = params.specialtyId;
   const hospitalId = params.hospitalId;
+  const sort = params.sort;
   const date = new Date();
   const currDate = vietnamDate(date);
   const currTime = vietnamHour(date);
@@ -57,7 +58,12 @@ export async function findDoctors(
     JOIN hospitals h ON h.id = d.hospital_id `;
     
   let whereQuery: string = `WHERE d.status = 'ACTIVE' `;
-  const orderByQuery: string = `ORDER BY nearestSlot IS NULL, nearestSlot, u.full_name, d.id `;
+  const orderByQueries = {
+    default: `ORDER BY nearestSlot IS NULL, nearestSlot, u.full_name, d.id `,
+    price_asc: `ORDER BY d.consultation_fee ASC, nearestSlot IS NULL, nearestSlot, u.full_name, d.id `,
+    price_desc: `ORDER BY d.consultation_fee DESC, nearestSlot IS NULL, nearestSlot, u.full_name, d.id `,
+  } as const;
+  const orderByQuery = orderByQueries[sort];
   const limitOffsetQuery: string = `LIMIT ? OFFSET ? `;
 
   const values: unknown[] = [currDate, currDate, currTime];
