@@ -24,6 +24,7 @@ export async function findDoctors(
   const limit = params.limit;
   const name = params.name;
   const specialtyId = params.specialtyId;
+  const hospitalId = params.hospitalId;
   const date = new Date();
   const currDate = vietnamDate(date);
   const currTime = vietnamHour(date);
@@ -70,6 +71,10 @@ export async function findDoctors(
     whereQuery += "AND u.full_name LIKE ? ";
     const safeName = name.replace(/[\\%_]/g, "\\$&");
     whereValues.push(`%${safeName}%`);
+  }
+  if (hospitalId !== undefined) {
+    whereQuery += "AND d.hospital_id = ? ";
+    whereValues.push(hospitalId);
   }
 
   const doctorsQuery =

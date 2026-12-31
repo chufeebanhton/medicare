@@ -3,6 +3,7 @@ export interface DoctorQueryParam {
   limit: number;
   name: string | undefined;
   specialtyId: number | undefined;
+  hospitalId: number | undefined;
 }
 
 export interface DoctorDataRow {
