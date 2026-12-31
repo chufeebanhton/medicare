@@ -169,15 +169,16 @@ paths:
   /doctors:
     get: 
       summary: Lấy danh sách bác sĩ
-        - Query rỗng trả toàn bộ mặc định limit 10
-        - Query = name = tìm kiếm theo tên
-        - Query page & limit = pagination
-        - Query specialtyId = tìm kiếm theo chuyên khoa
-        -  
+      description: |
+        Lấy danh sách bác sĩ, có thể phân trang và lọc theo tên, chuyên khoa hoặc cơ sở y tế.
+        Khi bỏ bộ lọc, endpoint trả danh sách bác sĩ theo page và limit mặc định.
       security: []                                         # bỏ dòng này nếu cần đăng nhập
       parameters:
         - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
         - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+        - { name: name, in: query, description: Lọc bác sĩ theo tên, schema: { type: string } }
+        - { name: specialtyId, in: query, description: Lọc bác sĩ theo chuyên khoa, schema: { type: integer, minimum: 1 } }
+        - { name: hospitalId, in: query, description: Lọc bác sĩ theo cơ sở y tế, schema: { type: integer, minimum: 1 } }
 
       responses:
         "200":
@@ -201,7 +202,7 @@ paths:
                           limit: { type: integer, example: 10 }
                           total: { type: integer, example: 25 }
         "400":
-          description: page hoặc limit không hợp lệ
+          description: page, limit, specialtyId hoặc hospitalId không hợp lệ
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }

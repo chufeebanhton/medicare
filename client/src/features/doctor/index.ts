@@ -1,5 +1,7 @@
 import { getSpecialties, type Specialty } from "./apis/specialties";
+import { getHospitals } from "./apis/hospitalAPI";
 import type { DoctorElements } from "./doctorElement";
+import { renderHospitalOptions } from "./components/hospitals";
 import { renderSpecialtyChips } from "./components/specialties";
 import { loadDoctors } from "./services/loadDoctors";
 import { createDoctorPageState } from "./state/doctorPageState";
@@ -37,6 +39,12 @@ export const initializeDoctor = (elements: DoctorElements): void => {
         .catch((error) => {
             console.error("Không thể tải danh sách chuyên khoa:", error);
             setDoctorStatus(elements, "Không thể tải danh sách chuyên khoa.", true);
+        });
+
+    getHospitals()
+        .then((hospitals) => renderHospitalOptions(elements.hospitalSelect, hospitals))
+        .catch((error) => {
+            console.error("Không thể tải danh sách cơ sở y tế:", error);
         });
 
     bindDoctorSearch(elements.searchInput, (name) => {
