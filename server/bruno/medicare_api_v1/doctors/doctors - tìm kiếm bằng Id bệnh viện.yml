@@ -5,10 +5,13 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/doctors?limit=101"
+  url: "{{baseUrl}}/doctors?limit=1&hospitalId=1"
   params:
     - name: limit
-      value: "101"
+      value: "1"
+      type: query
+    - name: hospitalId
+      value: "1"
       type: query
     - name: page
       value: "999"
