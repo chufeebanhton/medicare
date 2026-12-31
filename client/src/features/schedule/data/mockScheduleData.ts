@@ -1,35 +1,4 @@
-import type { Schedule, ScheduleDate, Slot, WorkingDayStatus } from "../types/schedule";
-import { toDate, toDateText } from "../utils/scheduleDate";
-
-const makeStatus = (date: Date, offset: number): WorkingDayStatus => {
-    if (date.getDay() === 0) return "OFF";
-    if (offset > 0 && offset % 6 === 0) return "FULL";
-    return "AVAILABLE";
-};
-
-export const createMockWorkingDays = (
-    doctorId: number,
-    startDate: string,
-    endDate: string,
-): ScheduleDate[] => {
-    const days: ScheduleDate[] = [];
-    const date = toDate(startDate);
-    const end = toDate(endDate);
-    let offset = 0;
-
-    while (date <= end) {
-        const status = makeStatus(date, offset);
-        days.push({
-            date: toDateText(date),
-            status,
-            scheduleId: status === "OFF" ? null : doctorId * 1000 + offset + 1,
-        });
-        date.setDate(date.getDate() + 1);
-        offset += 1;
-    }
-
-    return days;
-};
+import type { Schedule, Slot, WorkingDayStatus } from "../types/schedule";
 
 const mockTimes: [string, string, boolean][] = [
     ["08:00", "08:30", true],

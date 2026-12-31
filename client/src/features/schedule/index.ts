@@ -17,7 +17,6 @@ export const InitializeSchedule = (elements: ScheduleElements): void => {
     const queryDoctorId = Number(new URLSearchParams(window.location.search).get("doctorId"));
     const doctorId = Number.isInteger(queryDoctorId) && queryDoctorId > 0 ? queryDoctorId : doctor?.id ?? 0;
     const today = getTodayInVietnam();
-    const startDate = toDateText(toDate(today));
     const maxDate = toDateText(addMonthsClamped(toDate(today), MAX_MONTHS));
 
     let selectedDate = today;
@@ -101,6 +100,7 @@ export const InitializeSchedule = (elements: ScheduleElements): void => {
             }
 
             const response = await getScheduleSlots(doctorId, workingDay.scheduleId, workingDays);
+            console.log(response);
             if (currentRequest !== requestNumber) return;
             slots = response.data.slots;
             renderSlots(elements.slotGrid, slots, selectedSlotId, onSelectSlot);
@@ -114,13 +114,12 @@ export const InitializeSchedule = (elements: ScheduleElements): void => {
         }
     };
 
-    // Tải trạng thái các ngày trong khoảng 3 tháng để vẽ lịch.
-    // Dữ liệu hiện là mock theo /schedule/workingdays; giữ nguyên response contract
-    // khi thay bằng fetch để phần calendar không cần đổi.
+    // Tải trạng thái các ngày từ API thật để vẽ lịch.
     const loadWorkingDays = async (): Promise<void> => {
         elements.calendarNote.textContent = "Đang tải ngày có lịch làm việc...";
         try {
-            const response = await getWorkingDays(doctorId, startDate, maxDate);
+            const response = await getWorkingDays(doctorId);
+            console.log(response);
             workingDays = response.data;
             elements.remaining.textContent = `Còn ${workingDays.filter((day) => day.status !== "OFF").length} ngày có lịch trong 3 tháng tới`;
             elements.calendarNote.textContent = `Chỉ chọn được từ hôm nay (${formatDate(today)}) đến ${formatDate(maxDate)}.`;
