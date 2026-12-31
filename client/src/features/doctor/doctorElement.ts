@@ -2,6 +2,7 @@
 export interface DoctorElements {
     searchInput: HTMLInputElement;
     hospitalSelect: HTMLSelectElement;
+    sortSelect: HTMLSelectElement;
     doctorGrid: HTMLDivElement;
     statusMessage: HTMLParagraphElement;
     retryButton: HTMLButtonElement;
@@ -24,6 +25,7 @@ const requireElement = <T extends Element>(selector: string): T => {
 export const getDoctorElements = (): DoctorElements => ({
     searchInput: requireElement<HTMLInputElement>("#doctor_search"),
     hospitalSelect: requireElement<HTMLSelectElement>("#doctor_hospital"),
+    sortSelect: requireElement<HTMLSelectElement>("#doctor_sort"),
     doctorGrid: requireElement<HTMLDivElement>("#doctor_grid"),
     statusMessage: requireElement<HTMLParagraphElement>("#doctor_status"),
     retryButton: requireElement<HTMLButtonElement>("#doctor_retry"),

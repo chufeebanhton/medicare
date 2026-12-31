@@ -19,6 +19,7 @@ export const loadDoctors = async (
             state.name,
             state.hospitalId,
             state.specialtyId,
+            state.sort,
         );
         state.doctors = response.data;
         state.total = response.meta.total;

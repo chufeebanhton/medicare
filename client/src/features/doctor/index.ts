@@ -8,10 +8,12 @@ import { createDoctorPageState } from "./state/doctorPageState";
 import { getSelectedDoctor } from "./state/selectedDoctor";
 import { setDoctorStatus } from "./utils/doctorStatus";
 import { bindDoctorSearch } from "./utils/doctorSearch";
+import { bindDoctorSort } from "./utils/doctorSort";
 import {
     getDoctorNameFromUrl,
     getDoctorHospitalIdFromUrl,
     getDoctorSpecialtyIdFromUrl,
+    getDoctorSortFromUrl,
     getDoctorPageFromUrl,
     updateDoctorPageUrl,
     updateDoctorSearchUrl,
@@ -25,8 +27,10 @@ export const initializeDoctor = (elements: DoctorElements): void => {
         initialName,
         getDoctorHospitalIdFromUrl(),
         getDoctorSpecialtyIdFromUrl(),
+        getDoctorSortFromUrl(),
     );
     elements.searchInput.value = initialName;
+    elements.sortSelect.value = state.sort;
     const selectedDoctor = getSelectedDoctor();
     const selectedDoctorIdFromUrl = Number(new URLSearchParams(window.location.search).get("doctorId"));
     state.selectedDoctorId = Number.isInteger(selectedDoctorIdFromUrl) && selectedDoctorIdFromUrl > 0
@@ -49,7 +53,13 @@ export const initializeDoctor = (elements: DoctorElements): void => {
                     if (specialtyId === state.specialtyId) return;
                     state.specialtyId = specialtyId;
                     state.page = 1;
-                    updateDoctorSearchUrl(state.page, state.name, state.hospitalId, state.specialtyId);
+                    updateDoctorSearchUrl(
+                        state.page,
+                        state.name,
+                        state.hospitalId,
+                        state.specialtyId,
+                        state.sort,
+                    );
                     void loadDoctors(elements, state);
                 },
             );
@@ -72,7 +82,15 @@ export const initializeDoctor = (elements: DoctorElements): void => {
         if (name === state.name) return;
         state.name = name;
         state.page = 1;
-        updateDoctorSearchUrl(state.page, state.name, state.hospitalId, state.specialtyId);
+        updateDoctorSearchUrl(state.page, state.name, state.hospitalId, state.specialtyId, state.sort);
+        void loadDoctors(elements, state);
+    });
+
+    bindDoctorSort(elements.sortSelect, (sort) => {
+        if (sort === state.sort) return;
+        state.sort = sort;
+        state.page = 1;
+        updateDoctorSearchUrl(state.page, state.name, state.hospitalId, state.specialtyId, state.sort);
         void loadDoctors(elements, state);
     });
 
@@ -80,7 +98,7 @@ export const initializeDoctor = (elements: DoctorElements): void => {
         const value = elements.hospitalSelect.value;
         state.hospitalId = value ? Number(value) : null;
         state.page = 1;
-        updateDoctorSearchUrl(state.page, state.name, state.hospitalId, state.specialtyId);
+        updateDoctorSearchUrl(state.page, state.name, state.hospitalId, state.specialtyId, state.sort);
         void loadDoctors(elements, state);
     });
 
@@ -117,8 +135,10 @@ export const initializeDoctor = (elements: DoctorElements): void => {
         state.name = getDoctorNameFromUrl();
         state.hospitalId = getDoctorHospitalIdFromUrl();
         state.specialtyId = getDoctorSpecialtyIdFromUrl();
+        state.sort = getDoctorSortFromUrl();
         elements.searchInput.value = state.name;
         elements.hospitalSelect.value = state.hospitalId === null ? "" : String(state.hospitalId);
+        elements.sortSelect.value = state.sort;
         setActiveSpecialtyChip(elements.specialtyChipsContainer, state.specialtyId);
         void loadDoctors(elements, state);
     });
