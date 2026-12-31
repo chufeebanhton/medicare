@@ -1,17 +1,10 @@
-const specialtiesRender = async (): Promise<void> => {
-    
-}
-type Specialty = {
-    id: number;
-    specialtyName: string;
-    totalDoctors: number;
-};
+import type { Specialty } from "../apis/specialties";
 
-export function renderSpecialtyChips(
+export const renderSpecialtyChips = (
     container: HTMLElement,
     specialties: Specialty[],
-    activeId = "" // "" là "Tất cả"
-) {
+    activeId = "", // "" là "Tất cả"
+): void => {
     const items = [
         { id: "", label: "Tất cả" },
         ...specialties.map((s) => ({ id: String(s.id), label: s.specialtyName })),
@@ -27,4 +20,4 @@ export function renderSpecialtyChips(
     });
 
     container.replaceChildren(...buttons);
-}
+};
