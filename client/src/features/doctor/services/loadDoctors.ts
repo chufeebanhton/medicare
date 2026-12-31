@@ -13,7 +13,13 @@ export const loadDoctors = async (
     elements.retryButton.hidden = true;
 
     try {
-        const response = await getDoctors(state.page, DOCTORS_PER_PAGE, state.name);
+        const response = await getDoctors(
+            state.page,
+            DOCTORS_PER_PAGE,
+            state.name,
+            state.hospitalId,
+            state.specialtyId,
+        );
         state.doctors = response.data;
         state.total = response.meta.total;
         renderDoctors(elements, state);
