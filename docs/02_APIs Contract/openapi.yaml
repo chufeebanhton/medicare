@@ -83,6 +83,15 @@ components:
             specialty: { type: string, example: "Nội chấn thương" }
             at: { type: string, format: date, example: "Dập lá lách" } 
 
+    Hospital: 
+      type: object
+      required: [id, name, address, description]
+      properties:
+        id: { type: integer, example: 1 }
+        name: { type: string, example: "Bệnh viện MediCare Quận 1" }
+        address: { type: string, example: "12 Nguyễn Huệ, Quận 1, TP.HCM" }
+        description: { type: string, example: "Cơ sở trung tâm, đa khoa" }
+
     Slot:
       type: object
       required: [timeSlotId, startTime, endTime, isAvailable]
@@ -340,6 +349,28 @@ paths:
               schema: { $ref: "#/components/schemas/Error" }
         "404":
           description: Không tìm thấy bác sĩ hoặc bác sĩ không làm việc ngày này
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  /hospitals:
+    get:
+      summary: Lấy tất cả bệnh viện hoặc truyền tham số value để tìm tên theo tên bệnh viện, theo địa chỉ hoặc thành phố
+      parameters:
+        - { name: value, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: Danh sách các bệnh viện trả về mảng, nếu không trả về mảng rỗng
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/BaseResponse"
+                  - type: object
+                    properties:
+                      data: { $ref: "#components/schemas/Hospital" }
+        "404":
+          description: query sai định dạng
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
