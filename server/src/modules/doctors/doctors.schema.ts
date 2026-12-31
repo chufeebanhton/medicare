@@ -43,6 +43,7 @@ export function parseDoctorQueryParam(
   const limitParam = param.get("limit");
   const nameParam = param.get("name");
   const specialtyIdParam = param.get("specialtyId");
+  const hospitalIdParam = param.get("hospitalId");
 
   const page: number =
     parseDoctorQueryNumber(pageParam, 1, Number.MAX_SAFE_INTEGER) ??
@@ -55,12 +56,18 @@ export function parseDoctorQueryParam(
     1,
     Number.MAX_SAFE_INTEGER,
   );
+  const hospitalId: number | undefined = parseDoctorQueryNumber(
+    hospitalIdParam,
+    1,
+    Number.MAX_SAFE_INTEGER
+  )
 
   const result: DoctorQueryParam = {
     page,
     limit,
     name,
     specialtyId,
+    hospitalId
   };
 
   return result;
