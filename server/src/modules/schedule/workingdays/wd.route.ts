@@ -5,10 +5,11 @@ export function createWdRouter(): RouteDefinition[] {
   return [
     {
       method: "GET",
-      path: "/workingdays?doctorId=Id",
-      handler: (_body, _req, _params: unknown) => {
-          console.log(_params)
-        return wdController()
+      path: "/workingdays",
+      handler: (_body, _req, _params, _authContext, query?: URLSearchParams) => {
+        const doctorId = query?.get("doctorId");
+
+        return wdController(parseInt(doctorId!));
       },
       authRequired: false,
     },
