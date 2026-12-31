@@ -1,5 +1,6 @@
 // File này chỉ phụ trách tìm và gom các phần tử HTML của trang Doctor.
 export interface DoctorElements {
+    searchInput: HTMLInputElement;
     doctorGrid: HTMLDivElement;
     statusMessage: HTMLParagraphElement;
     retryButton: HTMLButtonElement;
@@ -20,6 +21,7 @@ const requireElement = <T extends Element>(selector: string): T => {
 };
 
 export const getDoctorElements = (): DoctorElements => ({
+    searchInput: requireElement<HTMLInputElement>("#doctor_search"),
     doctorGrid: requireElement<HTMLDivElement>("#doctor_grid"),
     statusMessage: requireElement<HTMLParagraphElement>("#doctor_status"),
     retryButton: requireElement<HTMLButtonElement>("#doctor_retry"),

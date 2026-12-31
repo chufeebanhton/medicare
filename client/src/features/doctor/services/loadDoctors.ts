@@ -13,9 +13,9 @@ export const loadDoctors = async (
     elements.retryButton.hidden = true;
 
     try {
-        const response = await getDoctors(state.page, DOCTORS_PER_PAGE);
-        state.doctors = response!.data;
-        state.total = response?.meta!.total!;
+        const response = await getDoctors(state.page, DOCTORS_PER_PAGE, state.name);
+        state.doctors = response.data;
+        state.total = response.meta.total;
         renderDoctors(elements, state);
         updateDoctorPagination(elements, state);
     } catch (error) {

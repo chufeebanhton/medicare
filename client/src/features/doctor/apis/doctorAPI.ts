@@ -28,24 +28,31 @@ export class DoctorApiError extends Error {
     }
 }
 
-// Mô phỏng GET api/doctor/?page=...&limit=...
-export async function getDoctors(page:number = 1, limit: number = 4): Promise<DoctorListResponse | undefined> {
-    /** @todo_Viết_fetch_ở_đây */
-    let payload;
-    try {
-        const response = await fetch(`/api/v1/doctors?page=${page}&limit=${limit}`, 
-            {
-                headers: {
-                    "Content-Type": "application/json",
-                }
-            }
-        );
-        payload = await response.json();
-        return {
-            data: payload.data,
-            meta: payload.meta
-        }
-    } catch (error) {
-        console.error(error);
+// Fetch danh sách bác sĩ, có thể lọc theo tên qua query param `name`.
+export async function getDoctors(
+    page = 1,
+    limit = 4,
+    name = "",
+): Promise<DoctorListResponse> {
+    const query = new URLSearchParams({ page: String(page), limit: String(limit) });
+    const keyword = name.trim();
+    if (keyword) query.set("name", keyword);
+
+    const response = await fetch(`/api/v1/doctors?${query.toString()}`, {
+        headers: { Accept: "application/json" },
+    });
+
+    const payload = await response.json().catch(() => null) as Partial<DoctorListResponse> & {
+        message?: string;
+    } | null;
+
+    if (!response.ok) {
+        throw new DoctorApiError(payload?.message ?? "Không thể tải danh sách bác sĩ.", response.status);
     }
+
+    if (!payload || !Array.isArray(payload.data) || !payload.meta) {
+        throw new DoctorApiError("Dữ liệu danh sách bác sĩ không hợp lệ.", response.status);
+    }
+
+    return { data: payload.data, meta: payload.meta };
 }
