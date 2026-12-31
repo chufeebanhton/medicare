@@ -2,7 +2,7 @@ import { getDoctors, DoctorApiError, type Doctor } from "./doctorAPI";
 import type { DoctorElements } from "./doctorElement";
 
 const PAGE_SIZE = 4;
-const SELECTED_DOCTOR_KEY = "selected_doctor";
+let SELECTED_DOCTOR_KEY = "selected_doctor";
 
 interface DoctorPageState {
     doctors: Doctor[];
@@ -41,28 +41,31 @@ const createDoctorCard = (
     selectedDoctorId: number | null,
     selectedDoctor: (doctor: Doctor) => void,
 ): HTMLElement => {
-    const isSelected = selectedDoctorId === doctor.doctorId; // Card này có đang được chọn không
+    const isSelected = selectedDoctorId === doctor.id; // Card này có đang được chọn không
     const card = document.createElement("article"); // Tạo thẻ <article> làm card
+    card.setAttribute("id", doctor.id.toString());
     card.className = "doctor-card"; // Gắn class để CSS trang trí
     card.classList.toggle("doctor-card--selected", isSelected); // Đang chọn thì thêm viền đậm
     card.tabIndex = 0; // Cho phép dùng phím Tab để tới card
     card.setAttribute("role", "button"); // Báo cho trình đọc màn hình đây là nút bấm
     card.setAttribute("aria-pressed", String(isSelected)); // Báo trạng thái đã chọn hay chưa
 
-    const avatar = createText("div", "doctor-card__avatar", getInitials(doctor.name)); // Ô chữ viết tắt
+    const avatar = createText("div", "doctor-card__avatar", getInitials(doctor.fullName)); // Ô chữ viết tắt
     avatar.setAttribute("aria-hidden", "true"); // Chỉ để trang trí, không cần đọc
 
-    const slotText = doctor.nearestAvailableSlot // Còn giờ trống hay không
-        ? `Lịch trống gần nhất: Hôm nay, ${doctor.nearestAvailableSlot.startTime}` // Còn
-        : "Hôm nay đã hết lịch"; // Hết
+    const date = doctor.nearestSlot.slice(0, 4);      // "2027"
+    const time = doctor.nearestSlot.slice(11, 19);    // "08:00:00"
 
+    const slotText = date // Còn giờ trống hay không
+        ? `Lịch trống gần nhất: Hôm nay, ${time}` // Còn
+        : "Hôm nay đã hết lịch"; // Hết
     // Mỗi dòng chữ gồm: [thẻ, class, nội dung]
     const lines: [string, string, string][] = [
-        ["h3", "doctor-card__name", `BS. ${doctor.name}`], // Tên
-        ["p", "doctor-card__meta", `${doctor.degree} · ${doctor.experienceYears} năm kinh nghiệm`], // Học vị
+        ["h3", "doctor-card__name", `BS. ${doctor.fullName}`], // Tên
+        ["p", "doctor-card__meta", `${doctor.degree} · ${new Date().getFullYear() - doctor.practicingSince} năm kinh nghiệm`], // Học vị
         ["p", "doctor-card__specialty", doctor.specialty], // Chuyên khoa
         ["p", "doctor-card__slot", slotText], // Lịch trống
-        ["p", "doctor-card__price", `${formatMoney(doctor.price)} / lượt khám`], // Giá
+        ["p", "doctor-card__price", `${formatMoney(doctor.consultationFee)} / lượt khám`], // Giá
         ["p", "doctor-card__duration", "(30 phút)"], // Thời gian khám
     ];
 
@@ -109,10 +112,10 @@ const renderDoctors = (elements: DoctorElements, state: DoctorPageState): void =
     // map: biến mỗi bác sĩ (dữ liệu) thành một card (HTML)
     const cards = state.doctors.map((doctor) =>
         createDoctorCard(doctor, state.selectedDoctorId, (selectedDoctor) => { // Chạy khi bấm vào card
-            state.selectedDoctorId = selectedDoctor.doctorId; // Nhớ id bác sĩ đã chọn
+            state.selectedDoctorId = selectedDoctor.id; // Nhớ id bác sĩ đã chọn
             window.localStorage.setItem(SELECTED_DOCTOR_KEY, JSON.stringify(selectedDoctor)); // Lưu lại cho bước sau
             renderDoctors(elements, state); // Vẽ lại để đổi viền card
-            elements.selectedDoctorName.textContent = `BS. ${selectedDoctor.name}`; // Hiện tên ở thanh "Đã chọn"
+            elements.selectedDoctorName.textContent = `BS. ${selectedDoctor.fullName}`; // Hiện tên ở thanh "Đã chọn"
             elements.selectedDoctorNote.textContent = selectedDoctor.specialty; // Hiện chuyên khoa
             elements.nextButton.disabled = false; // Mở nút "Tiếp tục"
         }),
@@ -127,8 +130,11 @@ const loadDoctors = async (elements: DoctorElements, state: DoctorPageState): Pr
 
     try {
         const response = await getDoctors(state.page, PAGE_SIZE);
-        state.doctors = response.data;
-        state.total = response.pagination.total;
+        // lấy data owr ddauy
+        state.doctors = response!.data;
+
+
+        state.total = response?.meta!.total!;
         renderDoctors(elements, state);
         updatePagination(elements, state);
     } catch (error) {
