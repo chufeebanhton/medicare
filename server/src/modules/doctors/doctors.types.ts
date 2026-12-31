@@ -1,9 +1,12 @@
+export type DoctorSort = "default" | "price_asc" | "price_desc";
+
 export interface DoctorQueryParam {
   page: number;
   limit: number;
   name: string | undefined;
   specialtyId: number | undefined;
   hospitalId: number | undefined;
+  sort: DoctorSort;
 }
 
 export interface DoctorDataRow {
