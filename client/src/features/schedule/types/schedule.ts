@@ -26,12 +26,6 @@ export interface BaseResponse<T> {
     meta: { timestamp: string };
 }
 
-export interface StoredDoctor {
-    id: number;
-    fullName: string;
-    specialty: string;
-}
-
 export class ScheduleApiError extends Error {
     constructor(readonly status: number, message = `Schedule API error ${status}`) {
         super(message);
