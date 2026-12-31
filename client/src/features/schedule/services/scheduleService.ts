@@ -1,4 +1,4 @@
-import { createMockSchedule, createMockWorkingDays } from "../data/mockScheduleData";
+import { createMockSchedule } from "../data/mockScheduleData";
 import type { BaseResponse, Schedule, ScheduleDate } from "../types/schedule";
 import { ScheduleApiError } from "../types/schedule";
 
@@ -12,20 +12,35 @@ const makeResponse = <T>(message: string, data: T): BaseResponse<T> => ({
 const simulateLatency = (): Promise<void> =>
     new Promise((resolve) => window.setTimeout(resolve, 180));
 
-// Mock cho GET /schedule/workingdays?doctorId=...
-// Khi backend sẵn sàng: thay phần tạo dữ liệu bằng fetch, kiểm tra response.ok,
-// rồi trả body.data trong BaseResponse<ScheduleDate[]>.
+// Lấy ngày làm việc thật từ backend; API trả BaseResponse với data là mảng ScheduleDate.
 export const getWorkingDays = async (
     doctorId: number,
-    startDate: string,
-    endDate: string,
 ): Promise<BaseResponse<ScheduleDate[]>> => {
-    await simulateLatency();
     if (!Number.isInteger(doctorId) || doctorId < 1) {
-        throw new ScheduleApiError(404, "Không tìm thấy bác sĩ.");
+        throw new ScheduleApiError(400, "doctorId không hợp lệ.");
     }
 
-    return makeResponse("Danh sách ngày làm việc", createMockWorkingDays(doctorId, startDate, endDate));
+    const response = await fetch(
+        `/api/v1/schedule/workingdays?doctorId=${encodeURIComponent(String(doctorId))}`,
+        { headers: { Accept: "application/json" } },
+    );
+
+    let body: BaseResponse<ScheduleDate[]> & { error?: { code?: string } };
+    try {
+        body = await response.json() as BaseResponse<ScheduleDate[]> & { error?: { code?: string } };
+    } catch {
+        throw new ScheduleApiError(response.status, "Server trả về dữ liệu không hợp lệ.");
+    }
+
+    if (!response.ok) {
+        throw new ScheduleApiError(response.status, body.message || "Không tải được ngày làm việc.");
+    }
+
+    if (!Array.isArray(body.data)) {
+        throw new ScheduleApiError(response.status, "Response ngày làm việc không đúng định dạng.");
+    }
+
+    return body;
 };
 
 // Mock cho GET /schedule/slots?doctorId=...&scheduleId=...

@@ -17,17 +17,30 @@ interface CalendarOptions {
     onSelectDate: (date: string) => void;
 }
 
+// Demo handler cho từng nút ngày: alert scheduleId của ngày đó rồi tiếp tục
+// gọi callback chọn ngày. Sau này có thể thay alert bằng lời gọi service/API.
+const handleCalendarDayClick = (
+    date: string,
+    scheduleId: number | null,
+    onSelectDate: (date: string) => void,
+): void => {
+    window.alert(String(scheduleId));
+    onSelectDate(date);
+};
+
 export const renderCalendar = (elements: CalendarElements, options: CalendarOptions): void => {
     const year = options.showMonth.getFullYear();
     const month = options.showMonth.getMonth();
     const emptyCount = new Date(year, month, 1).getDay();
     const dayCount = new Date(year, month + 1, 0).getDate();
-    const statusByDate = new Map(options.workingDays.map((day) => [day.date, day.status]));
+    const workingDayByDate = new Map(options.workingDays.map((day) => [day.date, day]));
     const emptyCells = Array.from({ length: emptyCount }, () => document.createElement("span"));
 
     const dayButtons = Array.from({ length: dayCount }, (_, index) => {
         const dateText = toDateText(new Date(year, month, index + 1));
-        const status = statusByDate.get(dateText);
+        const workingDay = workingDayByDate.get(dateText);
+        const status = workingDay?.status;
+        const scheduleId = workingDay?.scheduleId ?? null;
         const button = document.createElement("button");
         button.type = "button";
         button.className = "calendar__day";
@@ -36,7 +49,9 @@ export const renderCalendar = (elements: CalendarElements, options: CalendarOpti
         button.classList.toggle("calendar__day--disable", button.disabled);
         button.classList.toggle("calendar__day--selected", dateText === options.selectedDate);
         button.dataset.scheduleStatus = status ?? "OFF";
-        button.addEventListener("click", () => options.onSelectDate(dateText));
+        button.addEventListener("click", () => {
+            handleCalendarDayClick(dateText, scheduleId, options.onSelectDate);
+        });
         return button;
     });
 
