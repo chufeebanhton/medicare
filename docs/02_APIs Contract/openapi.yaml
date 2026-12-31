@@ -170,7 +170,8 @@ paths:
     get: 
       summary: Lấy danh sách bác sĩ
       description: |
-        Lấy danh sách bác sĩ, có thể phân trang và lọc theo tên, chuyên khoa hoặc cơ sở y tế.
+        Lấy danh sách bác sĩ, có thể phân trang, lọc theo tên, chuyên khoa hoặc cơ sở y tế,
+        và sắp xếp theo phí khám trước khi phân trang.
         Khi bỏ bộ lọc, endpoint trả danh sách bác sĩ theo page và limit mặc định.
       security: []                                         # bỏ dòng này nếu cần đăng nhập
       parameters:
@@ -179,6 +180,13 @@ paths:
         - { name: name, in: query, description: Lọc bác sĩ theo tên, schema: { type: string } }
         - { name: specialtyId, in: query, description: Lọc bác sĩ theo chuyên khoa, schema: { type: integer, minimum: 1 } }
         - { name: hospitalId, in: query, description: Lọc bác sĩ theo cơ sở y tế, schema: { type: integer, minimum: 1 } }
+        - name: sort
+          in: query
+          description: Sắp xếp theo phí khám; áp dụng sau lọc và trước phân trang.
+          schema:
+            type: string
+            enum: [default, price_asc, price_desc]
+            default: default
 
       responses:
         "200":
@@ -202,7 +210,7 @@ paths:
                           limit: { type: integer, example: 10 }
                           total: { type: integer, example: 25 }
         "400":
-          description: page, limit, specialtyId hoặc hospitalId không hợp lệ
+          description: page, limit, specialtyId, hospitalId hoặc sort không hợp lệ
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
