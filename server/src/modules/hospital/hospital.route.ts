@@ -7,8 +7,7 @@ export function createHpRouter(): RouteDefinition[] {
       method: "GET",
       path: "/",
       handler: (_body, _req, _params, _authContext, query?: URLSearchParams) => {
-        const value = query?.get("value");
-
+        const value = query?.get("value") ?? undefined;
         return hospitalController(value!);
       },
       authRequired: false,

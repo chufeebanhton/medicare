@@ -1,6 +1,6 @@
-export type workingDate = {
-    id: number,
-    name: string,
-    address: string,
-    description: string
-}
+export type Hospital = {
+    id: number;
+    name: string;
+    address: string;
+    description: string;
+};

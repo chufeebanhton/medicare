@@ -1,5 +1,4 @@
-// doctorId lấy từ query string nên đầu vào ban đầu là chuỗi hoặc null/undefined.
-// Hợp đồng yêu cầu số nguyên dương; hàm chỉ kiểm tra và trả về true/false.
-export function queryValidate(value: unknown): boolean {
-    
+// Hợp đồng cho phép value vắng mặt; nếu có thì query param phải là chuỗi.
+export function queryValidate(value: unknown): value is string | undefined {
+    return value === undefined || typeof value === "string";
 }

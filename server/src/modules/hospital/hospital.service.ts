@@ -1,5 +1,6 @@
-import { getHospital, type Hospital } from "./hospital.repo.js";
+import { getHospitals } from "./hospital.repo.js";
+import type { Hospital } from "./hospital.types.js";
 
-export async function wdService(value: string): Promise<Hospital[]> {
-    return await getHospital(value);
+export async function hospitalService(value?: string): Promise<Hospital[]> {
+    return getHospitals(value);
 }

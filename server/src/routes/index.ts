@@ -42,7 +42,7 @@ export function registerRoutes(): Map<string, RouteGroup> {
   }
 
   const hospitalGroup: RouteGroup = {
-    prefix: `${API_PREFIX.replace(/\/+$/, "")}/hospital`,
+    prefix: `${API_PREFIX.replace(/\/+$/, "")}/hospitals`,
     router: createHpRouter()
   }  
     

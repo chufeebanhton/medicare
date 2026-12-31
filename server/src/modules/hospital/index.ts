@@ -1,2 +1,2 @@
-export * from "./wd.types.js";
-export * from "./wd.route.js";
+export * from "./hospital.types.js";
+export * from "./hospital.route.js";
