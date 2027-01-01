@@ -89,6 +89,14 @@ export const errorMap = {
     },
   },
 
+  PATIENT_NOT_FOUND: {
+    status: 404,
+    body: {
+      code: "PATIENT_NOT_FOUND",
+      message: "Patient is not found",
+    },
+  },
+
   SLOTS_NOT_FOUND: {
     status: 404,
     body: {
@@ -102,6 +110,14 @@ export const errorMap = {
     body: {
       code: "SLOTS_NOT_IN_RANGE",
       message: "Schedule date is not in range",
+    },
+  },
+
+  SLOT_TAKEN: {
+    status: 409,
+    body: {
+      code: "SLOT_TAKEN",
+      message: "Slot is taken",
     },
   },
 
