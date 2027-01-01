@@ -1,5 +1,5 @@
 import { ApiError } from "../../shared/responseHepler/index.js";
-import { DoctorQueryParam } from "./doctors.types.js";
+import type { DoctorQueryParam, DoctorSort } from "./doctors.types.js";
 
 function parseDoctorQueryString(value: string | null): string | undefined {
   if (value === null) {
@@ -43,6 +43,8 @@ export function parseDoctorQueryParam(
   const limitParam = param.get("limit");
   const nameParam = param.get("name");
   const specialtyIdParam = param.get("specialtyId");
+  const hospitalIdParam = param.get("hospitalId");
+  const sortParam = param.get("sort");
 
   const page: number =
     parseDoctorQueryNumber(pageParam, 1, Number.MAX_SAFE_INTEGER) ??
@@ -55,12 +57,25 @@ export function parseDoctorQueryParam(
     1,
     Number.MAX_SAFE_INTEGER,
   );
+  const hospitalId: number | undefined = parseDoctorQueryNumber(
+    hospitalIdParam,
+    1,
+    Number.MAX_SAFE_INTEGER
+  );
+
+  const validSortValues: DoctorSort[] = ["default", "price_asc", "price_desc"];
+  if (sortParam !== null && !validSortValues.includes(sortParam as DoctorSort)) {
+    throw new ApiError("INVALID_REQUEST");
+  }
+  const sort: DoctorSort = (sortParam as DoctorSort | null) ?? "default";
 
   const result: DoctorQueryParam = {
     page,
     limit,
     name,
     specialtyId,
+    hospitalId,
+    sort,
   };
 
   return result;

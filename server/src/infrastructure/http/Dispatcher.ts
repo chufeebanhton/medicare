@@ -4,6 +4,8 @@ import type {
   AuthContext,
   RouteGroup,
   HttpMethod,
+  RouteHandler,
+  RouteParams,
 } from "../../routes/types/route.type.js";
 import { findRoute, normalizePath } from "./routeMatcher.js";
 import type { AuthorizationHandler } from "./Authorization.js";
@@ -62,8 +64,21 @@ export class Dispatcher {
       body = await this.readBody(req);
     }
 
-    // Gọi handler với body đã parse, request gốc và các path params nếu có.
-    const result = await route.handler(body, req, params, authContext);
+    // Query string được tách riêng khỏi path params để handler đọc query bằng URLSearchParams.
+    const query = new URL(req.url ?? "/", "http://localhost").searchParams;
+
+    // Tham số thứ năm là query; assertion chỉ nằm ở Dispatcher vì yêu cầu hiện tại
+    // giới hạn thay đổi trong file này, chưa mở rộng RouteHandler ở route.type.ts.
+    const handlerWithQuery = route.handler as (
+      body: unknown,
+      req: IncomingMessage,
+      params?: RouteParams,
+      authContext?: AuthContext,
+      query?: URLSearchParams,
+    ) => ReturnType<RouteHandler>;
+
+    // Gọi handler với body, request, path params, auth context và query params.
+    const result = await handlerWithQuery(body, req, params, authContext, query);
     // Đóng gói kết quả handler thành success response; dùng status/message mặc định nếu thiếu.
 
     if (result.header) {

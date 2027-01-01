@@ -1,5 +1,8 @@
 // File này chỉ phụ trách tìm và gom các phần tử HTML của trang Doctor.
 export interface DoctorElements {
+    searchInput: HTMLInputElement;
+    hospitalSelect: HTMLSelectElement;
+    sortSelect: HTMLSelectElement;
     doctorGrid: HTMLDivElement;
     statusMessage: HTMLParagraphElement;
     retryButton: HTMLButtonElement;
@@ -10,6 +13,7 @@ export interface DoctorElements {
     selectedDoctorNote: HTMLElement;
     backButton: HTMLButtonElement;
     nextButton: HTMLButtonElement;
+    specialtyChipsContainer: HTMLDivElement;
 }
 
 const requireElement = <T extends Element>(selector: string): T => {
@@ -19,6 +23,9 @@ const requireElement = <T extends Element>(selector: string): T => {
 };
 
 export const getDoctorElements = (): DoctorElements => ({
+    searchInput: requireElement<HTMLInputElement>("#doctor_search"),
+    hospitalSelect: requireElement<HTMLSelectElement>("#doctor_hospital"),
+    sortSelect: requireElement<HTMLSelectElement>("#doctor_sort"),
     doctorGrid: requireElement<HTMLDivElement>("#doctor_grid"),
     statusMessage: requireElement<HTMLParagraphElement>("#doctor_status"),
     retryButton: requireElement<HTMLButtonElement>("#doctor_retry"),
@@ -28,5 +35,6 @@ export const getDoctorElements = (): DoctorElements => ({
     selectedDoctorName: requireElement<HTMLElement>("#selected_doctor_name"),
     selectedDoctorNote: requireElement<HTMLElement>("#selected_doctor_note"),
     backButton: requireElement<HTMLButtonElement>("#doctor_back"),
-    nextButton: requireElement<HTMLButtonElement>("#doctor_next")
+    nextButton: requireElement<HTMLButtonElement>("#doctor_next"),
+    specialtyChipsContainer: requireElement<HTMLDivElement>("#specialty_chips") 
 });

@@ -9,6 +9,14 @@ import { vietnamDate, vietnamHour } from "../../shared/responseHepler/index.js";
 
 const database = new Database();
 
+export function vietnamDate(now: Date = new Date()): string {
+  return now.toLocaleDateString("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" });
+}
+
+export function vietnamHour(now: Date = new Date()): string {
+  return now.toLocaleTimeString("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" });
+}
+
 export async function findDoctors(
   params: DoctorQueryParam,
   db: Pick<Database, "withConnection"> = database,
@@ -17,6 +25,8 @@ export async function findDoctors(
   const limit = params.limit;
   const name = params.name;
   const specialtyId = params.specialtyId;
+  const hospitalId = params.hospitalId;
+  const sort = params.sort;
   const date = new Date();
   const currDate = vietnamDate(date);
   const currTime = vietnamHour(date);
@@ -29,6 +39,7 @@ export async function findDoctors(
           d.degree AS degree,
           d.practicing_since AS practicingSince,
           s.name AS specialty,
+          h.name AS hospitalName,
           d.consultation_fee AS consultationFee,
           (SELECT CONCAT(sch.work_date, 'T', ts.start_time, '+07:00')
             FROM schedules sch
@@ -44,9 +55,16 @@ export async function findDoctors(
   const fromJoinQuery: string = `
     FROM doctors d
     JOIN users u ON u.id = d.user_id
-    JOIN specialties s ON s.id = d.specialty_id `;
+    JOIN specialties s ON s.id = d.specialty_id 
+    JOIN hospitals h ON h.id = d.hospital_id `;
+    
   let whereQuery: string = `WHERE d.status = 'ACTIVE' `;
-  const orderByQuery: string = `ORDER BY nearestSlot IS NULL, nearestSlot, u.full_name, d.id `;
+  const orderByQueries = {
+    default: `ORDER BY nearestSlot IS NULL, nearestSlot, u.full_name, d.id `,
+    price_asc: `ORDER BY d.consultation_fee ASC, nearestSlot IS NULL, nearestSlot, u.full_name, d.id `,
+    price_desc: `ORDER BY d.consultation_fee DESC, nearestSlot IS NULL, nearestSlot, u.full_name, d.id `,
+  } as const;
+  const orderByQuery = orderByQueries[sort];
   const limitOffsetQuery: string = `LIMIT ? OFFSET ? `;
 
   const values: unknown[] = [currDate, currDate, currTime];
@@ -60,6 +78,10 @@ export async function findDoctors(
     whereQuery += "AND u.full_name LIKE ? ";
     const safeName = name.replace(/[\\%_]/g, "\\$&");
     whereValues.push(`%${safeName}%`);
+  }
+  if (hospitalId !== undefined) {
+    whereQuery += "AND d.hospital_id = ? ";
+    whereValues.push(hospitalId);
   }
 
   const doctorsQuery =

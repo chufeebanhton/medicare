@@ -5,12 +5,8 @@ info:
   description: Hợp đồng api theo luồng Happy path cho Medicare
 
 servers:
-  [
-    {
-      url: http://localhost:3000/api/v1,
-      description: Local Dev
-    }
-  ]
+  - url: "http://localhost:3000/api/v1"
+    description: Local Dev
 
 components:
   schemas:
@@ -73,6 +69,93 @@ components:
         reason: { type: string, example: "Dập lá lách" }
         consultationFee: {  type: integer, minimum: 0, description: Đơn vị VND / 30p, example: 200000 }
 
+    CreateAppointmentRequest:
+      type: object
+      description: Dữ liệu client gửi để xác nhận đặt một slot. Thông tin bệnh nhân lấy từ session; bác sĩ, ngày giờ, cơ sở và phí được server suy ra từ timeSlotId.
+      required: [timeSlotId, visitType, reason]
+      additionalProperties: false
+      properties:
+        timeSlotId:
+          type: integer
+          minimum: 1
+          description: ID slot còn trống được chọn từ GET /schedule/slots.
+          example: 2201
+        visitType:
+          type: string
+          enum: [IN_PERSON]
+          description: Hình thức khám được hỗ trợ hiện tại.
+          example: IN_PERSON
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: Lý do người dùng đặt lịch.
+          example: Khám sức khỏe định kỳ
+        note:
+          type: string
+          nullable: true
+          description: Ghi chú thêm cho cơ sở khám; có thể bỏ qua hoặc gửi null.
+          example: Tôi có tiền sử dị ứng thuốc
+
+    AppointmentPatientSummary:
+      type: object
+      required: [fullName, phone, email, dateOfBirth, gender]
+      properties:
+        fullName: { type: string, example: Nguyễn Văn A }
+        phone: { type: string, example: "0901 234 567" }
+        email: { type: string, format: email, example: nguyenvana@email.com }
+        dateOfBirth: { type: string, format: date, example: "1998-08-12" }
+        gender: { type: string, enum: [MALE, FEMALE, OTHER], example: MALE }
+
+    AppointmentDoctorSummary:
+      type: object
+      required: [doctorId, fullName, degree, specialty]
+      properties:
+        doctorId: { type: integer, example: 12 }
+        fullName: { type: string, example: Nguyễn Minh Anh }
+        degree: { type: string, example: BS. }
+        specialty: { type: string, example: Nội tổng quát }
+
+    AppointmentSlotSummary:
+      type: object
+      required: [timeSlotId, date, startTime, endTime]
+      properties:
+        timeSlotId: { type: integer, example: 2201 }
+        date: { type: string, format: date, example: "2026-12-02" }
+        startTime: { type: string, format: time, example: "09:00" }
+        endTime: { type: string, format: time, example: "09:30" }
+
+    AppointmentHospitalSummary:
+      type: object
+      required: [hospitalId, name, address]
+      properties:
+        hospitalId: { type: integer, example: 4 }
+        name: { type: string, example: Phòng khám trung tâm }
+        address: { type: string, example: 123 Nguyễn Văn Linh }
+
+    AppointmentConfirmation:
+      type: object
+      required: [appointmentId, status, patient, doctor, slot, hospital, visitType, reason, consultationFee]
+      properties:
+        appointmentId: { type: integer, example: 540 }
+        status:
+          type: string
+          enum: [CONFIRMED]
+          description: Trạng thái của lịch hẹn vừa tạo theo luồng MVP.
+          example: CONFIRMED
+        patient: { $ref: "#/components/schemas/AppointmentPatientSummary" }
+        doctor: { $ref: "#/components/schemas/AppointmentDoctorSummary" }
+        slot: { $ref: "#/components/schemas/AppointmentSlotSummary" }
+        hospital: { $ref: "#/components/schemas/AppointmentHospitalSummary" }
+        visitType: { type: string, enum: [IN_PERSON], example: IN_PERSON }
+        reason: { type: string, maxLength: 255, example: Khám sức khỏe định kỳ }
+        note: { type: string, nullable: true, example: Tôi có tiền sử dị ứng thuốc }
+        consultationFee:
+          type: integer
+          minimum: 0
+          description: Phí được server chụp lại tại thời điểm đặt lịch, đơn vị VND.
+          example: 250000
+
     Previous:
       allOf:
         - type: object
@@ -82,6 +165,15 @@ components:
             doctorName: { type: string, example: "Hồ Khánh Phương" }
             specialty: { type: string, example: "Nội chấn thương" }
             at: { type: string, format: date, example: "Dập lá lách" } 
+
+    Hospital: 
+      type: object
+      required: [id, name, address, description]
+      properties:
+        id: { type: integer, example: 1 }
+        name: { type: string, example: "Bệnh viện MediCare Quận 1" }
+        address: { type: string, example: "12 Nguyễn Huệ, Quận 1, TP.HCM" }
+        description: { type: string, example: "Cơ sở trung tâm, đa khoa" }
 
     Slot:
       type: object
@@ -125,6 +217,95 @@ security:
   - cookieAuth: []
 
 paths:
+  /appointments:
+    post:
+      summary: Xác nhận đặt lịch khám
+      description: |
+        Tạo lịch hẹn cho bệnh nhân đang đăng nhập từ một timeSlotId còn trống.
+        Server lấy thông tin bệnh nhân từ session, kiểm tra slot còn khả dụng,
+        rồi suy ra bác sĩ, ngày giờ, cơ sở khám và phí từ dữ liệu lịch hiện tại.
+        Các thông tin xác nhận đầy đủ được trả về trong data.
+        * session là mã phiên opaque, không chứa trực tiếp thông tin bệnh nhân. Theo code hiện tại:
+        1. Trình duyệt gửi cookie session cùng request đến /api/....
+        2. Server đọc giá trị đó, băm SHA-256 rồi tra sessions.id.
+        3. Bản ghi session cho server user_id; server kiểm tra session còn hạn và chưa bị thu hồi.
+        4. Khi tạo lịch, server dùng user_id đó để tìm patients.user_id, rồi join users để lấy tên, số điện thoại, email, ngày sinh và giới tính.
+        * Tại sao không nên gửi đầy đủ thông tin từ client về
+          Theo ERD, appointments lưu patient_id, hospital_id, time_slot_id, visit_type, reason, note, fee và status. Một số trường do server quản lý, không nên nhận giá trị quyết định từ client.
+          Dữ liệu lưu nhất quán, phí và cơ sở lấy từ nguồn chuẩn, không nên tin tưởng vào client, và để sau này có thể mở rộng chống xung đột slot.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateAppointmentRequest" }
+            example:
+              timeSlotId: 2201
+              visitType: IN_PERSON
+              reason: Khám sức khỏe định kỳ
+              note: Tôi có tiền sử dị ứng thuốc
+      responses:
+        "201":
+          description: Đặt lịch thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/BaseResponse"
+                  - type: object
+                    properties:
+                      data: { $ref: "#/components/schemas/AppointmentConfirmation" }
+              example:
+                status: success
+                message: Đặt lịch khám thành công
+                data:
+                  appointmentId: 540
+                  status: CONFIRMED
+                  patient:
+                    fullName: Nguyễn Văn A
+                    phone: "0901 234 567"
+                    email: nguyenvana@email.com
+                    dateOfBirth: "1998-08-12"
+                    gender: MALE
+                  doctor:
+                    doctorId: 12
+                    fullName: Nguyễn Minh Anh
+                    degree: BS.
+                    specialty: Nội tổng quát
+                  slot:
+                    timeSlotId: 2201
+                    date: "2026-12-02"
+                    startTime: "09:00"
+                    endTime: "09:30"
+                  hospital:
+                    hospitalId: 4
+                    name: Phòng khám trung tâm
+                    address: 123 Nguyễn Văn Linh
+                  visitType: IN_PERSON
+                  reason: Khám sức khỏe định kỳ
+                  note: Tôi có tiền sử dị ứng thuốc
+                  consultationFee: 250000
+                meta: { timestamp: "2026-12-01T10:00:00.000Z" }
+        "400":
+          description: Body thiếu trường bắt buộc hoặc có dữ liệu không hợp lệ
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "401":
+          description: Người dùng chưa đăng nhập hoặc session không hợp lệ
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "404":
+          description: Không tìm thấy slot hoặc slot không thuộc lịch hợp lệ
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "409":
+          description: Slot đã được đặt hoặc không còn khả dụng tại thời điểm xác nhận
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
   /auth/login:
     post:
       summary: Đăng nhập
@@ -160,10 +341,24 @@ paths:
   /doctors:
     get: 
       summary: Lấy danh sách bác sĩ
+      description: |
+        Lấy danh sách bác sĩ, có thể phân trang, lọc theo tên, chuyên khoa hoặc cơ sở y tế,
+        và sắp xếp theo phí khám trước khi phân trang.
+        Khi bỏ bộ lọc, endpoint trả danh sách bác sĩ theo page và limit mặc định.
       security: []                                         # bỏ dòng này nếu cần đăng nhập
       parameters:
         - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
         - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+        - { name: name, in: query, description: Lọc bác sĩ theo tên, schema: { type: string } }
+        - { name: specialtyId, in: query, description: Lọc bác sĩ theo chuyên khoa, schema: { type: integer, minimum: 1 } }
+        - { name: hospitalId, in: query, description: Lọc bác sĩ theo cơ sở y tế, schema: { type: integer, minimum: 1 } }
+        - name: sort
+          in: query
+          description: Sắp xếp theo phí khám; áp dụng sau lọc và trước phân trang.
+          schema:
+            type: string
+            enum: [default, price_asc, price_desc]
+            default: default
 
       responses:
         "200":
@@ -187,7 +382,7 @@ paths:
                           limit: { type: integer, example: 10 }
                           total: { type: integer, example: 25 }
         "400":
-          description: page hoặc limit không hợp lệ
+          description: page, limit, specialtyId, hospitalId hoặc sort không hợp lệ
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
@@ -294,7 +489,6 @@ paths:
       summary: Lấy khung giờ khám của một lịch làm việc
       description: Gọi khi người dùng chọn một ngày. scheduleId lấy từ /schedule/workingdays.
       parameters:
-        - { name: doctorId, in: query, required: true, schema: { type: integer, minimum: 1 }, example: 12 }
         - { name: scheduleId, in: query, required: true, schema: { type: integer, minimum: 1 }, example: 103 }
       responses:
         "200":
@@ -340,6 +534,28 @@ paths:
               schema: { $ref: "#/components/schemas/Error" }
         "404":
           description: Không tìm thấy bác sĩ hoặc bác sĩ không làm việc ngày này
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  /hospitals:
+    get:
+      summary: Lấy tất cả bệnh viện hoặc truyền tham số value để tìm tên theo tên bệnh viện, theo địa chỉ hoặc thành phố
+      parameters:
+        - { name: value, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: Danh sách các bệnh viện trả về mảng, nếu không trả về mảng rỗng
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/BaseResponse"
+                  - type: object
+                    properties:
+                      data: { $ref: "#components/schemas/Hospital" }
+        "404":
+          description: query sai định dạng
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }

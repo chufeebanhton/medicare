@@ -1,192 +1,147 @@
-import { getDoctors, DoctorApiError, type Doctor } from "./doctorAPI";
+import { getSpecialties, type Specialty } from "./apis/specialties";
+import { getHospitals } from "./apis/hospitalAPI";
 import type { DoctorElements } from "./doctorElement";
-
-const PAGE_SIZE = 4;
-let SELECTED_DOCTOR_KEY = "selected_doctor";
-
-interface DoctorPageState {
-    doctors: Doctor[];
-    selectedDoctorId: number | null;
-    page: number;
-    total: number;
-}
-
-const formatMoney = (price: number): string => 
-    new Intl.NumberFormat("vi-vn", { style: "currency", currency: "VND", maximumFractionDigits: 0}).format(price);
-
-
-const setStatus = (elements: DoctorElements, message: string, isError = false): void => {
-    elements.statusMessage.textContent = message;
-    elements.statusMessage.hidden = message === "";
-    elements.statusMessage.classList.toggle("doctor-status--error", isError);
-}
-
-const createText = (tag: string, className: string, text: string): HTMLElement => {
-    const element = document.createElement(tag);
-    element.className = className;
-    element.textContent = text;
-    return element;
-};
-
-// Lấy 2 chữ cái viết tắt cho ô avatar, ví dụ "Trần Thị B" -> "TB"
-const getInitials = (name: string): string =>
-    name
-        .split(" ") // Tách tên thành từng từ
-        .slice(-2) // Lấy 2 từ cuối
-        .map((word) => word.charAt(0)) // Lấy chữ cái đầu của mỗi từ
-        .join(""); // Ghép lại
-
-const createDoctorCard = (
-    doctor: Doctor,
-    selectedDoctorId: number | null,
-    selectedDoctor: (doctor: Doctor) => void,
-): HTMLElement => {
-    const isSelected = selectedDoctorId === doctor.id; // Card này có đang được chọn không
-    const card = document.createElement("article"); // Tạo thẻ <article> làm card
-    card.setAttribute("id", doctor.id.toString());
-    card.className = "doctor-card"; // Gắn class để CSS trang trí
-    card.classList.toggle("doctor-card--selected", isSelected); // Đang chọn thì thêm viền đậm
-    card.tabIndex = 0; // Cho phép dùng phím Tab để tới card
-    card.setAttribute("role", "button"); // Báo cho trình đọc màn hình đây là nút bấm
-    card.setAttribute("aria-pressed", String(isSelected)); // Báo trạng thái đã chọn hay chưa
-
-    const avatar = createText("div", "doctor-card__avatar", getInitials(doctor.fullName)); // Ô chữ viết tắt
-    avatar.setAttribute("aria-hidden", "true"); // Chỉ để trang trí, không cần đọc
-
-    const date = doctor.nearestSlot.slice(0, 4);      // "2027"
-    const time = doctor.nearestSlot.slice(11, 19);    // "08:00:00"
-
-    const slotText = date // Còn giờ trống hay không
-        ? `Lịch trống gần nhất: Hôm nay, ${time}` // Còn
-        : "Hôm nay đã hết lịch"; // Hết
-    // Mỗi dòng chữ gồm: [thẻ, class, nội dung]
-    const lines: [string, string, string][] = [
-        ["h3", "doctor-card__name", `BS. ${doctor.fullName}`], // Tên
-        ["p", "doctor-card__meta", `${doctor.degree} · ${new Date().getFullYear() - doctor.practicingSince} năm kinh nghiệm`], // Học vị
-        ["p", "doctor-card__specialty", doctor.specialty], // Chuyên khoa
-        ["p", "doctor-card__slot", slotText], // Lịch trống
-        ["p", "doctor-card__price", `${formatMoney(doctor.consultationFee)} / lượt khám`], // Giá
-        ["p", "doctor-card__duration", "(30 phút)"], // Thời gian khám
-    ];
-
-    const info = document.createElement("div"); // Khung chứa chữ
-    info.className = "doctor-card__info"; // Class cho khung chữ
-    info.append(...lines.map(([tag, className, text]) => createText(tag, className, text))); // map: tạo 6 dòng, không lặp code
-
-    const radio = createText("span", "doctor-card__radio", isSelected ? "✓" : ""); // Vòng tròn chọn
-    radio.setAttribute("aria-hidden", "true"); // Chỉ để trang trí
-
-    card.append(avatar, info, radio); // Đưa 3 phần vào card
-    card.addEventListener("click", () => selectedDoctor(doctor)); // Bấm chuột để chọn
-    card.addEventListener("keydown", (event: KeyboardEvent) => { // Hoặc chọn bằng bàn phím
-        if (event.key === "Enter" || event.key === " ") { // Phím Enter hoặc phím cách
-            event.preventDefault(); // Không cho trang bị cuộn
-            selectedDoctor(doctor); // Chọn bác sĩ
-        }
-    });
-    return card; // Trả card về để hiển thị
-};
-
-const updatePagination = (elements: DoctorElements, state: DoctorPageState): void => {
-    const totalPages = Math.ceil(state.total / PAGE_SIZE);
-    elements.pageLabel.textContent = `Trang ${state.page} / ${Math.max(totalPages, 1)}`;
-    elements.previousButton.disabled = state.page <= 1;
-    elements.nextPageButton.disabled = totalPages === 0 || state.page >= totalPages;
-};
-
-const updateUrl = (page: number): void => {
-    const url = new URL (window.location.href);
-    url.searchParams.set ("page", String(page));
-    window.history.pushState({}, "", url);
-};
-
-const renderDoctors = (elements: DoctorElements, state: DoctorPageState): void => {
-    elements.doctorGrid.replaceChildren();
-
-    if (state.doctors.length === 0) {
-        setStatus(elements, "Không tìm thấy bác sĩ nào ở trang này.");
-        return;
-    }
-
-    setStatus(elements, ""); // Có dữ liệu thì ẩn thông báo
-    // map: biến mỗi bác sĩ (dữ liệu) thành một card (HTML)
-    const cards = state.doctors.map((doctor) =>
-        createDoctorCard(doctor, state.selectedDoctorId, (selectedDoctor) => { // Chạy khi bấm vào card
-            state.selectedDoctorId = selectedDoctor.id; // Nhớ id bác sĩ đã chọn
-            window.localStorage.setItem(SELECTED_DOCTOR_KEY, JSON.stringify(selectedDoctor)); // Lưu lại cho bước sau
-            renderDoctors(elements, state); // Vẽ lại để đổi viền card
-            elements.selectedDoctorName.textContent = `BS. ${selectedDoctor.fullName}`; // Hiện tên ở thanh "Đã chọn"
-            elements.selectedDoctorNote.textContent = selectedDoctor.specialty; // Hiện chuyên khoa
-            elements.nextButton.disabled = false; // Mở nút "Tiếp tục"
-        }),
-    );
-    elements.doctorGrid.append(...cards); // Đưa tất cả card vào lưới
-};
-
-const loadDoctors = async (elements: DoctorElements, state: DoctorPageState): Promise <void> => {
-    elements.doctorGrid.replaceChildren();
-    setStatus(elements, "Đang tải danh sách bác sĩ...");
-    elements.retryButton.hidden = true;
-
-    try {
-        const response = await getDoctors(state.page, PAGE_SIZE);
-        // lấy data owr ddauy
-        state.doctors = response!.data;
-
-
-        state.total = response?.meta!.total!;
-        renderDoctors(elements, state);
-        updatePagination(elements, state);
-    } catch (error) {
-        // Khi đổi sang API thật, nếu sessions hết hạn thì quay về trang đăng nhập
-        if (error instanceof DoctorApiError && error.status === 401) {
-            window.location.href = "auth.html";
-            return;
-        }
-
-        setStatus(elements, "Không thể tải danh sách bác sĩ, vui lòng thử lại.", true);
-        elements.retryButton.hidden = false;
-    }
-};
-
-const getPageFromUrl = (): number => {
-    const page = Number(new URLSearchParams(window.location.search).get("page"));
-    return Number.isInteger(page) && page >= 1 ? page : 1;
-};
+import { renderHospitalOptions } from "./components/hospitals";
+import { renderSpecialtyChips, setActiveSpecialtyChip } from "./components/specialties";
+import { loadDoctors } from "./services/loadDoctors";
+import { createDoctorPageState } from "./state/doctorPageState";
+import { getSelectedDoctor } from "./state/selectedDoctor";
+import { setDoctorStatus } from "./utils/doctorStatus";
+import { bindDoctorSearch } from "./utils/doctorSearch";
+import { bindDoctorSort } from "./utils/doctorSort";
+import {
+    getDoctorNameFromUrl,
+    getDoctorHospitalIdFromUrl,
+    getDoctorSpecialtyIdFromUrl,
+    getDoctorSortFromUrl,
+    getDoctorPageFromUrl,
+    updateDoctorPageUrl,
+    updateDoctorSearchUrl,
+} from "./utils/doctorUrl";
+import { DOCTORS_PER_PAGE } from "./utils/doctorPagination";
 
 export const initializeDoctor = (elements: DoctorElements): void => {
-    const state: DoctorPageState = {
-        doctors: [],
-        selectedDoctorId: null,
-        page: getPageFromUrl(),
-        total: 0,
-    };
+    const initialName = getDoctorNameFromUrl();
+    const state = createDoctorPageState(
+        getDoctorPageFromUrl(),
+        initialName,
+        getDoctorHospitalIdFromUrl(),
+        getDoctorSpecialtyIdFromUrl(),
+        getDoctorSortFromUrl(),
+    );
+    elements.searchInput.value = initialName;
+    elements.sortSelect.value = state.sort;
+    const selectedDoctor = getSelectedDoctor();
+    const selectedDoctorIdFromUrl = Number(new URLSearchParams(window.location.search).get("doctorId"));
+    state.selectedDoctorId = Number.isInteger(selectedDoctorIdFromUrl) && selectedDoctorIdFromUrl > 0
+        ? selectedDoctorIdFromUrl
+        : selectedDoctor?.id ?? null;
+
+    if (selectedDoctor?.id === state.selectedDoctorId) {
+        elements.selectedDoctorName.textContent = `BS. ${selectedDoctor.fullName}`;
+        elements.selectedDoctorNote.textContent = selectedDoctor.specialty;
+        elements.nextButton.disabled = false;
+    }
+
+    getSpecialties()
+        .then((specialties: Specialty[]) => {
+            renderSpecialtyChips(
+                elements.specialtyChipsContainer,
+                specialties,
+                state.specialtyId === null ? "" : String(state.specialtyId),
+                (specialtyId) => {
+                    if (specialtyId === state.specialtyId) return;
+                    state.specialtyId = specialtyId;
+                    state.page = 1;
+                    updateDoctorSearchUrl(
+                        state.page,
+                        state.name,
+                        state.hospitalId,
+                        state.specialtyId,
+                        state.sort,
+                    );
+                    void loadDoctors(elements, state);
+                },
+            );
+        })
+        .catch((error) => {
+            console.error("Không thể tải danh sách chuyên khoa:", error);
+            setDoctorStatus(elements, "Không thể tải danh sách chuyên khoa.", true);
+        });
+
+    getHospitals()
+        .then((hospitals) => {
+            renderHospitalOptions(elements.hospitalSelect, hospitals);
+            elements.hospitalSelect.value = state.hospitalId === null ? "" : String(state.hospitalId);
+        })
+        .catch((error) => {
+            console.error("Không thể tải danh sách cơ sở y tế:", error);
+        });
+
+    bindDoctorSearch(elements.searchInput, (name) => {
+        if (name === state.name) return;
+        state.name = name;
+        state.page = 1;
+        updateDoctorSearchUrl(state.page, state.name, state.hospitalId, state.specialtyId, state.sort);
+        void loadDoctors(elements, state);
+    });
+
+    bindDoctorSort(elements.sortSelect, (sort) => {
+        if (sort === state.sort) return;
+        state.sort = sort;
+        state.page = 1;
+        updateDoctorSearchUrl(state.page, state.name, state.hospitalId, state.specialtyId, state.sort);
+        void loadDoctors(elements, state);
+    });
+
+    elements.hospitalSelect.addEventListener("change", () => {
+        const value = elements.hospitalSelect.value;
+        state.hospitalId = value ? Number(value) : null;
+        state.page = 1;
+        updateDoctorSearchUrl(state.page, state.name, state.hospitalId, state.specialtyId, state.sort);
+        void loadDoctors(elements, state);
+    });
 
     elements.previousButton.addEventListener("click", () => {
         if (state.page <= 1) return;
         state.page -= 1;
-        updateUrl(state.page);
+        updateDoctorPageUrl(state.page);
         void loadDoctors(elements, state);
     });
 
     elements.nextPageButton.addEventListener("click", () => {
-        if (state.page >= Math.ceil(state.total / PAGE_SIZE)) return;
+        if (state.page >= Math.ceil(state.total / DOCTORS_PER_PAGE)) return;
         state.page += 1;
-        updateUrl(state.page);
+        updateDoctorPageUrl(state.page);
         void loadDoctors(elements, state);
     });
 
     elements.retryButton.addEventListener("click", () => void loadDoctors(elements, state));
-    elements.backButton.addEventListener("click", () => { window.location.href = "auth.html" });
-    elements.nextButton.addEventListener("click", () => { 
+    elements.backButton.addEventListener("click", () => {
+        window.location.href = "auth.html";
+    });
+    elements.nextButton.addEventListener("click", () => {
         if (state.selectedDoctorId !== null) {
-            window.location.href = `schedule.html?doctorId=${state.selectedDoctorId}`;
+            const params = new URLSearchParams({
+                doctorId: String(state.selectedDoctorId),
+                returnPage: String(state.page),
+            });
+            window.location.href = `schedule.html?${params.toString()}`;
         }
     });
 
     window.addEventListener("popstate", () => {
-        state.page = getPageFromUrl();
+        state.page = getDoctorPageFromUrl();
+        state.name = getDoctorNameFromUrl();
+        state.hospitalId = getDoctorHospitalIdFromUrl();
+        state.specialtyId = getDoctorSpecialtyIdFromUrl();
+        state.sort = getDoctorSortFromUrl();
+        elements.searchInput.value = state.name;
+        elements.hospitalSelect.value = state.hospitalId === null ? "" : String(state.hospitalId);
+        elements.sortSelect.value = state.sort;
+        setActiveSpecialtyChip(elements.specialtyChipsContainer, state.specialtyId);
         void loadDoctors(elements, state);
     });
+
     void loadDoctors(elements, state);
-}
+};
