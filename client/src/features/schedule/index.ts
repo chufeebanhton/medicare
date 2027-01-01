@@ -26,6 +26,16 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
     let slots: Slot[] = [];
     let requestNumber = 0;
 
+    const findNextAvailableDate = (afterDate: string): string | null =>
+        workingDays
+            .filter((day) =>
+                day.date > afterDate
+                && day.date <= maxDate
+                && day.status === "AVAILABLE"
+                && day.scheduleId !== null,
+            )
+            .sort((first, second) => first.date.localeCompare(second.date))[0]?.date ?? null;
+
     // Cập nhật thông báo loading, lỗi hoặc trạng thái rỗng.
     const setStatus = (message: string, isError = false): void => {
         elements.status.textContent = message;
@@ -94,6 +104,10 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
 
         try {
             const workingDay = workingDays.find((day) => day.date === selectedDate);
+            if (workingDay?.status === "FULL") {
+                setStatus("Lịch khám ngày này đã kín");
+                return;
+            }
             if (!workingDay || workingDay.status === "OFF" || workingDay.scheduleId === null) {
                 setStatus("Bác sĩ không có lịch trong ngày này");
                 return;
@@ -105,7 +119,21 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
             slots = response.data.slots;
             renderSlots(elements.slotGrid, slots, selectedSlotId, onSelectSlot);
             const allSlotsTaken = slots.every((slot) => !slot.isAvailable);
-            setStatus(allSlotsTaken ? "Lịch khám ngày này đã kín" : "");
+            if (allSlotsTaken) {
+                workingDays = workingDays.map((day) =>
+                    day.date === selectedDate ? { ...day, status: "FULL" } : day,
+                );
+                drawCalendar();
+                const nextAvailableDate = findNextAvailableDate(selectedDate);
+                if (nextAvailableDate) {
+                    selectedDate = nextAvailableDate;
+                    drawCalendar();
+                    return loadSchedule();
+                }
+                setStatus("Lịch khám ngày này đã kín");
+                return;
+            }
+            setStatus("");
         } catch (error) {
             if (currentRequest !== requestNumber) return;
             const notFound = error instanceof ScheduleApiError && error.status === 404;
@@ -120,19 +148,17 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         try {
             const response = await getWorkingDays(doctorId);
             workingDays = response.data;
+            if (workingDays.find((day) => day.date === today)?.status === "FULL") {
+                selectedDate = findNextAvailableDate(today) ?? today;
+            }
             console.log(workingDays);
             // Hàm này dùng để tìm này cuối cùng làm việc trong danh sách
-            let lastIndex = -1;
-
-            for (let i = workingDays.length - 1; i >= 0; i--) {
-                if (workingDays[i].status === "AVAILABLE") {
-                    lastIndex = i;
-                    break;
-                }
-            }
+            const lastAvailableDay = [...workingDays].reverse().find((day) => day.status === "AVAILABLE");
 
             elements.remaining.textContent = `Còn ${workingDays.filter((day) => day.status !== "OFF").length} ngày có lịch trong 3 tháng tới`;
-            elements.calendarNote.textContent = `Chỉ chọn được từ hôm nay (${formatDate(today)}) đến ${formatDate(workingDays[lastIndex].date)}.`;
+            elements.calendarNote.textContent = lastAvailableDay
+                ? `Chỉ chọn được từ hôm nay (${formatDate(today)}) đến ${formatDate(lastAvailableDay.date)}.`
+                : "Hiện không có ngày nào còn lịch khám trong 3 tháng tới.";
             drawCalendar();
             await loadSchedule();
         } catch (error) {

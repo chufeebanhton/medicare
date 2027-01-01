@@ -85,6 +85,11 @@
     cursor: not-allowed;
 }
 
+.calendar__day--full {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
 .calendar__day--empty {
     visibility: hidden;
 }
