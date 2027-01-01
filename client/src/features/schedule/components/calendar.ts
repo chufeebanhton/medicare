@@ -45,9 +45,10 @@ export const renderCalendar = (elements: CalendarElements, options: CalendarOpti
         button.type = "button";
         button.className = "calendar__day";
         button.textContent = String(index + 1);
-        button.disabled = dateText < options.today || dateText > options.maxDate || !status || status === "OFF";
-        button.classList.toggle("calendar__day--disable", button.disabled);
+        button.disabled = dateText < options.today || dateText > options.maxDate || !status || status === "OFF" || status === "FULL";
+        button.classList.toggle("calendar__day--disabled", button.disabled);
         button.classList.toggle("calendar__day--selected", dateText === options.selectedDate);
+        button.classList.toggle("calendar__day--full", status === "FULL");
         button.dataset.scheduleStatus = status ?? "OFF";
         button.addEventListener("click", () => {
             handleCalendarDayClick(dateText, scheduleId, options.onSelectDate);
