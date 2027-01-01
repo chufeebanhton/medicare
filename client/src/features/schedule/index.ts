@@ -15,6 +15,8 @@ interface SavedScheduleSelection {
     date: string;
     scheduleId: number;
     timeSlotId: number;
+    reason: string;
+    note: string;
 }
 
 // Chuyển JSON đã lưu thành lựa chọn có cấu trúc hợp lệ; trả null nếu dữ liệu sai định dạng.
@@ -42,6 +44,8 @@ const parseSavedScheduleSelection = (rawValue: string): SavedScheduleSelection |
                 date: selection.date,
                 scheduleId: selection.scheduleId,
                 timeSlotId: selection.timeSlotId,
+                reason: typeof selection.reason === "string" ? selection.reason : "",
+                note: typeof selection.note === "string" ? selection.note : "",
             };
         }
     } catch {
@@ -76,10 +80,15 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
     let selectedSlotId: number | null = null;
     let showMonth = new Date(toDate(today).getFullYear(), toDate(today).getMonth(), 1);
     let savedSelection = readSavedScheduleSelection();
+    let reason = savedSelection?.reason ?? "";
+    let note = savedSelection?.note ?? "";
     let restoreNotice: string | null = null;
     let workingDays: ScheduleDate[] = [];
     let slots: Slot[] = [];
     let requestNumber = 0;
+
+    elements.reasonInput.value = reason;
+    elements.noteInput.value = note;
 
     // Tìm ngày làm việc còn chỗ gần nhất sau ngày hiện tại trong khoảng lịch cho phép.
     const findNextAvailableDate = (afterDate: string): string | null =>
@@ -151,6 +160,8 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
             date: selectedDate,
             scheduleId: workingDay.scheduleId,
             timeSlotId: slot.timeSlotId,
+            reason,
+            note,
         };
         window.localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(savedSelection));
         setStatus("");
@@ -315,7 +326,24 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         showMonth = new Date(showMonth.getFullYear(), showMonth.getMonth() + 1, 1);
         drawCalendar();
     });
+
     elements.retryButton.addEventListener("click", () => void loadWorkingDays());
+
+    // Lưu lý do và ghi chú vào lựa chọn hiện tại để confirmation có thể đọc lại.
+    elements.reasonInput.addEventListener("input", () => {
+        reason = elements.reasonInput.value;
+        if (!savedSelection) return;
+
+        savedSelection = { ...savedSelection, reason };
+        window.localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(savedSelection));
+    });
+    elements.noteInput.addEventListener("input", () => {
+        note = elements.noteInput.value;
+        if (!savedSelection) return;
+
+        savedSelection = { ...savedSelection, note };
+        window.localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(savedSelection));
+    });
     elements.backButton.addEventListener("click", () => {
         const params = new URLSearchParams(window.location.search);
         const returnPage = Number(params.get("returnPage"));
