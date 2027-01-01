@@ -1,16 +1,5 @@
-import { createMockSchedule } from "../data/mockScheduleData";
 import type { BaseResponse, Schedule, ScheduleDate } from "../types/schedule";
 import { ScheduleApiError } from "../types/schedule";
-
-const makeResponse = <T>(message: string, data: T): BaseResponse<T> => ({
-    status: "success",
-    message,
-    data,
-    meta: { timestamp: new Date().toISOString() },
-});
-
-const simulateLatency = (): Promise<void> =>
-    new Promise((resolve) => window.setTimeout(resolve, 180));
 
 // Lấy ngày làm việc thật từ backend; API trả BaseResponse với data là mảng ScheduleDate.
 export const getWorkingDays = async (
@@ -43,23 +32,41 @@ export const getWorkingDays = async (
     return body;
 };
 
-// Mock cho GET /schedule/slots?doctorId=...&scheduleId=...
-// Khi backend sẵn sàng: thay phần tạo dữ liệu bằng fetch và giữ kiểu trả về
-// BaseResponse<Schedule> để component/index không phụ thuộc cách lấy dữ liệu.
+// Lấy các khung giờ thật theo scheduleId từ GET /schedule/slots.
 export const getScheduleSlots = async (
-    doctorId: number,
     scheduleId: number,
-    workingDays: ScheduleDate[],
 ): Promise<BaseResponse<Schedule>> => {
-    await simulateLatency();
-    const day = workingDays.find((item) => item.scheduleId === scheduleId);
-    if (!Number.isInteger(doctorId) || doctorId < 1 || !day || day.status === "OFF") {
-        throw new ScheduleApiError(404, "Không tìm thấy ngày làm việc của bác sĩ.");
+    if (!Number.isInteger(scheduleId) || scheduleId < 1) {
+        throw new ScheduleApiError(400, "scheduleId không hợp lệ.");
     }
 
-    if (new URLSearchParams(window.location.search).has("error")) {
-        throw new ScheduleApiError(500, "Không tải được khung giờ.");
+    const response = await fetch(
+        `/api/v1/schedule/slots?scheduleId=${encodeURIComponent(String(scheduleId))}`,
+        { headers: { Accept: "application/json" } },
+    );
+
+    let body: BaseResponse<Schedule>;
+    try {
+        body = await response.json() as BaseResponse<Schedule>;
+    } catch {
+        throw new ScheduleApiError(response.status, "Server trả về dữ liệu khung giờ không hợp lệ.");
     }
 
-    return makeResponse("Lịch khám trong ngày", createMockSchedule(scheduleId, day.date, day.status));
+    if (!body || typeof body !== "object") {
+        throw new ScheduleApiError(response.status, "Server trả về dữ liệu khung giờ không hợp lệ.");
+    }
+
+    if (!response.ok) {
+        throw new ScheduleApiError(response.status, body.message || "Không tải được khung giờ.");
+    }
+
+    if (
+        !body.data
+        || body.data.scheduleId !== scheduleId
+        || !Array.isArray(body.data.slots)
+    ) {
+        throw new ScheduleApiError(response.status, "Response khung giờ không đúng định dạng.");
+    }
+
+    return body;
 };

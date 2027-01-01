@@ -14,18 +14,15 @@ interface CalendarOptions {
     selectedDate: string;
     showMonth: Date;
     workingDays: ScheduleDate[];
-    onSelectDate: (date: string) => void;
+    onSelectDate: (date: string, scheduleId: number | null) => void;
 }
 
-// Demo handler cho từng nút ngày: alert scheduleId của ngày đó rồi tiếp tục
-// gọi callback chọn ngày. Sau này có thể thay alert bằng lời gọi service/API.
 const handleCalendarDayClick = (
     date: string,
     scheduleId: number | null,
-    onSelectDate: (date: string) => void,
+    onSelectDate: (date: string, scheduleId: number | null) => void,
 ): void => {
-    window.alert(String(scheduleId));
-    onSelectDate(date);
+    onSelectDate(date, scheduleId);
 };
 
 export const renderCalendar = (elements: CalendarElements, options: CalendarOptions): void => {

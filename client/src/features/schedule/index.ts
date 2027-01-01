@@ -58,10 +58,10 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
                 selectedDate,
                 showMonth,
                 workingDays,
-                onSelectDate: (date) => {
+                onSelectDate: (date, scheduleId) => {
                     selectedDate = date;
                     drawCalendar();
-                    void loadSchedule();
+                    void loadSchedule(scheduleId);
                 },
             },
         );
@@ -89,9 +89,8 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         renderSlots(elements.slotGrid, slots, selectedSlotId, onSelectSlot);
     };
 
-    // Tải slot cho ngày đang chọn. Hiện service trả mock response theo schema
-    // /schedule/slots; khi có backend, chỉ cần thay implementation trong service.
-    const loadSchedule = async (): Promise<void> => {
+    // Tải slot cho ngày đang chọn; nếu người dùng bấm ngày thì dùng scheduleId từ calendar.
+    const loadSchedule = async (requestedScheduleId?: number | null): Promise<void> => {
         const currentRequest = ++requestNumber;
         clearSelection();
         slots = [];
@@ -112,12 +111,20 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
                 setStatus("Bác sĩ không có lịch trong ngày này");
                 return;
             }
+            const scheduleId = requestedScheduleId ?? workingDay.scheduleId;
+            if (scheduleId !== workingDay.scheduleId) {
+                setStatus("Không tìm thấy lịch làm việc của ngày đã chọn.", true);
+                return;
+            }
 
-            const response = await getScheduleSlots(doctorId, workingDay.scheduleId, workingDays);
-            console.log(response);
+            const response = await getScheduleSlots(scheduleId);
             if (currentRequest !== requestNumber) return;
             slots = response.data.slots;
             renderSlots(elements.slotGrid, slots, selectedSlotId, onSelectSlot);
+            if (slots.length === 0) {
+                setStatus("Ngày này chưa có khung giờ khám.");
+                return;
+            }
             const allSlotsTaken = slots.every((slot) => !slot.isAvailable);
             if (allSlotsTaken) {
                 workingDays = workingDays.map((day) =>
@@ -137,7 +144,7 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         } catch (error) {
             if (currentRequest !== requestNumber) return;
             const notFound = error instanceof ScheduleApiError && error.status === 404;
-            setStatus(notFound ? "Không tìm thấy được bác sĩ." : "Không tải được lịch khám.", true);
+            setStatus(notFound ? "Không tìm thấy lịch khám của ngày này." : "Không tải được lịch khám.", true);
             elements.retryButton.hidden = false;
         }
     };
