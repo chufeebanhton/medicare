@@ -32,9 +32,18 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         restoreNotice: null,
         workingDays: [],
         slots: [],
+        visitType: "",
         reason: "",
         note: "",
     };
+    const savedVisitType = state.savedSelection?.visitType;
+    if (
+        savedVisitType
+        && Array.from(elements.visitTypeSelect.options).some((option) => option.value === savedVisitType)
+    ) {
+        elements.visitTypeSelect.value = savedVisitType;
+    }
+    state.visitType = elements.visitTypeSelect.value;
     state.reason = state.savedSelection?.reason ?? "";
     state.note = state.savedSelection?.note ?? "";
     elements.reasonInput.value = state.reason;
@@ -111,6 +120,7 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
             timeSlotId: slot.timeSlotId,
             startTime: slot.startTime,
             endTime: slot.endTime,
+            visitType: state.visitType,
             reason: state.reason,
             note: state.note,
         };
@@ -175,6 +185,15 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         saveScheduleSelection(state.savedSelection);
     };
 
+    // Lưu value của hình thức khám vào lựa chọn hiện tại nếu đã có slot được chọn.
+    const onVisitTypeChange = (): void => {
+        state.visitType = elements.visitTypeSelect.value;
+        if (!state.savedSelection) return;
+
+        state.savedSelection = { ...state.savedSelection, visitType: state.visitType };
+        saveScheduleSelection(state.savedSelection);
+    };
+
     // Quay lại danh sách bác sĩ, giữ phân trang và bác sĩ hiện tại trên URL.
     const onBack = (): void => {
         const params = new URLSearchParams(window.location.search);
@@ -208,6 +227,7 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         onRetry,
         onReasonInput,
         onNoteInput,
+        onVisitTypeChange,
         onBack,
         onNext,
     });

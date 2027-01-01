@@ -17,6 +17,7 @@ export interface SchedulePageState {
     restoreNotice: string | null;
     workingDays: ScheduleDate[];
     slots: Slot[];
+    visitType: string;
     reason: string;
     note: string;
 }
@@ -143,6 +144,7 @@ export const createScheduleDataController = (options: ScheduleDataControllerOpti
                     ...state.savedSelection,
                     startTime: savedSlot.startTime,
                     endTime: savedSlot.endTime,
+                    visitType: state.visitType,
                 };
                 saveScheduleSelection(state.savedSelection);
                 options.setStatus("");

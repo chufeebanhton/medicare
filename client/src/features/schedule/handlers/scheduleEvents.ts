@@ -6,6 +6,7 @@ export interface ScheduleEventHandlers {
     onRetry: () => void;
     onReasonInput: () => void;
     onNoteInput: () => void;
+    onVisitTypeChange: () => void;
     onBack: () => void;
     onNext: () => void;
 }
@@ -20,6 +21,7 @@ export const bindScheduleEvents = (
     elements.retryButton.addEventListener("click", handlers.onRetry);
     elements.reasonInput.addEventListener("input", handlers.onReasonInput);
     elements.noteInput.addEventListener("input", handlers.onNoteInput);
+    elements.visitTypeSelect.addEventListener("change", handlers.onVisitTypeChange);
     elements.backButton.addEventListener("click", handlers.onBack);
     elements.nextButton.addEventListener("click", handlers.onNext);
 };

@@ -7,11 +7,12 @@ export interface SavedScheduleSelection {
     timeSlotId: number;
     startTime?: string;
     endTime?: string;
+    visitType?: string;
     reason: string;
     note: string;
 }
 
-// Đọc và kiểm tra lựa chọn đã lưu; vẫn chấp nhận bản cũ chưa có giờ bắt đầu/kết thúc.
+// Đọc và kiểm tra lựa chọn đã lưu; vẫn chấp nhận bản cũ thiếu giờ hoặc hình thức khám.
 const parseSelection = (rawValue: string): SavedScheduleSelection | null => {
     try {
         const value: unknown = JSON.parse(rawValue);
@@ -38,6 +39,7 @@ const parseSelection = (rawValue: string): SavedScheduleSelection | null => {
                 timeSlotId: selection.timeSlotId,
                 startTime: typeof selection.startTime === "string" ? selection.startTime : undefined,
                 endTime: typeof selection.endTime === "string" ? selection.endTime : undefined,
+                visitType: typeof selection.visitType === "string" ? selection.visitType : undefined,
                 reason: typeof selection.reason === "string" ? selection.reason : "",
                 note: typeof selection.note === "string" ? selection.note : "",
             };
