@@ -9,14 +9,6 @@ import { vietnamDate, vietnamHour } from "../../shared/responseHepler/index.js";
 
 const database = new Database();
 
-export function vietnamDate(now: Date = new Date()): string {
-  return now.toLocaleDateString("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" });
-}
-
-export function vietnamHour(now: Date = new Date()): string {
-  return now.toLocaleTimeString("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" });
-}
-
 export async function findDoctors(
   params: DoctorQueryParam,
   db: Pick<Database, "withConnection"> = database,
@@ -57,7 +49,7 @@ export async function findDoctors(
     JOIN users u ON u.id = d.user_id
     JOIN specialties s ON s.id = d.specialty_id 
     JOIN hospitals h ON h.id = d.hospital_id `;
-    
+
   let whereQuery: string = `WHERE d.status = 'ACTIVE' `;
   const orderByQueries = {
     default: `ORDER BY nearestSlot IS NULL, nearestSlot, u.full_name, d.id `,

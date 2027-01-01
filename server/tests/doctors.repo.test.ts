@@ -26,6 +26,7 @@ const an: DoctorDataRow = {
   practicingSince: 2015,
   specialty: "Nhi",
   consultationFee: 150000,
+  hospitalName: "Bệnh viện MediCare Quận 1",
   nearestSlot: "2026-12-31T08:00:00+07:00",
 };
 const chi: DoctorDataRow = { ...an, id: 3, fullName: "Chi", nearestSlot: null };
@@ -33,7 +34,9 @@ const base: DoctorQueryParam = {
   page: 1,
   limit: 10,
   name: undefined,
+  hospitalId: undefined,
   specialtyId: undefined,
+  sort: "default",
 };
 
 const validCases: Case[] = [

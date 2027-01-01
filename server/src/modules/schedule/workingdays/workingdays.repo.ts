@@ -1,7 +1,10 @@
 import { Database } from "../../../infrastructure/database/db.js";
 import { WorkingDaysData } from "./workingdays.types.js";
 import { ApiError } from "../../../shared/responseHepler/index.js";
-import { vietnamDate, vietnamHour } from "../../doctors/doctors.repo.js";
+import {
+  vietnamDate,
+  vietnamHour,
+} from "../../../shared/responseHepler/index.js";
 
 const database = new Database();
 
