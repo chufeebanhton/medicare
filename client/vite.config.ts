@@ -51,7 +51,6 @@ export default defineConfig({
 
     server: {
         port: 5173,
-
         /**
          * @description Ở front khi mn muốn gọi api từ server chỉ cần gọi
          *  const response = await fetch("/api/v1/health");
@@ -75,6 +74,7 @@ export default defineConfig({
                 // Khi tạo trang mới thì thêm vào đây, ví dụ:
                 doctor: resolve(import.meta.dirname, "src/doctor.html"),
                 schedule: resolve(import.meta.dirname, "src/schedule.html"),
+                confirmation: resolve(import.meta.dirname, "src/confirm.html")
             },
         },
     },
