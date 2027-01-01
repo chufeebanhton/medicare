@@ -1,1 +1,1 @@
-export * from "./wd.route.js";
+export { createWorkingDaysRouter } from "./workingdays.route.js";

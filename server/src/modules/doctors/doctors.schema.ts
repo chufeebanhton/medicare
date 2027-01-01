@@ -12,7 +12,7 @@ function parseDoctorQueryString(value: string | null): string | undefined {
   return trimValue;
 }
 
-function parseDoctorQueryNumber(
+export function parseDoctorQueryNumber(
   value: string | null,
   min: number,
   max: number,
