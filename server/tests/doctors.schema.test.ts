@@ -12,58 +12,60 @@ interface Case {
 const INVALID_REQUEST = new ApiError("INVALID_REQUEST");
 const MAX_SAFE_INTEGER_PLUS_1 = Number.MAX_SAFE_INTEGER + 1;
 
+const DEFAULTS = { hospitalId: undefined, sort: "default" as const };
+
 const validCases: Case[] = [
   {
     title: "page=3&limit=100",
     input: new URLSearchParams("page=3&limit=100"),
-    expected: { page: 3, limit: 100, name: undefined, specialtyId: undefined },
+    expected: { ...DEFAULTS, page: 3, limit: 100, name: undefined, specialtyId: undefined },
   },
   {
     title: "page=1&limit=1",
     input: new URLSearchParams("page=1&limit=1"),
-    expected: { page: 1, limit: 1, name: undefined, specialtyId: undefined },
+    expected: { ...DEFAULTS, page: 1, limit: 1, name: undefined, specialtyId: undefined },
   },
   {
     title: "page=3&limit=100&name=long",
     input: new URLSearchParams("page=3&limit=100&name=long"),
-    expected: { page: 3, limit: 100, name: "long", specialtyId: undefined },
+    expected: { ...DEFAULTS, page: 3, limit: 100, name: "long", specialtyId: undefined },
   },
   {
     title: "page=3&limit=100&name=long&specialtyId=3",
     input: new URLSearchParams("page=3&limit=100&name=long&specialtyId=3"),
-    expected: { page: 3, limit: 100, name: "long", specialtyId: 3 },
+    expected: { ...DEFAULTS, page: 3, limit: 100, name: "long", specialtyId: 3 },
   },
   {
     title: "page=3&limit=100&name= long &specialtyId=3",
     input: new URLSearchParams("page=3&limit=100&name= long &specialtyId=3"),
-    expected: { page: 3, limit: 100, name: "long", specialtyId: 3 },
+    expected: { ...DEFAULTS, page: 3, limit: 100, name: "long", specialtyId: 3 },
   },
   {
     title: "whitespace characters name",
     input: new URLSearchParams(
       "page=3&limit=100&name= \t\nlong\n &specialtyId=3",
     ),
-    expected: { page: 3, limit: 100, name: "long", specialtyId: 3 },
+    expected: { ...DEFAULTS, page: 3, limit: 100, name: "long", specialtyId: 3 },
   },
   {
     title: "no params",
     input: new URLSearchParams(""),
-    expected: { page: 1, limit: 10, name: undefined, specialtyId: undefined },
+    expected: { ...DEFAULTS, page: 1, limit: 10, name: undefined, specialtyId: undefined },
   },
   {
     title: "name=long&specialtyId=3",
     input: new URLSearchParams("name=long&specialtyId=3"),
-    expected: { page: 1, limit: 10, name: "long", specialtyId: 3 },
+    expected: { ...DEFAULTS, page: 1, limit: 10, name: "long", specialtyId: 3 },
   },
   {
     title: "name=%20%20&specialtyId=3",
     input: new URLSearchParams("name=%20%20&specialtyId=3"),
-    expected: { page: 1, limit: 10, name: undefined, specialtyId: 3 },
+    expected: { ...DEFAULTS, page: 1, limit: 10, name: undefined, specialtyId: 3 },
   },
   {
     title: "name=van+an&specialtyId=3",
     input: new URLSearchParams("name=van+an&specialtyId=3"),
-    expected: { page: 1, limit: 10, name: "van an", specialtyId: 3 },
+    expected: { ...DEFAULTS, page: 1, limit: 10, name: "van an", specialtyId: 3 },
   },
 ];
 
