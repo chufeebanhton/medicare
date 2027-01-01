@@ -8,11 +8,11 @@ import {
 
 const database = new Database();
 
-function vietnamDate(now: Date = new Date()): string {
+export function vietnamDate(now: Date = new Date()): string {
   return now.toLocaleDateString("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" });
 }
 
-function vietnamHour(now: Date = new Date()): string {
+export function vietnamHour(now: Date = new Date()): string {
   return now.toLocaleTimeString("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" });
 }
 

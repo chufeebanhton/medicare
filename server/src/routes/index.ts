@@ -6,6 +6,7 @@ import {
 } from "../modules/auth/index.js";
 import { createSpecialtiesRoutes } from "../modules/specialties/index.js";
 import { createDoctorsRouter } from "../modules/doctors/index.js";
+import { createScheduleRouter } from "../modules/schedule/index.js";
 
 const API_PREFIX = process.env.API_PREFIX ?? "/api/v1";
 
@@ -34,11 +35,17 @@ export function registerRoutes(): Map<string, RouteGroup> {
     router: createDoctorsRouter(),
   };
 
+  const scheduleGroup: RouteGroup = {
+    prefix: `${API_PREFIX.replace(/\/+$/, "")}/schedule`,
+    router: createScheduleRouter(),
+  };
+
   return new Map([
     [healthGroup.prefix, healthGroup],
     [sessionGroup.prefix, sessionGroup],
     [loginGroup.prefix, loginGroup],
     [specialtiesGroup.prefix, specialtiesGroup],
     [doctorsGroup.prefix, doctorsGroup],
+    [scheduleGroup.prefix, scheduleGroup],
   ]);
 }
