@@ -15,6 +15,8 @@ interface SavedScheduleSelection {
     date: string;
     scheduleId: number;
     timeSlotId: number;
+    startTime?: string;
+    endTime?: string;
     reason: string;
     note: string;
 }
@@ -44,6 +46,8 @@ const parseSavedScheduleSelection = (rawValue: string): SavedScheduleSelection |
                 date: selection.date,
                 scheduleId: selection.scheduleId,
                 timeSlotId: selection.timeSlotId,
+                startTime: typeof selection.startTime === "string" ? selection.startTime : undefined,
+                endTime: typeof selection.endTime === "string" ? selection.endTime : undefined,
                 reason: typeof selection.reason === "string" ? selection.reason : "",
                 note: typeof selection.note === "string" ? selection.note : "",
             };
@@ -108,6 +112,16 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         elements.status.classList.toggle("schedule-status--error", isError);
     };
 
+    const updateNextButtonState = (): void => {
+        const reasonMissing = reason.trim() === "";
+        elements.nextButton.disabled = selectedSlotId === null || reasonMissing;
+        if (selectedSlotId !== null && reasonMissing) {
+            setStatus("Vui lòng nhập lý do khám.", true);
+        } else if (elements.status.textContent === "Vui lòng nhập lý do khám.") {
+            setStatus("");
+        }
+    };
+
     // Xóa cả lựa chọn trong bộ nhớ lẫn bản lưu khi ngày hoặc slot cũ không còn dùng được.
     const clearSavedSelection = (): void => {
         savedSelection = null;
@@ -154,17 +168,19 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         }
 
         selectedSlotId = slot.timeSlotId;
-        elements.nextButton.disabled = false;
         savedSelection = {
             doctorId,
             date: selectedDate,
             scheduleId: workingDay.scheduleId,
             timeSlotId: slot.timeSlotId,
+            startTime: slot.startTime,
+            endTime: slot.endTime,
             reason,
             note,
         };
         window.localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(savedSelection));
         setStatus("");
+        updateNextButtonState();
         renderSlots(elements.slotGrid, slots, selectedSlotId, onSelectSlot);
     };
 
@@ -246,9 +262,15 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
                 }
 
                 selectedSlotId = savedSlot.timeSlotId;
-                elements.nextButton.disabled = false;
-                renderSlots(elements.slotGrid, slots, selectedSlotId, onSelectSlot);
+                savedSelection = {
+                    ...savedSelection,
+                    startTime: savedSlot.startTime,
+                    endTime: savedSlot.endTime,
+                };
+                window.localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(savedSelection));
                 setStatus("");
+                updateNextButtonState();
+                renderSlots(elements.slotGrid, slots, selectedSlotId, onSelectSlot);
                 return;
             }
             setStatus("");
@@ -332,10 +354,11 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
     // Lưu lý do và ghi chú vào lựa chọn hiện tại để confirmation có thể đọc lại.
     elements.reasonInput.addEventListener("input", () => {
         reason = elements.reasonInput.value;
-        if (!savedSelection) return;
-
-        savedSelection = { ...savedSelection, reason };
-        window.localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(savedSelection));
+        if (savedSelection) {
+            savedSelection = { ...savedSelection, reason };
+            window.localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(savedSelection));
+        }
+        updateNextButtonState();
     });
     elements.noteInput.addEventListener("input", () => {
         note = elements.noteInput.value;
@@ -353,8 +376,20 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         doctorUrl.searchParams.set("doctorId", String(doctorId));
         window.location.href = doctorUrl.toString();
     });
+
+    // bắt sự kiện ở nút chuyển trang
     elements.nextButton.addEventListener("click", () => {
-        setStatus("Đã lưu khung giờ, trang xác nhận bước 4 chưa được làm.");
+        if (!reason.trim()) {
+            setStatus("Vui lòng nhập lý do khám.", true);
+            elements.reasonInput.focus();
+            return;
+        }
+        if (selectedSlotId === null) {
+            setStatus("Vui lòng chọn khung giờ khám.", true);
+            return;
+        }
+
+        window.location.href = "/confirm.html";
     });
 
     drawCalendar();
