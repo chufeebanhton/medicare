@@ -81,6 +81,14 @@ export const errorMap = {
     },
   },
 
+  DOCTOR_NOT_FOUND: {
+    status: 404,
+    body: {
+      code: "DOCTOR_NOT_FOUND",
+      message: "Doctor is not found",
+    },
+  },
+
   // DB
   SERVICE_UNAVAILABLE: {
     status: 503,
