@@ -10,6 +10,59 @@ import type { ScheduleElements } from "./scheduleElement";
 const SCHEDULE_STORAGE_KEY = "selected_schedule";
 const MAX_MONTHS = 3;
 
+interface SavedScheduleSelection {
+    doctorId: number;
+    date: string;
+    scheduleId: number;
+    timeSlotId: number;
+}
+
+// Chuyển JSON đã lưu thành lựa chọn có cấu trúc hợp lệ; trả null nếu dữ liệu sai định dạng.
+const parseSavedScheduleSelection = (rawValue: string): SavedScheduleSelection | null => {
+    try {
+        const value: unknown = JSON.parse(rawValue);
+        if (typeof value !== "object" || value === null) return null;
+
+        const selection = value as Record<string, unknown>;
+        if (
+            typeof selection.doctorId === "number"
+            && Number.isInteger(selection.doctorId)
+            && selection.doctorId > 0
+            && typeof selection.date === "string"
+            && /^\d{4}-\d{2}-\d{2}$/.test(selection.date)
+            && typeof selection.scheduleId === "number"
+            && Number.isInteger(selection.scheduleId)
+            && selection.scheduleId > 0
+            && typeof selection.timeSlotId === "number"
+            && Number.isInteger(selection.timeSlotId)
+            && selection.timeSlotId > 0
+        ) {
+            return {
+                doctorId: selection.doctorId,
+                date: selection.date,
+                scheduleId: selection.scheduleId,
+                timeSlotId: selection.timeSlotId,
+            };
+        }
+    } catch {
+        return null;
+    }
+
+    return null;
+};
+
+// Đọc lựa chọn từ localStorage và xóa bản lưu hỏng để lần mở sau không thử khôi phục lại.
+const readSavedScheduleSelection = (): SavedScheduleSelection | null => {
+    const rawValue = window.localStorage.getItem(SCHEDULE_STORAGE_KEY);
+    if (rawValue === null) return null;
+
+    const selection = parseSavedScheduleSelection(rawValue);
+    if (selection) return selection;
+
+    window.localStorage.removeItem(SCHEDULE_STORAGE_KEY);
+    return null;
+};
+
 // Khởi tạo trang đặt lịch, giữ state của ngày/slot đang chọn và nối các thao tác UI.
 // Phần gọi dữ liệu được tách sang scheduleService để có thể thay mock bằng fetch.
 export const InitializeSchedule = async (elements: ScheduleElements): Promise<void> => {
@@ -22,10 +75,13 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
     let selectedDate = today;
     let selectedSlotId: number | null = null;
     let showMonth = new Date(toDate(today).getFullYear(), toDate(today).getMonth(), 1);
+    let savedSelection = readSavedScheduleSelection();
+    let restoreNotice: string | null = null;
     let workingDays: ScheduleDate[] = [];
     let slots: Slot[] = [];
     let requestNumber = 0;
 
+    // Tìm ngày làm việc còn chỗ gần nhất sau ngày hiện tại trong khoảng lịch cho phép.
     const findNextAvailableDate = (afterDate: string): string | null =>
         workingDays
             .filter((day) =>
@@ -41,6 +97,12 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         elements.status.textContent = message;
         elements.status.hidden = message === "";
         elements.status.classList.toggle("schedule-status--error", isError);
+    };
+
+    // Xóa cả lựa chọn trong bộ nhớ lẫn bản lưu khi ngày hoặc slot cũ không còn dùng được.
+    const clearSavedSelection = (): void => {
+        savedSelection = null;
+        window.localStorage.removeItem(SCHEDULE_STORAGE_KEY);
     };
 
     // Chuyển state hiện tại sang component calendar để vẽ lại ngày/tháng.
@@ -59,6 +121,7 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
                 showMonth,
                 workingDays,
                 onSelectDate: (date, scheduleId) => {
+                    if (date !== selectedDate) clearSavedSelection();
                     selectedDate = date;
                     drawCalendar();
                     void loadSchedule(scheduleId);
@@ -67,29 +130,34 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         );
     };
 
-    // Bỏ slot cũ khi người dùng đổi ngày; không giữ lựa chọn đã hết hiệu lực.
+    // Bỏ trạng thái slot trên giao diện trước khi tải lại lịch.
     const clearSelection = (): void => {
         selectedSlotId = null;
-        window.localStorage.removeItem(SCHEDULE_STORAGE_KEY);
         elements.nextButton.disabled = true;
     };
 
     // Lưu slot người dùng chọn để bước xác nhận sau có thể đọc lại.
     const onSelectSlot = (slot: Slot): void => {
         const workingDay = workingDays.find((day) => day.date === selectedDate);
+        if (!workingDay || workingDay.scheduleId === null) {
+            setStatus("Không tìm thấy lịch làm việc của ngày đã chọn.", true);
+            return;
+        }
+
         selectedSlotId = slot.timeSlotId;
         elements.nextButton.disabled = false;
-        window.localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify({
+        savedSelection = {
             doctorId,
             date: selectedDate,
-            scheduleId: workingDay?.scheduleId ?? null,
+            scheduleId: workingDay.scheduleId,
             timeSlotId: slot.timeSlotId,
-        }));
+        };
+        window.localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(savedSelection));
         setStatus("");
         renderSlots(elements.slotGrid, slots, selectedSlotId, onSelectSlot);
     };
 
-    // Tải slot cho ngày đang chọn; nếu người dùng bấm ngày thì dùng scheduleId từ calendar.
+    // Tải slot cho ngày đang chọn, khôi phục slot đã lưu nếu còn trống và tự chuyển nếu ngày kín.
     const loadSchedule = async (requestedScheduleId?: number | null): Promise<void> => {
         const currentRequest = ++requestNumber;
         clearSelection();
@@ -122,11 +190,25 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
             slots = response.data.slots;
             renderSlots(elements.slotGrid, slots, selectedSlotId, onSelectSlot);
             if (slots.length === 0) {
+                if (
+                    savedSelection?.date === selectedDate
+                    && savedSelection.scheduleId === scheduleId
+                ) {
+                    clearSavedSelection();
+                    setStatus("Khung giờ đã chọn không còn khả dụng. Vui lòng chọn lại.");
+                    return;
+                }
                 setStatus("Ngày này chưa có khung giờ khám.");
                 return;
             }
             const allSlotsTaken = slots.every((slot) => !slot.isAvailable);
             if (allSlotsTaken) {
+                if (
+                    savedSelection?.date === selectedDate
+                    && savedSelection.scheduleId === scheduleId
+                ) {
+                    clearSavedSelection();
+                }
                 workingDays = workingDays.map((day) =>
                     day.date === selectedDate ? { ...day, status: "FULL" } : day,
                 );
@@ -140,6 +222,24 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
                 setStatus("Lịch khám ngày này đã kín");
                 return;
             }
+            if (
+                savedSelection?.doctorId === doctorId
+                && savedSelection.date === selectedDate
+                && savedSelection.scheduleId === scheduleId
+            ) {
+                const savedSlot = slots.find((slot) => slot.timeSlotId === savedSelection?.timeSlotId);
+                if (!savedSlot?.isAvailable) {
+                    clearSavedSelection();
+                    setStatus("Khung giờ đã chọn không còn khả dụng. Vui lòng chọn lại.");
+                    return;
+                }
+
+                selectedSlotId = savedSlot.timeSlotId;
+                elements.nextButton.disabled = false;
+                renderSlots(elements.slotGrid, slots, selectedSlotId, onSelectSlot);
+                setStatus("");
+                return;
+            }
             setStatus("");
         } catch (error) {
             if (currentRequest !== requestNumber) return;
@@ -149,13 +249,31 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
         }
     };
 
-    // Tải trạng thái các ngày từ API thật để vẽ lịch.
+    // Tải ngày làm việc, xác thực lựa chọn đã lưu rồi khôi phục ngày/tháng trước khi tải slot.
     const loadWorkingDays = async (): Promise<void> => {
         elements.calendarNote.textContent = "Đang tải ngày có lịch làm việc...";
         try {
             const response = await getWorkingDays(doctorId);
             workingDays = response.data;
-            if (workingDays.find((day) => day.date === today)?.status === "FULL") {
+            let scheduleIdToLoad: number | undefined;
+            if (savedSelection) {
+                const savedWorkingDay = workingDays.find((day) => day.date === savedSelection?.date);
+                if (
+                    savedSelection.doctorId === doctorId
+                    && savedSelection.date >= today
+                    && savedSelection.date <= maxDate
+                    && savedWorkingDay?.status === "AVAILABLE"
+                    && savedWorkingDay.scheduleId === savedSelection.scheduleId
+                ) {
+                    selectedDate = savedSelection.date;
+                    showMonth = new Date(toDate(selectedDate).getFullYear(), toDate(selectedDate).getMonth(), 1);
+                    scheduleIdToLoad = savedSelection.scheduleId;
+                } else {
+                    clearSavedSelection();
+                    restoreNotice = "Lựa chọn trước không còn khả dụng. Vui lòng chọn lại.";
+                }
+            }
+            if (!scheduleIdToLoad && workingDays.find((day) => day.date === today)?.status === "FULL") {
                 selectedDate = findNextAvailableDate(today) ?? today;
             }
             console.log(workingDays);
@@ -167,7 +285,10 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
                 ? `Chỉ chọn được từ hôm nay (${formatDate(today)}) đến ${formatDate(lastAvailableDay.date)}.`
                 : "Hiện không có ngày nào còn lịch khám trong 3 tháng tới.";
             drawCalendar();
-            await loadSchedule();
+            await loadSchedule(scheduleIdToLoad);
+            if (restoreNotice && elements.status.textContent === "") {
+                setStatus(restoreNotice);
+            }
         } catch (error) {
             const notFound = error instanceof ScheduleApiError && error.status === 404;
             elements.calendarNote.textContent = notFound ? "Không tìm thấy bác sĩ." : "Không tải được ngày làm việc.";
