@@ -89,6 +89,22 @@ export const errorMap = {
     },
   },
 
+  SLOTS_NOT_FOUND: {
+    status: 404,
+    body: {
+      code: "SLOTS_NOT_FOUND",
+      message: "Slots are not found",
+    },
+  },
+
+  SLOTS_NOT_IN_RANGE: {
+    status: 400,
+    body: {
+      code: "SLOTS_NOT_IN_RANGE",
+      message: "Schedule date is not in range",
+    },
+  },
+
   // DB
   SERVICE_UNAVAILABLE: {
     status: 503,
