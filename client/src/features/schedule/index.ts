@@ -143,6 +143,10 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
             setStatus("");
         } catch (error) {
             if (currentRequest !== requestNumber) return;
+            if (error instanceof ScheduleApiError && error.status === 401) {
+                window.location.href = "login.html";
+                return;
+            }
             const notFound = error instanceof ScheduleApiError && error.status === 404;
             setStatus(notFound ? "Không tìm thấy lịch khám của ngày này." : "Không tải được lịch khám.", true);
             elements.retryButton.hidden = false;
@@ -169,6 +173,10 @@ export const InitializeSchedule = async (elements: ScheduleElements): Promise<vo
             drawCalendar();
             await loadSchedule();
         } catch (error) {
+            if (error instanceof ScheduleApiError && error.status === 401) {
+                window.location.href = "login.html";
+                return;
+            }
             const notFound = error instanceof ScheduleApiError && error.status === 404;
             elements.calendarNote.textContent = notFound ? "Không tìm thấy bác sĩ." : "Không tải được ngày làm việc.";
             setStatus(notFound ? "Không tìm thấy được bác sĩ." : "Không tải được lịch khám.", true);
