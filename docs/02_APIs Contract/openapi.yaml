@@ -643,3 +643,9 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+        
+        "400":
+          description: Request có query (endpoint không nhận tham số)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }

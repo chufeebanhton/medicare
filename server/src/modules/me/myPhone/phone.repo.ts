@@ -3,7 +3,7 @@ import { ApiError } from "../../../shared/responseHepler/index.js";
 
 const database = new Database();
 
-export async function findPhoneById(
+export async function findMyPhoneById(
   userId: number,
   db: Pick<Database, "query"> = database,
 ): Promise<unknown> {
