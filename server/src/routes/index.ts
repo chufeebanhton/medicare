@@ -8,7 +8,7 @@ import { createSpecialtiesRoutes } from "../modules/specialties/index.js";
 import { createDoctorsRouter } from "../modules/doctors/index.js";
 import { createScheduleRouter } from "../modules/schedule/index.js";
 import { createHpRouter } from "../modules/hospital/hospital.route.js";
-import { createMeRouter } from "../modules/me/me/me.route.js";
+import { createMeRouter } from "../modules/me/me/index.js";
 
 const API_PREFIX = process.env.API_PREFIX ?? "/api/v1";
 
