@@ -19,11 +19,8 @@ export async function findPatientById(
 
   try {
     let rows: { patientId: number }[] = [];
-    await db.withConnection(async (connection) => {
-      rows = await connection.query(
-        { sql, namedPlaceholders: true },
-        { userId },
-      );
+    await db.withConnection(async (conn) => {
+      rows = await conn.query({ sql, namedPlaceholders: true }, { userId });
     });
 
     return rows;
@@ -63,8 +60,8 @@ export async function findBookableSlot(
       hospitalId: number;
     }[] = [];
 
-    await db.withConnection(async (connection) => {
-      rows = await connection.query(
+    await db.withConnection(async (conn) => {
+      rows = await conn.query(
         { sql, namedPlaceholders: true },
         {
           timeSlotId,
@@ -100,11 +97,48 @@ export async function insertIntoAppointment(
   try {
     let result: unknown;
 
-    await db.withConnection(async (connection) => {
-      result = await connection.query(
-        { sql, namedPlaceholders: true },
-        validParams,
-      );
+    await db.withConnection(async (conn) => {
+      await conn.beginTransaction();
+      try {
+        await conn.query(`SELECT id FROM patients WHERE id = ? FOR UPDATE`, [
+          params.patientId,
+        ]);
+        const check = await conn.query(
+          {
+            sql: `
+              SELECT a.id
+              FROM appointments a
+                JOIN time_slots ts ON ts.id = a.time_slot_id
+                JOIN schedules s ON s.id = ts.schedule_id
+                JOIN time_slots nts ON nts.id = :timeSlotId
+                JOIN schedules ns ON ns.id = nts.schedule_id
+              WHERE a.patient_id = :patientId
+                AND a.status IN ('PENDING', 'CONFIRMED')
+                AND s.work_date = ns.work_date
+                AND ts.start_time = nts.start_time`,
+            namedPlaceholders: true,
+          },
+          {
+            timeSlotId: params.timeSlotId,
+            patientId: params.patientId,
+          },
+        );
+
+        if (check.length !== 0) {
+          throw new ApiError("SLOT_TAKEN");
+        }
+
+        result = await conn.query(
+          { sql, namedPlaceholders: true },
+          validParams,
+        );
+
+        await conn.commit();
+      } catch (error) {
+        await conn.rollback();
+        console.error(error instanceof Error ? error.message : error);
+        throw error;
+      }
     });
 
     if (
@@ -117,6 +151,9 @@ export async function insertIntoAppointment(
 
     return Number(result.insertId);
   } catch (error) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
     if (error instanceof Error) {
       const errno = "errno" in error ? error.errno : undefined;
       if (errno !== undefined && errno === 1062) {
@@ -126,9 +163,9 @@ export async function insertIntoAppointment(
     } else {
       console.error(error);
     }
-
-    throw new ApiError("DB_QUERY_FAIL");
   }
+
+  throw new ApiError("DB_QUERY_FAIL");
 }
 
 export async function findBookedAppointment(
@@ -162,8 +199,8 @@ export async function findBookedAppointment(
   try {
     let rows: AppointmentDataRow[] = [];
 
-    await db.withConnection(async (connection) => {
-      rows = await connection.query(
+    await db.withConnection(async (conn) => {
+      rows = await conn.query(
         { sql, namedPlaceholders: true },
         {
           appointmentId,

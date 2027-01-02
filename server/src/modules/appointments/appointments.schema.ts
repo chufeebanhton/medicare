@@ -37,7 +37,7 @@ export function parseAppointmentBody(body: unknown): AppointmentBody {
     throw new ApiError("INVALID_REQUEST");
   }
 
-  if (!Number.isInteger(timeSlotId) || timeSlotId < 1) {
+  if (!Number.isSafeInteger(timeSlotId) || timeSlotId < 1) {
     throw new ApiError("INVALID_REQUEST");
   }
 
@@ -53,10 +53,10 @@ export function parseAppointmentBody(body: unknown): AppointmentBody {
   };
 
   if (note !== undefined) {
-    if (typeof note !== "string") {
+    if (typeof note !== "string" && note !== null) {
       throw new ApiError("INVALID_REQUEST");
     }
-    const trimNote = note.trim();
+    const trimNote = note === null ? null : note.trim();
     parsedBody = { ...parsedBody, note: trimNote };
   }
 

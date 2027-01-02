@@ -7,7 +7,7 @@ export interface AppointmentResponse {
   hospital: Hospital;
   visitType: VisitType;
   reason: string;
-  note?: string;
+  note?: string | null;
   consultationFee: number;
 }
 
@@ -16,7 +16,7 @@ export interface AppointmentDataRow {
   status: AppointmentStatus;
   visitType: VisitType;
   reason: string;
-  note?: string;
+  note?: string | null;
   consultationFee: number;
   patientName: string;
   phone: string;
@@ -40,7 +40,7 @@ export interface AppointmentBody {
   timeSlotId: number;
   visitType: VisitType;
   reason: string;
-  note?: string;
+  note?: string | null;
 }
 
 export interface Patient {
