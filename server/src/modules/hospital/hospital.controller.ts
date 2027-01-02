@@ -12,7 +12,7 @@ export async function hospitalController(
   const response = await hospitalService(value);
   const responseResult: HttpResponse<HospitalDbRow[]> = {
     statusCode: 200,
-    message:  `Danh sách các bệnh viện` + value ? `key : ${value}` : "",
+    message: `Danh sách các bệnh viện ` + (value ? `key : ${value}` : ""),
     data: response,
   };
 
