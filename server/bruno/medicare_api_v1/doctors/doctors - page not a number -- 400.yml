@@ -5,15 +5,15 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/doctors?limit=101"
+  url: "{{baseUrl}}/doctors?page=abc"
   params:
     - name: limit
       value: "101"
       type: query
-    - name: page
-      value: "999"
-      type: query
       disabled: true
+    - name: page
+      value: abc
+      type: query
     - name: name
       value: châu
       type: query
@@ -28,7 +28,7 @@ runtime:
   scripts:
     - type: tests
       code: |-
-        test("return 400 for invalid limit", function () {
+        test("return 400 for invalid page", function () {
           const body = res.getBody();
           expect(res.getStatus()).to.equal(400);
           expect(body.status).to.equal("error");

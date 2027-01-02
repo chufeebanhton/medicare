@@ -1,0 +1,25 @@
+info:
+  name: appointment - note is number -- 400
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/appointments"
+  body:
+    type: json
+    data: |-
+      {
+        "timeSlotId": {{slotB}},
+        "visitType": "IN_PERSON",
+        "reason": "TEST",
+        "note": 123
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

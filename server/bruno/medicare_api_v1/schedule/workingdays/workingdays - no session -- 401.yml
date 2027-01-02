@@ -1,0 +1,22 @@
+info:
+  name: workingdays - no session -- 401
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{baseUrl}}/schedule/workingdays?doctorId=25"
+  params:
+    - name: doctorId
+      value: "25"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: '"UNAUTHORIZED_HEADER" for user that have not login (no session cookie)'

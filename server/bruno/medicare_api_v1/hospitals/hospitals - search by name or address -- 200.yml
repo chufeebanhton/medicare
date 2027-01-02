@@ -1,0 +1,20 @@
+info:
+  name: hospitals - search by name or address -- 200
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseUrl}}/hospitals?value=Gò Vấp"
+  params:
+    - name: value
+      value: Gò Vấp
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

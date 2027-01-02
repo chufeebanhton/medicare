@@ -1,0 +1,27 @@
+info:
+  name: appointment - no session -- 401
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{baseUrl}}/appointments"
+  body:
+    type: json
+    data: |-
+      {
+        "timeSlotId": 24238,
+        "visitType": "IN_PERSON",
+        "reason": "TEST",
+        "note": null
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: '"UNAUTHORIZED_HEADER" for user that have not login (no session cookie)'

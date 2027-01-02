@@ -5,11 +5,12 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/doctors?limit=1&hospitalId=1"
+  url: "{{baseUrl}}/doctors?hospitalId=1"
   params:
     - name: limit
       value: "1"
       type: query
+      disabled: true
     - name: hospitalId
       value: "1"
       type: query
@@ -31,12 +32,14 @@ runtime:
   scripts:
     - type: tests
       code: |-
-        test("return 400 for invalid limit", function () {
+        test("return 200 filter by hospitalId", function () {
           const body = res.getBody();
-          expect(res.getStatus()).to.equal(400);
-          expect(body.status).to.equal("error");
-          expect(body.message).to.equal("Invalid Request");
-          expect(body.error.code).to.equal("INVALID_REQUEST");
+          expect(res.getStatus()).to.equal(200);
+          expect(body.status).to.equal("success");
+          expect(body.message).to.equal("Danh sách bác sĩ");
+          body.data.forEach((d) => {
+            expect(d.hospitalName).to.equal(body.data[0].hospitalName);
+          });
         });
 
 settings:

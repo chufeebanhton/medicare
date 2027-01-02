@@ -37,7 +37,7 @@ runtime:
           expect(body.meta.total).to.be.a("number").and.at.least(body.data.length);
           expect(body.data).to.be.an("array").with.lengthOf(2);
           expect(body.data[0]).to.have.all.keys("id", "fullName", "degree", "practicingSince",
-                                             "specialty", "consultationFee", "nearestSlot");
+                                             "specialty", "hospitalName", "consultationFee", "nearestSlot");
           const page1Id = bru.getVar("page1Id");
           const page2Id = body.data.map((d) => d.id);
           const comparedId = page1Id.slice(2, 4);

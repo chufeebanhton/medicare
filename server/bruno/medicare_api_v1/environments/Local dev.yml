@@ -2,3 +2,20 @@ name: Local dev
 variables:
   - name: baseUrl
     value: http://localhost:3000/api/v1
+    description: ""
+  - name: loginPhone
+    value: "0912000001"
+    description: ""
+  - name: loginPass
+    value: Medicare@123
+    description: ""
+  - name: slotA
+    value:
+      type: number
+      data: "1998"
+    description: ""
+  - name: slotB
+    value:
+      type: number
+      data: "2638"
+    description: ""
