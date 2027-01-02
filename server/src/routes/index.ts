@@ -9,6 +9,7 @@ import { createDoctorsRouter } from "../modules/doctors/index.js";
 import { createScheduleRouter } from "../modules/schedule/index.js";
 import { createHpRouter } from "../modules/hospital/hospital.route.js";
 import { createAppointmentRouter } from "../modules/appointments/index.js";
+import { createMeRouter } from "../modules/me/me/me.route.js";
 
 const API_PREFIX = process.env.API_PREFIX ?? "/api/v1";
 
@@ -52,6 +53,11 @@ export function registerRoutes(): Map<string, RouteGroup> {
     router: createAppointmentRouter(),
   };
 
+  const meGroup: RouteGroup = {
+    prefix: `${API_PREFIX.replace(/\/+$/, "")}/me`,
+    router: createMeRouter(),
+  };
+
   return new Map([
     [healthGroup.prefix, healthGroup],
     [sessionGroup.prefix, sessionGroup],
@@ -61,5 +67,6 @@ export function registerRoutes(): Map<string, RouteGroup> {
     [scheduleGroup.prefix, scheduleGroup],
     [hospitalGroup.prefix, hospitalGroup],
     [appointmentsGroup.prefix, appointmentsGroup],
+    [meGroup.prefix, meGroup],
   ]);
 }

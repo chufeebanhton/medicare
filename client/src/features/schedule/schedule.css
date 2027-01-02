@@ -123,9 +123,10 @@
     font-weight: 700;
 }
 
+.slot-booked,
 .slot--booked {
     background: #ffd9dc;
-    border-color: var(--color-danger);
+    border: 2px solid var(--color-danger);
     color: var(--color-danger);
     text-decoration: line-through;
     cursor: not-allowed;
@@ -153,7 +154,7 @@
 
 .slot-legend__swatch--booked {
     background: #ffd9dc;
-    border-color: var(--color-danger);
+    border-color: var(--color-danger);  /* note */
 }
 
 .slot-legend__swatch--selected {
@@ -241,8 +242,8 @@
 }
 
 .slot:disabled {
-    opacity: 0.5;
-    /* Khung giờ đã đặt bị mờ */
+    opacity: 0.85;
+    cursor: not-allowed;
 }
 
 #schedule_retry {

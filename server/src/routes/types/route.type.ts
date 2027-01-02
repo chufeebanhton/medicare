@@ -22,6 +22,7 @@ export type RouteHandler = (
   req: IncomingMessage,
   params?: RouteParams,
   authContext?: AuthContext,
+  query?: URLSearchParams,
 ) => Promise<HttpResponse> | HttpResponse;
 
 export interface RouteDefinition {

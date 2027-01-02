@@ -1,0 +1,63 @@
+/* ============================================================
+   confirm.css - RIÊNG CHO BƯỚC 4: Xác nhận đặt lịch (+ popup trùng lịch)
+   ============================================================ */
+
+.summary-group+.summary-group {
+    margin-top: 24px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+    margin-top: 8px;
+}
+
+.summary-item {
+    padding: 16px 0 10px;
+    border-bottom: 1px solid var(--color-stroke);
+}
+
+.summary-item--full {
+    grid-column: 1 / -1;
+}
+
+.summary-item__label {
+    font-size: 13px;
+    color: var(--color-subtitle);
+    margin-bottom: 8px;
+}
+
+.summary-item__value {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.notice {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: #dff5e8;
+    border-radius: var(--radius-sm);
+    color: #1d6b43;
+    line-height: 1.5;
+}
+
+.modal__summary {
+    margin-top: 18px;
+    padding: 16px;
+    background: var(--color-danger-bg);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.modal__summary-doctor {
+    font-size: 15px;
+}
+
+.modal__summary-datetime {
+    font-size: 13px;
+    color: var(--color-subtitle);
+}
