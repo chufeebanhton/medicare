@@ -125,7 +125,7 @@ export async function insertIntoAppointment(
         );
 
         if (check.length !== 0) {
-          throw new ApiError("SLOT_TAKEN");
+          throw new ApiError("ANOTHER_SLOT_ACTIVE");
         }
 
         result = await conn.query(

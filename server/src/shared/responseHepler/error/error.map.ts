@@ -121,6 +121,14 @@ export const errorMap = {
     },
   },
 
+  ANOTHER_SLOT_ACTIVE: {
+    status: 409,
+    body: {
+      code: "ANOTHER_SLOT_ACTIVE",
+      message: "You are having another slot booked",
+    },
+  },
+
   // DB
   SERVICE_UNAVAILABLE: {
     status: 503,
