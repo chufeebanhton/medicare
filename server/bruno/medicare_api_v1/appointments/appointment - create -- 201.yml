@@ -1,0 +1,25 @@
+info:
+  name: appointment - create -- 201
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/appointments"
+  body:
+    type: json
+    data: |-
+      {
+        "timeSlotId": {{slotA}},
+        "visitType": "IN_PERSON",
+        "reason": "TEST",
+        "note": null
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

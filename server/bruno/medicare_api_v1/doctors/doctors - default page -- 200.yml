@@ -39,7 +39,7 @@ runtime:
           expect(body.meta.total).to.be.a("number").and.at.least(body.data.length);
           expect(body.data).to.be.an("array").with.lengthOf(10);
           expect(body.data[0]).to.have.all.keys("id", "fullName", "degree", "practicingSince",
-                                             "specialty", "consultationFee", "nearestSlot");
+                                             "specialty", "hospitalName", "consultationFee", "nearestSlot");
           bru.setVar("page1Id", body.data.map((d) => d.id));
         });
 

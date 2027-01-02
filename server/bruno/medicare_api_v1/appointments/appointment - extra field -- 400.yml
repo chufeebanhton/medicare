@@ -1,0 +1,26 @@
+info:
+  name: appointment - extra field -- 400
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/appointments"
+  body:
+    type: json
+    data: |-
+      {
+        "userId": 1,
+        "timeSlotId": {{slotB}},
+        "visitType": "IN_PERSON",
+        "reason": "TEST",
+        "note": null
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
