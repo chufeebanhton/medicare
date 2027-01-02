@@ -208,7 +208,7 @@ components:
         dob: { type: string, format: date, example: "2000-05-20" }
         gender: { type: string, enum: [MALE, FEMALE, OTHER] }
         role: { type: string, enum: [PATIENT, DOCTOR, ADMIN] }
-
+    
     SCDate:
       type: object
       required: [date, status, scheduleId]
@@ -610,6 +610,34 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+        "401":
+          description: Chưa đăng nhập hoặc session hết hạn
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  /me/phone:
+    get:
+      summary: Lấy số điện thoại đầy đủ của người đang đăng nhập
+      description: |
+        Không nhận tham số. Người dùng được xác định qua session.
+        /auth/me trả số đã che, endpoint này trả số đầy đủ.
+      responses:
+        "200":
+          description: Số điện thoại đầy đủ
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/BaseResponse"
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        required: [phone]
+                        properties:
+                          phone: { type: string, example: "0912000001" }
+                      message: { example: "Số điện thoại" }
         "401":
           description: Chưa đăng nhập hoặc session hết hạn
           content:
