@@ -86,15 +86,9 @@ export async function createAppointment(
     hospital,
     visitType: data[0].visitType,
     reason: data[0].reason,
+    note: data[0].note,
     consultationFee: data[0].consultationFee,
   };
-
-  if (data[0].note !== undefined) {
-    result = {
-      ...result,
-      note: data[0].note,
-    };
-  }
 
   return result;
 }
